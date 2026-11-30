@@ -684,7 +684,49 @@ body.hide-en-terms .math-guide-box {
   display: none;
 }
 
-/* Cloud Sync Modal */
+/* Cloud Sync Modal & Interactive Lab Entry */
+a.btn {
+  text-decoration: none;
+}
+.btn.lab-btn {
+  border-color: rgba(8, 145, 178, 0.45);
+  color: #0e7490;
+  background: rgba(8, 145, 178, 0.1);
+  font-weight: 600;
+}
+.btn.lab-btn:hover {
+  border-color: #0891b2;
+  color: #0e7490;
+  background: rgba(8, 145, 178, 0.18);
+}
+[data-theme="dark"] .btn.lab-btn {
+  border-color: rgba(34, 211, 238, 0.42);
+  color: #67e8f9;
+  background: rgba(34, 211, 238, 0.14);
+}
+[data-theme="dark"] .btn.lab-btn:hover {
+  border-color: #22d3ee;
+  color: #a5f3fc;
+  background: rgba(34, 211, 238, 0.24);
+}
+.lab-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 11px;
+  margin-bottom: 10px;
+  border-radius: 9px;
+  border: 1px dashed rgba(8, 145, 178, 0.42);
+  background: rgba(8, 145, 178, 0.07);
+  font-size: 12.5px;
+  color: var(--text);
+}
+[data-theme="dark"] .lab-banner {
+  border-color: rgba(34, 211, 238, 0.38);
+  background: rgba(34, 211, 238, 0.1);
+}
 .btn.sync-btn {
   border-color: var(--primary);
   color: var(--primary);
@@ -954,6 +996,7 @@ body.hide-en-terms .math-guide-box {
     <button class="btn" id="btnModeBrowse" title="整章展开背题模式">📖 背题</button>
     <button class="btn" id="btnShuffle" title="切换顺序或随机出题">🔀 顺序</button>
     <button class="btn" id="btnMock50" title="按当前所选范围（期末8~15章 / 全书1~15章）随机抽取50题模考">🎯 模考50</button>
+    <a class="btn lab-btn" href="./knn.html" target="_blank" rel="noopener" title="打开第8章 KNN 与 KD 树构建及最近邻回溯剪枝交互可视化演示">🧭 KD树演示</a>
     <button class="btn sync-btn" id="btnCloudSync" title="配置 GitHub Gist 自动跨端同步或导入导出进度">☁️ 同步</button>
     <button class="btn active" id="btnToggleEn" title="一键开启或隐藏专有名词英文标注">🌐 双语:开</button>
     <button class="btn" id="btnBatchEasyOk" title="把当前筛选下已经做对的熟练题一键归入「简单/已熟练」，考前仍可快速瞟一眼">⚡ 已对→简单</button>
@@ -3057,6 +3100,11 @@ function renderQuestionCard(q, posIdx, totalLen, isBrowse) {
   `;
 
   const mathGuideHtml = renderMathSymbolGuide(q, showExp);
+  const labBannerHtml = (!isBrowse && q.chapter === "ch8") ? `
+    <div class="lab-banner">
+      <span>🧭 <strong>第8章交互实验室</strong>：KD 树切分建树 · 超球面搜索 · 垂直投影回溯剪枝逐步推演</span>
+      <a class="btn lab-btn" href="./knn.html" target="_blank" rel="noopener" style="padding:3px 9px;font-size:12px;">打开可视化演示 ↗</a>
+    </div>` : "";
 
   return `<article class="card">
     <div class="q-meta">
@@ -3067,6 +3115,7 @@ function renderQuestionCard(q, posIdx, totalLen, isBrowse) {
       </div>
       <div style="font-size:12.5px;color:var(--text-muted)">第 ${posIdx + 1} / ${totalLen} 题 · ${q.section}</div>
     </div>
+    ${labBannerHtml}
     <div class="q-stem">${formatRichText(q.stem)}</div>
     ${optsHtml}
     ${mathGuideHtml}
@@ -3121,7 +3170,11 @@ function renderAll() {
   if (state.mode === "browse") {
     sidePanel.style.display = "none";
     ws.style.gridTemplateColumns = "1fr";
-    mainArea.innerHTML = `<div class="browse-list">` + list.map((q, i) => renderQuestionCard(q, i, list.length, true)).join("") + `</div>`;
+    const ch8BrowseBanner = state.chapter === "ch8" ? `<div class="lab-banner" style="margin-bottom:12px;">
+      <span>🧭 <strong>第8章交互实验室</strong>：KD 树切分建树 · 超球面搜索 · 垂直投影回溯剪枝逐步推演</span>
+      <a class="btn lab-btn" href="./knn.html" target="_blank" rel="noopener" style="padding:3px 9px;font-size:12px;">打开可视化演示 ↗</a>
+    </div>` : "";
+    mainArea.innerHTML = ch8BrowseBanner + `<div class="browse-list">` + list.map((q, i) => renderQuestionCard(q, i, list.length, true)).join("") + `</div>`;
     renderMathIn(mainArea);
     bindTrashButtonsIn(mainArea);
     return;

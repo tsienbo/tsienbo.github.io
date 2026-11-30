@@ -1,0 +1,1566 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KD 树（K-D Tree）构建与最近邻回溯剪枝可视化</title>
+  <style id="tw-offline-fallback">
+    /* Tailwind v3 Preflight + Full Utility Fallback (0ms render & mainland China offline-safe) */
+    *, ::before, ::after { box-sizing: border-box; border-width: 0; border-style: solid; border-color: #1e293b; }
+    html { line-height: 1.5; -webkit-text-size-adjust: 100%; tab-size: 4; }
+    body { margin: 0; line-height: inherit; }
+    h1, h2, h3, h4, p { margin: 0; font-size: inherit; font-weight: inherit; }
+    a { color: inherit; text-decoration: inherit; }
+    button, input { font-family: inherit; font-size: 100%; font-weight: inherit; line-height: inherit; color: inherit; margin: 0; padding: 0; background-color: transparent; background-image: none; }
+    button { cursor: pointer; }
+    button:disabled { cursor: default; }
+    img, svg, canvas { display: block; vertical-align: middle; }
+    .selection\:bg-indigo-500 *::selection, .selection\:bg-indigo-500::selection { background-color: #6366f1; color: #ffffff; }
+
+    /* Layout & Flexbox & Grid */
+    .block { display: block; }
+    .inline-block { display: inline-block; }
+    .flex { display: flex; }
+    .inline-flex { display: inline-flex; }
+    .grid { display: grid; }
+    .hidden { display: none; }
+    .flex-col { flex-direction: column; }
+    .flex-wrap { flex-wrap: wrap; }
+    .flex-1 { flex: 1 1 0%; }
+    .items-center { align-items: center; }
+    .justify-center { justify-content: center; }
+    .justify-between { justify-content: space-between; }
+    .justify-end { justify-content: flex-end; }
+    .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .gap-1 { gap: 0.25rem; }
+    .gap-1\.5 { gap: 0.375rem; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-3 { gap: 0.75rem; }
+    .gap-4 { gap: 1rem; }
+
+    /* Positioning & Sizing */
+    .relative { position: relative; }
+    .absolute { position: absolute; }
+    .sticky { position: sticky; }
+    .top-0 { top: 0px; }
+    .top-3 { top: 0.75rem; }
+    .right-3 { right: 0.75rem; }
+    .z-30 { z-index: 30; }
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .mb-1\.5 { margin-bottom: 0.375rem; }
+    .mb-2\.5 { margin-bottom: 0.625rem; }
+    .mb-3 { margin-bottom: 0.75rem; }
+    .min-h-screen { min-height: 100vh; }
+    .min-h-\[28px\] { min-height: 28px; }
+    .min-h-\[380px\] { min-height: 380px; }
+    .min-w-\[200px\] { min-width: 200px; }
+    .max-w-\[1600px\] { max-width: 1600px; }
+    .w-full { width: 100%; }
+    .w-2 { width: 0.5rem; }
+    .w-2\.5 { width: 0.625rem; }
+    .w-3 { width: 0.75rem; }
+    .w-3\.5 { width: 0.875rem; }
+    .w-4 { width: 1rem; }
+    .w-5 { width: 1.25rem; }
+    .w-9 { width: 2.25rem; }
+    .w-20 { width: 5rem; }
+    .h-full { height: 100%; }
+    .h-0\.5 { height: 0.125rem; }
+    .h-2 { height: 0.5rem; }
+    .h-2\.5 { height: 0.625rem; }
+    .h-3 { height: 0.75rem; }
+    .h-3\.5 { height: 0.875rem; }
+    .h-4 { height: 1rem; }
+    .h-5 { height: 1.25rem; }
+    .h-9 { height: 2.25rem; }
+    .h-\[270px\] { height: 270px; }
+    .overflow-hidden { overflow: hidden; }
+
+    /* Spacing */
+    .p-1 { padding: 0.25rem; }
+    .p-2 { padding: 0.5rem; }
+    .p-3 { padding: 0.75rem; }
+    .p-4 { padding: 1rem; }
+    .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+    .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+    .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+    .px-4 { padding-left: 1rem; padding-right: 1rem; }
+    .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+    .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+    .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+    .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+    .pt-2\.5 { padding-top: 0.625rem; }
+
+    /* Typography */
+    .text-\[10px\] { font-size: 10px; }
+    .text-\[11px\] { font-size: 11px; }
+    .text-xs { font-size: 0.75rem; line-height: 1rem; }
+    .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+    .text-base { font-size: 1rem; line-height: 1.5rem; }
+    .font-medium { font-weight: 500; }
+    .font-semibold { font-weight: 600; }
+    .font-bold { font-weight: 700; }
+    .italic { font-style: italic; }
+    .leading-relaxed { line-height: 1.625; }
+    .tracking-tight { letter-spacing: -0.025em; }
+    .tracking-wide { letter-spacing: 0.025em; }
+
+    /* Text Colors */
+    .text-white { color: #ffffff; }
+    .text-slate-100 { color: #f1f5f9; }
+    .text-slate-200 { color: #e2e8f0; }
+    .text-slate-300 { color: #cbd5e1; }
+    .text-slate-400 { color: #94a3b8; }
+    .text-slate-500 { color: #64748b; }
+    .text-slate-600 { color: #475569; }
+    .text-indigo-300 { color: #a5b4fc; }
+    .text-cyan-300 { color: #67e8f9; }
+    .text-emerald-300 { color: #6ee7b7; }
+    .text-amber-300 { color: #fcd34d; }
+    .text-amber-400 { color: #fbbf24; }
+    .text-orange-300 { color: #fdba74; }
+    .text-rose-300 { color: #fda4af; }
+
+    /* Backgrounds & Gradients */
+    .bg-white { background-color: #ffffff; }
+    .bg-\[\#090e1a\] { background-color: #090e1a; }
+    .bg-slate-600 { background-color: #475569; }
+    .bg-slate-700\/70 { background-color: rgba(51, 65, 85, 0.7); }
+    .bg-slate-800 { background-color: #1e293b; }
+    .bg-slate-800\/90 { background-color: rgba(30, 41, 59, 0.9); }
+    .bg-slate-900 { background-color: #0f172a; }
+    .bg-slate-900\/60 { background-color: rgba(15, 23, 42, 0.6); }
+    .bg-slate-900\/90 { background-color: rgba(15, 23, 42, 0.9); }
+    .bg-slate-950 { background-color: #020617; }
+    .bg-slate-950\/90 { background-color: rgba(2, 6, 23, 0.9); }
+    .bg-indigo-400 { background-color: #818cf8; }
+    .bg-indigo-500\/15 { background-color: rgba(99, 102, 241, 0.15); }
+    .bg-indigo-500\/20 { background-color: rgba(99, 102, 241, 0.2); }
+    .bg-indigo-600 { background-color: #4f46e5; }
+    .bg-cyan-400 { background-color: #22d3ee; }
+    .bg-cyan-500\/20 { background-color: rgba(6, 182, 212, 0.2); }
+    .bg-emerald-400 { background-color: #34d399; }
+    .bg-emerald-500\/20 { background-color: rgba(16, 185, 129, 0.2); }
+    .bg-amber-400 { background-color: #fbbf24; }
+    .bg-amber-500\/20 { background-color: rgba(245, 158, 11, 0.2); }
+    .bg-orange-500\/20 { background-color: rgba(249, 115, 22, 0.2); }
+    .bg-rose-500 { background-color: #f43f5e; }
+    .bg-rose-500\/20 { background-color: rgba(244, 63, 94, 0.2); }
+    .bg-rose-600\/90 { background-color: rgba(225, 29, 72, 0.9); }
+    .bg-sky-600 { background-color: #0284c7; }
+    .bg-gradient-to-br.from-indigo-500.to-cyan-500 { background-image: linear-gradient(to bottom right, #6366f1, #06b6d4); }
+
+    /* Borders & Radius */
+    .border { border-width: 1px; }
+    .border-b { border-bottom-width: 1px; }
+    .border-t { border-top-width: 1px; }
+    .border-slate-500 { border-color: #64748b; }
+    .border-slate-700 { border-color: #334155; }
+    .border-slate-700\/80 { border-color: rgba(51, 65, 85, 0.8); }
+    .border-slate-800 { border-color: #1e293b; }
+    .border-slate-800\/80 { border-color: rgba(30, 41, 59, 0.8); }
+    .border-indigo-500\/30 { border-color: rgba(99, 102, 241, 0.3); }
+    .border-indigo-500\/40 { border-color: rgba(99, 102, 241, 0.4); }
+    .border-cyan-500\/40 { border-color: rgba(6, 182, 212, 0.4); }
+    .border-emerald-500\/40 { border-color: rgba(16, 185, 129, 0.4); }
+    .border-amber-500\/40 { border-color: rgba(245, 158, 11, 0.4); }
+    .border-orange-500\/40 { border-color: rgba(249, 115, 22, 0.4); }
+    .border-rose-500\/40 { border-color: rgba(244, 63, 94, 0.4); }
+    .rounded { border-radius: 0.25rem; }
+    .rounded-md { border-radius: 0.375rem; }
+    .rounded-lg { border-radius: 0.5rem; }
+    .rounded-xl { border-radius: 0.75rem; }
+    .rounded-2xl { border-radius: 1rem; }
+    .rounded-full { border-radius: 9999px; }
+
+    /* Effects, Shadows & Interaction */
+    .opacity-75 { opacity: 0.75; }
+    .disabled\:opacity-40:disabled { opacity: 0.4; }
+    .shadow { box-shadow: 0 1px 3px 0 rgba(0,0,0,0.3), 0 1px 2px -1px rgba(0,0,0,0.3); }
+    .shadow-lg { box-shadow: 0 10px 15px -3px rgba(0,0,0,0.35), 0 4px 6px -4px rgba(0,0,0,0.35); }
+    .shadow-xl { box-shadow: 0 20px 25px -5px rgba(0,0,0,0.4), 0 8px 10px -6px rgba(0,0,0,0.4); }
+    .shadow-indigo-500\/20 { box-shadow: 0 10px 15px -3px rgba(99, 102, 241, 0.2), 0 4px 6px -4px rgba(99, 102, 241, 0.2); }
+    .shadow-indigo-600\/25 { box-shadow: 0 10px 15px -3px rgba(79, 70, 229, 0.25), 0 4px 6px -4px rgba(79, 70, 229, 0.25); }
+    .backdrop-blur-md { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+    .transition { transition: all 150ms cubic-bezier(0.4, 0, 0.2, 1); }
+    .transition-all { transition: all 150ms cubic-bezier(0.4, 0, 0.2, 1); }
+    .hover\:bg-indigo-500:hover { background-color: #6366f1; }
+    .hover\:bg-indigo-500\/25:hover { background-color: rgba(99, 102, 241, 0.25); }
+    .hover\:bg-slate-700:hover { background-color: #334155; }
+    .hover\:text-white:hover { color: #ffffff; }
+    .cursor-pointer { cursor: pointer; }
+    .cursor-crosshair { cursor: crosshair; }
+    .select-none { user-select: none; -webkit-user-select: none; }
+    .pointer-events-none { pointer-events: none; }
+    .accent-indigo-500 { accent-color: #6366f1; }
+
+    /* Responsive Breakpoints */
+    @media (min-width: 640px) {
+      .sm\:inline-flex { display: inline-flex; }
+      .sm\:p-4 { padding: 1rem; }
+      .sm\:text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+      .sm\:text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+      .sm\:min-h-\[460px\] { min-height: 460px; }
+      .sm\:h-\[295px\] { height: 295px; }
+    }
+    @media (min-width: 1024px) {
+      .lg\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+      .lg\:col-span-7 { grid-column: span 7 / span 7; }
+      .lg\:col-span-5 { grid-column: span 5 / span 5; }
+    }
+  </style>
+  <!-- 渐进增强加载 Tailwind CSS 与字体（不阻塞首屏渲染，国内弱网/离线均可秒开） -->
+  <script src="https://cdn.tailwindcss.com" async></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background-color: #0b1120;
+      color: #e2e8f0;
+    }
+    .font-mono-code {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    /* 自定义滚动条 */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0f172a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #475569;
+    }
+    /* 动画脉冲效果 */
+    @keyframes pulse-ring {
+      0% { transform: scale(0.95); opacity: 0.9; }
+      50% { transform: scale(1.15); opacity: 0.4; }
+      100% { transform: scale(0.95); opacity: 0.9; }
+    }
+    .svg-pulse {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: pulse-ring 1.8s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-950 text-slate-100 selection:bg-indigo-500 selection:text-white">
+
+  <!-- 顶部导航与控制栏 -->
+  <header class="bg-slate-900/90 border-b border-slate-800 backdrop-blur-md sticky top-0 z-30">
+    <div class="max-w-[1600px] mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- 标题区 -->
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-cyan-500 flex items-center justify-center shadow-lg shadow-indigo-500/20">
+          <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <circle cx="12" cy="5" r="2.5"></circle>
+            <circle cx="6" cy="12" r="2.5"></circle>
+            <circle cx="18" cy="12" r="2.5"></circle>
+            <circle cx="4" cy="19" r="2"></circle>
+            <circle cx="9" cy="19" r="2"></circle>
+            <path d="M10.5 7L7.5 10M13.5 7l3 3M5.3 14.3L4.4 17M6.8 14.3l1.6 2.7"></path>
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold tracking-tight text-white flex items-center gap-2">
+            KD 树构建与最近邻回溯剪枝演示
+            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">
+              100% 精确几何引擎
+            </span>
+          </h1>
+          <p class="text-xs text-slate-400">Python 稳定排序递归建树 · 欧氏超球面搜索 · 垂直投影剪枝推演</p>
+        </div>
+      </div>
+
+      <!-- 数据集与模式选择 -->
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="flex items-center bg-slate-800/90 p-1 rounded-xl border border-slate-700/80">
+          <button id="btn-preset-1" onclick="loadPreset(1)" class="px-3 py-1.5 rounded-lg text-xs font-medium transition-all bg-indigo-600 text-white shadow">
+            预设 1：经典例题 (Q: 3,7)
+          </button>
+          <button id="btn-preset-2" onclick="loadPreset(2)" class="px-3 py-1.5 rounded-lg text-xs font-medium transition-all text-slate-300 hover:text-white">
+            预设 2：高密度撞线题 (Q: 5,4)
+          </button>
+        </div>
+
+        <!-- 交互模式切换 -->
+        <div class="flex items-center bg-slate-800/90 p-1 rounded-xl border border-slate-700/80">
+          <button id="btn-mode-query" onclick="setClickMode('query')" class="px-2.5 py-1.5 rounded-lg text-xs font-medium transition-all bg-rose-600/90 text-white flex items-center gap-1" title="点击左侧画布设置新的查询目标点 Q">
+            <span class="w-2 h-2 rounded-full bg-white"></span>
+            点击设查询点 Q
+          </button>
+          <button id="btn-mode-add" onclick="setClickMode('add')" class="px-2.5 py-1.5 rounded-lg text-xs font-medium transition-all text-slate-300 hover:text-white flex items-center gap-1" title="点击左侧画布添加新的样本点并重建树">
+            <span>+ 添加样本点</span>
+          </button>
+        </div>
+
+        <button onclick="clearCustomPoints()" id="btn-reset-data" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition">
+          恢复默认点集
+        </button>
+
+        <a href="./" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-300 hover:text-white border border-indigo-500/30 transition flex items-center gap-1" title="返回《机器学习》全书刷题题库">
+          ← 返回题库
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主内容双视图区 -->
+  <main class="flex-1 max-w-[1600px] w-full mx-auto p-3 sm:p-4 grid grid-cols-1 lg:grid-cols-12 gap-4">
+
+    <!-- 左侧：2D 笛卡尔坐标系画布 (7列) -->
+    <section class="lg:col-span-7 bg-slate-900 rounded-2xl border border-slate-800 shadow-xl flex flex-col overflow-hidden">
+      <div class="px-4 py-2.5 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-slate-900/60">
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-cyan-400"></span>
+          <h2 class="text-sm font-semibold text-slate-200">2D 笛卡尔空间划分与超球面搜索视图</h2>
+        </div>
+        <!-- 图例 -->
+        <div class="flex flex-wrap items-center gap-3 text-[11px] text-slate-400">
+          <span class="flex items-center gap-1"><span class="w-3 h-0.5 bg-rose-500 inline-block"></span> X轴切分线</span>
+          <span class="flex items-center gap-1"><span class="w-3 h-0.5 bg-cyan-400 inline-block"></span> Y轴切分线</span>
+          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-rose-500 inline-block"></span> 查询点 Q</span>
+          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald-400 inline-block"></span> 当前最近 Best</span>
+          <span class="flex items-center gap-1"><span class="w-3 h-3 bg-slate-700/70 border border-slate-500 inline-block"></span> 已剪枝区域</span>
+        </div>
+      </div>
+
+      <!-- Canvas 容器 -->
+      <div id="canvas-wrapper" class="relative flex-1 min-h-[380px] sm:min-h-[460px] bg-[#090e1a] cursor-crosshair select-none">
+        <canvas id="kd-canvas" class="block w-full h-full"></canvas>
+        <!-- 左上角实时坐标悬浮提示 -->
+        <div id="hover-coord" class="pointer-events-none absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-slate-900/90 border border-slate-700/80 text-xs font-mono-code text-slate-300 shadow">
+          鼠标悬停查看坐标 · 点击画布设置 Q
+        </div>
+      </div>
+
+      <!-- 底部播放控制条 -->
+      <div class="px-4 py-3 bg-slate-900 border-t border-slate-800 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2">
+          <button onclick="stepReset()" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition" title="回到第 1 步">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M11 19l-7-7 7-7M19 19l-7-7 7-7"/></svg>
+          </button>
+          <button onclick="stepPrev()" id="btn-prev" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 disabled:opacity-40 text-xs font-semibold text-slate-100 border border-slate-700 transition flex items-center gap-1">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M15 19l-7-7 7-7"/></svg>
+            上一步
+          </button>
+          <button onclick="togglePlay()" id="btn-play" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-semibold text-white shadow-lg shadow-indigo-600/25 transition flex items-center gap-1.5">
+            <svg id="icon-play" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            <svg id="icon-pause" class="w-4 h-4 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+            <span id="text-play">自动演示</span>
+          </button>
+          <button onclick="stepNext()" id="btn-next" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 disabled:opacity-40 text-xs font-semibold text-slate-100 border border-slate-700 transition flex items-center gap-1">
+            下一步
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+
+        <!-- 进度条与速度控制 -->
+        <div class="flex items-center gap-4 flex-1 min-w-[200px] justify-end">
+          <div class="flex items-center gap-2 text-xs text-slate-400">
+            <span>速度</span>
+            <input id="speed-slider" type="range" min="300" max="2200" step="100" value="1100" class="w-20 accent-indigo-500 cursor-pointer" />
+          </div>
+          <div class="px-3 py-1 rounded-lg bg-slate-800 border border-slate-700 text-xs font-mono-code text-indigo-300">
+            步骤 <span id="step-counter" class="font-bold text-white">1</span> / <span id="step-total">1</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 右侧：KD 树结构图 + 逐步数学解说面板 (5列) -->
+    <section class="lg:col-span-5 flex flex-col gap-4">
+
+      <!-- 上半部分：KD 树形结构 SVG -->
+      <div class="bg-slate-900 rounded-2xl border border-slate-800 shadow-xl flex flex-col overflow-hidden">
+        <div class="px-4 py-2.5 border-b border-slate-800 flex items-center justify-between bg-slate-900/60">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-indigo-400"></span>
+            <h2 class="text-sm font-semibold text-slate-200">KD 树二叉树拓扑与剪枝状态</h2>
+          </div>
+          <div class="flex items-center gap-2 text-[11px] text-slate-400">
+            <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-amber-400"></span>当前访问</span>
+            <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-400"></span>最近邻 Best</span>
+            <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-slate-600"></span>已剪枝</span>
+          </div>
+        </div>
+        <div class="w-full h-[270px] sm:h-[295px] bg-[#090e1a] relative overflow-hidden flex items-center justify-center">
+          <svg id="tree-svg" class="w-full h-full" viewBox="0 0 540 290" preserveAspectRatio="xMidYMid meet"></svg>
+        </div>
+      </div>
+
+      <!-- 下半部分：逐步数学推导与回溯栈解说卡片 -->
+      <div class="flex-1 bg-slate-900 rounded-2xl border border-slate-800 shadow-xl p-4 flex flex-col justify-between gap-3">
+        <div>
+          <!-- 动作标签与当前指标 -->
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+            <span id="step-badge" class="px-2.5 py-1 rounded-lg text-xs font-bold tracking-wide bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+              初始状态
+            </span>
+            <div class="flex items-center gap-2 text-xs font-mono-code">
+              <span class="px-2 py-0.5 rounded bg-slate-800 text-rose-300 border border-slate-700">
+                Q = <strong id="info-query">(3, 7)</strong>
+              </span>
+              <span class="px-2 py-0.5 rounded bg-slate-800 text-emerald-300 border border-slate-700">
+                Best = <strong id="info-best">无</strong>
+              </span>
+              <span class="px-2 py-0.5 rounded bg-slate-800 text-amber-300 border border-slate-700">
+                r = <strong id="info-radius">∞</strong>
+              </span>
+            </div>
+          </div>
+
+          <!-- 步骤标题 -->
+          <h3 id="step-title" class="text-base font-bold text-white mb-1.5">
+            准备开始最近邻搜索
+          </h3>
+
+          <!-- 详细中文解说 -->
+          <p id="step-desc" class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-3">
+            点击“下一步”或“自动演示”，观察算法如何沿切分维度一路向下寻找初始保底节点，再逐层向上回溯并利用搜索圆判断是否剪枝。
+          </p>
+
+          <!-- 数学公式计算框 -->
+          <div class="p-3 rounded-xl bg-slate-950/90 border border-slate-800 font-mono-code text-xs text-cyan-300 leading-relaxed" id="step-math">
+            等待计算...
+          </div>
+        </div>
+
+        <!-- 底部：回溯栈（Recursion Stack）实时状态 -->
+        <div class="pt-2.5 border-t border-slate-800/80">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-xs font-semibold text-slate-400 flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+              递归回溯栈（Recursion Stack，待回溯检查的父节点）
+            </span>
+            <span class="text-[11px] text-slate-500">栈顶在右侧</span>
+          </div>
+          <div id="stack-container" class="flex flex-wrap items-center gap-1.5 min-h-[28px]">
+            <span class="text-xs text-slate-500 italic">空栈</span>
+          </div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <script>
+    /**
+     * =========================================================================
+     * KD 树构建与最近邻回溯剪枝核心引擎
+     * 严格遵循 Python 递归切片 + 稳定排序（Timsort等价） + 偏右中位数 (len // 2)
+     * =========================================================================
+     */
+
+    const PRESETS = {
+      1: {
+        name: "经典例题",
+        points: [
+          [4, 6], [2, 10], [6, 3], [4, 9],
+          [1, 12], [7, 1], [9, 3], [4, 3]
+        ],
+        query: [3, 7]
+      },
+      2: {
+        name: "高密度撞线练习题",
+        points: [
+          [6, 5], [2, 8], [8, 5], [3, 1],
+          [6, 2], [1, 5], [6, 9], [9, 4]
+        ],
+        query: [5, 4]
+      }
+    };
+
+    // 坐标系逻辑范围 [0, 14] x [0, 14]
+    const GRID_MIN = 0;
+    const GRID_MAX = 14;
+
+    // 全局应用状态
+    let currentPresetId = 1;
+    let points = [];
+    let queryPoint = [3, 7];
+    let kdRoot = null;
+    let steps = [];
+    let currentStepIdx = 0;
+    let isPlaying = false;
+    let playTimer = null;
+    let clickMode = 'query'; // 'query' | 'add'
+    let hoverGridCoord = null;
+
+    // 稳定排序辅助函数
+    function stableSortByAxis(arr, axis) {
+      return arr
+        .map((item, idx) => ({ item, idx }))
+        .sort((a, b) => {
+          if (a.item[axis] !== b.item[axis]) {
+            return a.item[axis] - b.item[axis];
+          }
+          return a.idx - b.idx; // 相同数值保持原列表先后顺序
+        })
+        .map(wrapper => wrapper.item);
+    }
+
+    // 欧氏距离计算
+    function euclideanDist(p1, p2) {
+      const dx = p1[0] - p2[0];
+      const dy = p1[1] - p2[1];
+      return Math.sqrt(dx * dx + dy * dy);
+    }
+
+    function fmtNum(n) {
+      if (n === Infinity) return "∞";
+      return Number.isInteger(n) ? n.toString() : n.toFixed(2);
+    }
+
+    function fmtPt(pt) {
+      return pt ? `(${pt[0]}, ${pt[1]})` : "无";
+    }
+
+    /**
+     * 递归构建 KD 树，同时记录每个节点在 2D 平面上的边界矩形 bounds: {minX, maxX, minY, maxY}
+     * 以便精确绘制限制在父区域内的分割超平面与剪枝阴影区域
+     */
+    let nodeIdCounter = 0;
+    function buildKDTree(pts, depth = 0, bounds = { minX: GRID_MIN, maxX: GRID_MAX, minY: GRID_MIN, maxY: GRID_MAX }) {
+      if (!pts || pts.length === 0) return null;
+
+      const axis = depth % 2; // 0: X轴, 1: Y轴
+      const sorted = stableSortByAxis(pts, axis);
+      const mid = Math.floor(sorted.length / 2);
+      const medianPoint = sorted[mid];
+
+      const node = {
+        id: ++nodeIdCounter,
+        point: medianPoint,
+        axis: axis, // 0 = X, 1 = Y
+        depth: depth,
+        bounds: { ...bounds },
+        left: null,
+        right: null,
+        // 用于 SVG 布局的坐标
+        svgX: 0,
+        svgY: 0
+      };
+
+      const leftPts = sorted.slice(0, mid);
+      const rightPts = sorted.slice(mid + 1);
+
+      if (axis === 0) {
+        // 按 X 轴切分：左子树 X <= medianPoint[0]，右子树 X >= medianPoint[0]
+        node.left = buildKDTree(leftPts, depth + 1, {
+          ...bounds,
+          maxX: medianPoint[0]
+        });
+        node.right = buildKDTree(rightPts, depth + 1, {
+          ...bounds,
+          minX: medianPoint[0]
+        });
+      } else {
+        // 按 Y 轴切分：左子树 Y <= medianPoint[1]，右子树 Y >= medianPoint[1]
+        node.left = buildKDTree(leftPts, depth + 1, {
+          ...bounds,
+          maxY: medianPoint[1]
+        });
+        node.right = buildKDTree(rightPts, depth + 1, {
+          ...bounds,
+          minY: medianPoint[1]
+        });
+      }
+
+      return node;
+    }
+
+    // 计算 SVG 树节点布局坐标（中序分配水平槽位，保证绝不重叠）
+    function layoutTreeSVG(root) {
+      if (!root) return;
+      let maxDepth = 0;
+      const nodesInOrder = [];
+
+      function traverse(n) {
+        if (!n) return;
+        if (n.depth > maxDepth) maxDepth = n.depth;
+        traverse(n.left);
+        nodesInOrder.push(n);
+        traverse(n.right);
+      }
+      traverse(root);
+
+      const width = 540;
+      const height = 290;
+      const padX = 36;
+      const padY = 34;
+      const usableW = width - padX * 2;
+      const usableH = height - padY * 2;
+      const levelH = maxDepth === 0 ? 0 : usableH / maxDepth;
+
+      nodesInOrder.forEach((n, i) => {
+        n.svgX = nodesInOrder.length === 1
+          ? width / 2
+          : padX + (i / (nodesInOrder.length - 1)) * usableW;
+        n.svgY = padY + n.depth * levelH;
+      });
+    }
+
+    /**
+     * 收集某个子树的所有节点 ID（用于剪枝时一次性标记整棵子树）
+     */
+    function collectSubtreeIds(node, result = []) {
+      if (!node) return result;
+      result.push(node.id);
+      collectSubtreeIds(node.left, result);
+      collectSubtreeIds(node.right, result);
+      return result;
+    }
+
+    /**
+     * 生成最近邻回溯剪枝搜索的全量状态快照序列
+     */
+    function generateSearchSteps(root, q) {
+      const recordedSteps = [];
+      if (!root) return recordedSteps;
+
+      let bestNode = null;
+      let bestDist = Infinity;
+      const visitedIds = new Set();
+      const prunedIds = new Set();
+      const prunedRegions = []; // { bounds, label }
+      const stack = []; // 存节点对象
+
+      function pushSnapshot(meta) {
+        recordedSteps.push({
+          type: meta.type,           // 'start' | 'descend' | 'leaf' | 'backtrack' | 'update' | 'prune' | 'cross' | 'done'
+          badge: meta.badge,
+          title: meta.title,
+          desc: meta.desc,
+          math: meta.math,
+          activeNodeId: meta.activeNode ? meta.activeNode.id : null,
+          activeNode: meta.activeNode || null,
+          bestNodeId: bestNode ? bestNode.id : null,
+          bestPoint: bestNode ? [...bestNode.point] : null,
+          bestDist: bestDist,
+          visitedIds: new Set(visitedIds),
+          prunedIds: new Set(prunedIds),
+          prunedRegions: prunedRegions.map(r => ({ ...r })),
+          stackSnapshot: stack.map(n => ({ id: n.id, point: [...n.point], axis: n.axis })),
+          projectionLine: meta.projectionLine || null // { from: [x1,y1], to: [x2,y2], axisDist, crossed }
+        });
+      }
+
+      pushSnapshot({
+        type: 'start',
+        badge: '0. 初始化搜索',
+        title: `准备查找距离目标点 Q${fmtPt(q)} 最近的节点`,
+        desc: `KD 树已按 Python 稳定排序与中位数规则构建完成。现在从根节点 ${fmtPt(root.point)} 出发，先沿切分维度一路向下寻找“保底最近点”。`,
+        math: `目标查询点 Q = ${fmtPt(q)}\n当前最短距离半径 r = ∞`,
+        activeNode: root
+      });
+
+      function search(node) {
+        if (!node) return;
+
+        const axisName = node.axis === 0 ? 'X' : 'Y';
+        const qVal = q[node.axis];
+        const pVal = node.point[node.axis];
+        const goLeft = qVal <= pVal;
+        const primaryChild = goLeft ? node.left : node.right;
+        const secondaryChild = goLeft ? node.right : node.left;
+
+        // 1. 下探过程
+        if (primaryChild) {
+          stack.push(node);
+          pushSnapshot({
+            type: 'descend',
+            badge: '1. 向下二分探测',
+            title: `经过节点 ${fmtPt(node.point)}（按 ${axisName} 轴切分），向${goLeft ? '左' : '右'}子树下探`,
+            desc: `比较目标点 Q 与当前节点的 ${axisName} 坐标：Q.${axisName} (${qVal}) ${goLeft ? '≤' : '>'} ${pVal}，因此进入${goLeft ? '左' : '右'}子树，并将 ${fmtPt(node.point)} 压入回溯栈。`,
+            math: `切分轴：${axisName} 轴（超平面 ${axisName} = ${pVal}）\n比较：${qVal} ${goLeft ? '≤' : '>'} ${pVal}  →  选择${goLeft ? '左' : '右'}分支，入栈 ${fmtPt(node.point)}`,
+            activeNode: node
+          });
+
+          search(primaryChild);
+          stack.pop();
+        } else if (secondaryChild) {
+          // 特殊情况：首选分支为空，但另一侧分支存在（例如左子树为空但有右子树）
+          stack.push(node);
+          pushSnapshot({
+            type: 'descend',
+            badge: '1. 向下探测（首选侧为空）',
+            title: `节点 ${fmtPt(node.point)} 的${goLeft ? '左' : '右'}分支为空，暂将其压入回溯栈`,
+            desc: `虽然 Q.${axisName} (${qVal}) ${goLeft ? '≤' : '>'} ${pVal}，但该侧没有子节点。直接进入回溯检查阶段。`,
+            math: `切分轴：${axisName} 轴（${axisName} = ${pVal}）\n${goLeft ? '左' : '右'}子树为 None，准备在当前节点计算距离`,
+            activeNode: node
+          });
+          stack.pop();
+        }
+
+        // 2. 抵达当前节点进行距离计算与回溯判断
+        visitedIds.add(node.id);
+        const dist = euclideanDist(q, node.point);
+        const isLeaf = !node.left && !node.right;
+        const dx = q[0] - node.point[0];
+        const dy = q[1] - node.point[1];
+        const distFormula = `d(Q, ${fmtPt(node.point)}) = √((${q[0]}-${node.point[0]})² + (${q[1]}-${node.point[1]})²) = √(${dx * dx + dy * dy}) ≈ ${fmtNum(dist)}`;
+
+        if (dist < bestDist) {
+          const prevBestStr = bestNode ? `${fmtPt(bestNode.point)} (r=${fmtNum(bestDist)})` : "无 (r=∞)";
+          bestNode = node;
+          bestDist = dist;
+
+          pushSnapshot({
+            type: isLeaf ? 'leaf' : 'update',
+            badge: isLeaf ? '2. 抵达叶子 · 锁定保底点' : '2. 回溯更新 · 发现更近点！',
+            title: isLeaf
+              ? `抵达叶子节点 ${fmtPt(node.point)}，设为初始最近邻！`
+              : `回溯到 ${fmtPt(node.point)}，距离更近，更新 Best！`,
+            desc: isLeaf
+              ? `一路下探到达叶子 ${fmtPt(node.point)}，计算它到 Q 的欧氏距离为 ${fmtNum(dist)}，作为当前搜索圆的初始半径 r。`
+              : `计算父节点 ${fmtPt(node.point)} 到 Q 的距离为 ${fmtNum(dist)}，小于原最短距离（${prevBestStr}），搜索圆半径缩小为 ${fmtNum(dist)}！`,
+            math: `${distFormula}\n更新结果：Best = ${fmtPt(bestNode.point)}，新半径 r = ${fmtNum(bestDist)}`,
+            activeNode: node
+          });
+        } else {
+          pushSnapshot({
+            type: 'backtrack',
+            badge: '2. 回溯检查当前节点',
+            title: `回溯至 ${fmtPt(node.point)}，距离 ${fmtNum(dist)} ≥ 当前 r (${fmtNum(bestDist)})`,
+            desc: `计算节点 ${fmtPt(node.point)} 到 Q 的欧氏距离为 ${fmtNum(dist)}，没有超过当前冠军 ${fmtPt(bestNode.point)}（r = ${fmtNum(bestDist)}），保持 Best 不变。`,
+            math: `${distFormula}\n比较：${fmtNum(dist)} ≥ r (${fmtNum(bestDist)})  →  不更新 Best`,
+            activeNode: node
+          });
+        }
+
+        // 3. 检查是否需要跨过切分线去另一侧子树（几何剪枝核心！）
+        if (secondaryChild) {
+          const axisDist = Math.abs(qVal - pVal);
+          const crossed = axisDist < bestDist;
+          const projFrom = [...q];
+          const projTo = node.axis === 0 ? [pVal, q[1]] : [q[0], pVal];
+
+          // 计算另一侧子树对应的被剪枝空间区域
+          const secondaryBounds = { ...node.bounds };
+          if (node.axis === 0) {
+            if (goLeft) secondaryBounds.minX = pVal; // 另一侧是右半区 X >= pVal
+            else secondaryBounds.maxX = pVal;        // 另一侧是左半区 X <= pVal
+          } else {
+            if (goLeft) secondaryBounds.minY = pVal; // 另一侧是上半区 Y >= pVal
+            else secondaryBounds.maxY = pVal;        // 另一侧是下半区 Y <= pVal
+          }
+
+          if (crossed) {
+            pushSnapshot({
+              type: 'cross',
+              badge: '3. 跨线排查 · 搜索圆相交！',
+              title: `垂直距离 ${fmtNum(axisDist)} < r (${fmtNum(bestDist)})，必须跨过 ${axisName}=${pVal} 搜索！`,
+              desc: `以 Q 为圆心、r=${fmtNum(bestDist)} 为半径的圆跨过了切分线 ${axisName}=${pVal}，说明另一侧子树 ${fmtPt(secondaryChild.point)} 所在区域可能藏有更近的点，必须进入排查！`,
+              math: `点到切分线垂直距离：|Q.${axisName} - ${pVal}| = |${qVal} - ${pVal}| = ${fmtNum(axisDist)}\n判定：${fmtNum(axisDist)} < r (${fmtNum(bestDist)})  →  圆与超平面相交，进入另一侧子树！`,
+              activeNode: node,
+              projectionLine: { from: projFrom, to: projTo, axisDist, crossed: true }
+            });
+
+            search(secondaryChild);
+          } else {
+            // 触发剪枝！标记整棵 secondaryChild 子树及空间区域
+            const subIds = collectSubtreeIds(secondaryChild);
+            subIds.forEach(id => prunedIds.add(id));
+            prunedRegions.push({
+              bounds: secondaryBounds,
+              nodePoint: [...node.point],
+              axisName,
+              pVal
+            });
+
+            pushSnapshot({
+              type: 'prune',
+              badge: '3. 触发剪枝 · 整枝跳过！',
+              title: `垂直距离 ${fmtNum(axisDist)} ≥ r (${fmtNum(bestDist)})，直接剪枝另一侧子树！`,
+              desc: `Q 到切分线 ${axisName}=${pVal} 的垂直距离为 ${fmtNum(axisDist)}，搜索圆（半径 ${fmtNum(bestDist)}）根本摸不到该切分线。另一侧区域（含 ${fmtPt(secondaryChild.point)} 等 ${subIds.length} 个节点）保底距离 ≥ ${fmtNum(axisDist)}，全部直接剪掉！`,
+              math: `点到切分线垂直距离：|Q.${axisName} - ${pVal}| = |${qVal} - ${pVal}| = ${fmtNum(axisDist)}\n判定：${fmtNum(axisDist)} ≥ r (${fmtNum(bestDist)})  →  剪枝跳过 ${subIds.length} 个节点！`,
+              activeNode: node,
+              projectionLine: { from: projFrom, to: projTo, axisDist, crossed: false }
+            });
+          }
+        }
+      }
+
+      search(root);
+
+      pushSnapshot({
+        type: 'done',
+        badge: '4. 搜索完成',
+        title: `全部回溯结束！最近邻节点为 ${fmtPt(bestNode.point)}`,
+        desc: `回溯栈已清空。在所有 ${points.length} 个样本点中，距离 Q${fmtPt(q)} 最近的节点是 ${fmtPt(bestNode.point)}，最短欧氏距离 r = ${fmtNum(bestDist)}（共剪枝跳过 ${prunedIds.size} 个节点）。`,
+        math: `最终最近邻：Best = ${fmtPt(bestNode.point)}\n最短欧氏距离：r = ${fmtNum(bestDist)}  |  剪枝节省节点数：${prunedIds.size}`,
+        activeNode: bestNode
+      });
+
+      return recordedSteps;
+    }
+
+    /**
+     * =========================================================================
+     * 左侧 2D 笛卡尔坐标系 HTML5 Canvas 精确渲染
+     * =========================================================================
+     */
+    const canvas = document.getElementById('kd-canvas');
+    const ctx = canvas.getContext('2d');
+
+    function getCanvasTransform() {
+      const dpr = window.devicePixelRatio || 1;
+      const rect = canvas.getBoundingClientRect();
+      const w = rect.width;
+      const h = rect.height;
+      const padLeft = 44;
+      const padRight = 24;
+      const padTop = 24;
+      const padBottom = 38;
+
+      const plotW = Math.max(100, w - padLeft - padRight);
+      const plotH = Math.max(100, h - padTop - padBottom);
+      const size = Math.min(plotW, plotH);
+
+      // 居中正方形坐标系，保证 X 和 Y 比例严格 1:1，这样搜索圆才是绝对正圆！
+      const offsetX = padLeft + (plotW - size) / 2;
+      const offsetY = padTop + (plotH - size) / 2;
+      const scale = size / (GRID_MAX - GRID_MIN);
+
+      return {
+        dpr, w, h, offsetX, offsetY, size, scale,
+        toPxX: (gx) => offsetX + (gx - GRID_MIN) * scale,
+        toPxY: (gy) => offsetY + size - (gy - GRID_MIN) * scale,
+        toGridX: (px) => GRID_MIN + (px - offsetX) / scale,
+        toGridY: (py) => GRID_MIN + (offsetY + size - py) / scale
+      };
+    }
+
+    function drawCanvas() {
+      const tf = getCanvasTransform();
+      if (canvas.width !== Math.floor(tf.w * tf.dpr) || canvas.height !== Math.floor(tf.h * tf.dpr)) {
+        canvas.width = Math.floor(tf.w * tf.dpr);
+        canvas.height = Math.floor(tf.h * tf.dpr);
+      }
+
+      ctx.save();
+      ctx.scale(tf.dpr, tf.dpr);
+      ctx.clearRect(0, 0, tf.w, tf.h);
+
+      const step = steps[currentStepIdx] || null;
+
+      // 1. 绘制背景网格与坐标轴
+      ctx.strokeStyle = '#1e293b';
+      ctx.lineWidth = 1;
+      ctx.font = '11px "JetBrains Mono", monospace';
+      ctx.fillStyle = '#64748b';
+
+      for (let g = GRID_MIN; g <= GRID_MAX; g++) {
+        const px = tf.toPxX(g);
+        const py = tf.toPxY(g);
+
+        // 垂直网格线
+        ctx.beginPath();
+        ctx.moveTo(px, tf.offsetY);
+        ctx.lineTo(px, tf.offsetY + tf.size);
+        ctx.strokeStyle = g === 0 ? '#475569' : '#162033';
+        ctx.lineWidth = g === 0 ? 1.5 : 1;
+        ctx.stroke();
+
+        // 水平网格线
+        ctx.beginPath();
+        ctx.moveTo(tf.offsetX, py);
+        ctx.lineTo(tf.offsetX + tf.size, py);
+        ctx.strokeStyle = g === 0 ? '#475569' : '#162033';
+        ctx.lineWidth = g === 0 ? 1.5 : 1;
+        ctx.stroke();
+
+        // X 轴刻度文字
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'top';
+        ctx.fillText(g.toString(), px, tf.offsetY + tf.size + 6);
+
+        // Y 轴刻度文字
+        ctx.textAlign = 'right';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(g.toString(), tf.offsetX - 8, py);
+      }
+
+      // 轴名称标注
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = 'bold 12px "Inter", sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText('X', tf.offsetX + tf.size + 8, tf.offsetY + tf.size - 4);
+      ctx.textAlign = 'center';
+      ctx.fillText('Y', tf.offsetX, tf.offsetY - 12);
+
+      // 2. 绘制已剪枝的空间阴影区域
+      if (step && step.prunedRegions.length > 0) {
+        step.prunedRegions.forEach(reg => {
+          const x1 = tf.toPxX(reg.bounds.minX);
+          const x2 = tf.toPxX(reg.bounds.maxX);
+          const y1 = tf.toPxY(reg.bounds.maxY);
+          const y2 = tf.toPxY(reg.bounds.minY);
+          const rw = x2 - x1;
+          const rh = y2 - y1;
+
+          ctx.fillStyle = 'rgba(100, 116, 139, 0.16)';
+          ctx.fillRect(x1, y1, rw, rh);
+
+          // 绘制斜向剪枝纹理线
+          ctx.save();
+          ctx.beginPath();
+          ctx.rect(x1, y1, rw, rh);
+          ctx.clip();
+          ctx.strokeStyle = 'rgba(148, 163, 184, 0.18)';
+          ctx.lineWidth = 1;
+          for (let d = -rh; d < rw + rh; d += 12) {
+            ctx.beginPath();
+            ctx.moveTo(x1 + d, y1);
+            ctx.lineTo(x1 + d - rh, y2);
+            ctx.stroke();
+          }
+          ctx.restore();
+
+          // 区域中心标注“已剪枝”
+          if (rw > 36 && rh > 24) {
+            ctx.fillStyle = 'rgba(148, 163, 184, 0.55)';
+            ctx.font = 'bold 11px "Inter", sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('已剪枝区域', x1 + rw / 2, y1 + rh / 2);
+          }
+        });
+      }
+
+      // 3. 递归绘制 KD 树分割超平面（严格限制在父边界内）
+      function drawSplitLines(node) {
+        if (!node) return;
+        const isActive = step && step.activeNodeId === node.id;
+
+        ctx.save();
+        if (node.axis === 0) {
+          // 垂直分割线 X = node.point[0]
+          const px = tf.toPxX(node.point[0]);
+          const pyTop = tf.toPxY(node.bounds.maxY);
+          const pyBot = tf.toPxY(node.bounds.minY);
+          ctx.beginPath();
+          ctx.moveTo(px, pyTop);
+          ctx.lineTo(px, pyBot);
+          ctx.strokeStyle = isActive ? '#fb7185' : 'rgba(244, 63, 94, 0.55)';
+          ctx.lineWidth = isActive ? 3 : 1.6;
+          if (!isActive) ctx.setLineDash([5, 4]);
+          ctx.stroke();
+        } else {
+          // 水平分割线 Y = node.point[1]
+          const py = tf.toPxY(node.point[1]);
+          const pxLeft = tf.toPxX(node.bounds.minX);
+          const pxRight = tf.toPxX(node.bounds.maxX);
+          ctx.beginPath();
+          ctx.moveTo(pxLeft, py);
+          ctx.lineTo(pxRight, py);
+          ctx.strokeStyle = isActive ? '#22d3ee' : 'rgba(34, 211, 238, 0.55)';
+          ctx.lineWidth = isActive ? 3 : 1.6;
+          if (!isActive) ctx.setLineDash([5, 4]);
+          ctx.stroke();
+        }
+        ctx.restore();
+
+        drawSplitLines(node.left);
+        drawSplitLines(node.right);
+      }
+      drawSplitLines(kdRoot);
+
+      // 4. 绘制搜索圆（以 Q 为圆心，当前 bestDist 为半径）
+      const qx = tf.toPxX(queryPoint[0]);
+      const qy = tf.toPxY(queryPoint[1]);
+
+      if (step && step.bestDist < Infinity) {
+        const radiusPx = step.bestDist * tf.scale;
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(qx, qy, radiusPx, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(16, 185, 129, 0.10)';
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(52, 211, 153, 0.85)';
+        ctx.lineWidth = 2;
+        ctx.setLineDash([6, 4]);
+        ctx.stroke();
+        ctx.restore();
+
+        // 绘制 Q 到当前 Best 点的欧氏距离连线
+        if (step.bestPoint) {
+          const bx = tf.toPxX(step.bestPoint[0]);
+          const by = tf.toPxY(step.bestPoint[1]);
+          ctx.save();
+          ctx.beginPath();
+          ctx.moveTo(qx, qy);
+          ctx.lineTo(bx, by);
+          ctx.strokeStyle = '#34d399';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+
+          // 连线中点标注 r 数值
+          const midX = (qx + bx) / 2;
+          const midY = (qy + by) / 2;
+          ctx.fillStyle = '#064e3b';
+          ctx.fillRect(midX - 24, midY - 9, 48, 18);
+          ctx.strokeStyle = '#10b981';
+          ctx.lineWidth = 1;
+          ctx.strokeRect(midX - 24, midY - 9, 48, 18);
+          ctx.fillStyle = '#6ee7b7';
+          ctx.font = 'bold 10px "JetBrains Mono", monospace';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(`r=${fmtNum(step.bestDist)}`, midX, midY);
+          ctx.restore();
+        }
+      }
+
+      // 5. 绘制剪枝判定时的垂直投影距离线段 |Q_axis - P_axis|
+      if (step && step.projectionLine) {
+        const p1x = tf.toPxX(step.projectionLine.from[0]);
+        const p1y = tf.toPxY(step.projectionLine.from[1]);
+        const p2x = tf.toPxX(step.projectionLine.to[0]);
+        const p2y = tf.toPxY(step.projectionLine.to[1]);
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(p1x, p1y);
+        ctx.lineTo(p2x, p2y);
+        ctx.strokeStyle = step.projectionLine.crossed ? '#f59e0b' : '#94a3b8';
+        ctx.lineWidth = 2.5;
+        ctx.setLineDash([3, 3]);
+        ctx.stroke();
+
+        // 垂足小方块
+        ctx.fillStyle = step.projectionLine.crossed ? '#f59e0b' : '#cbd5e1';
+        ctx.beginPath();
+        ctx.arc(p2x, p2y, 4, 0, Math.PI * 2);
+        ctx.fill();
+
+        // 标注垂直距离
+        const mx = (p1x + p2x) / 2;
+        const my = (p1y + p2y) / 2 - 12;
+        ctx.fillStyle = '#1e293b';
+        ctx.fillRect(mx - 28, my - 9, 56, 18);
+        ctx.fillStyle = step.projectionLine.crossed ? '#fcd34d' : '#e2e8f0';
+        ctx.font = 'bold 10px "JetBrains Mono", monospace';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(`d⊥=${fmtNum(step.projectionLine.axisDist)}`, mx, my);
+        ctx.restore();
+      }
+
+      // 6. 绘制所有 KD 树样本点及标签
+      function drawNodes(node) {
+        if (!node) return;
+        const px = tf.toPxX(node.point[0]);
+        const py = tf.toPxY(node.point[1]);
+
+        const isActive = step && step.activeNodeId === node.id;
+        const isBest = step && step.bestNodeId === node.id;
+        const isPruned = step && step.prunedIds.has(node.id);
+        const isVisited = step && step.visitedIds.has(node.id);
+
+        // 外光环
+        if (isActive || isBest) {
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(px, py, 12, 0, Math.PI * 2);
+          ctx.fillStyle = isBest ? 'rgba(16, 185, 129, 0.28)' : 'rgba(245, 158, 11, 0.32)';
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // 节点圆点
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(px, py, isActive || isBest ? 6.5 : 5, 0, Math.PI * 2);
+        if (isBest) {
+          ctx.fillStyle = '#10b981';
+          ctx.strokeStyle = '#ecfdf5';
+        } else if (isActive) {
+          ctx.fillStyle = '#f59e0b';
+          ctx.strokeStyle = '#fffbeb';
+        } else if (isPruned) {
+          ctx.fillStyle = '#475569';
+          ctx.strokeStyle = '#64748b';
+        } else if (isVisited) {
+          ctx.fillStyle = '#6366f1';
+          ctx.strokeStyle = '#e0e7ff';
+        } else {
+          ctx.fillStyle = '#38bdf8';
+          ctx.strokeStyle = '#0f172a';
+        }
+        ctx.lineWidth = 2;
+        ctx.fill();
+        ctx.stroke();
+
+        // 若被剪枝，画小叉号
+        if (isPruned) {
+          ctx.strokeStyle = '#ef4444';
+          ctx.lineWidth = 1.8;
+          ctx.beginPath();
+          ctx.moveTo(px - 5, py - 5);
+          ctx.lineTo(px + 5, py + 5);
+          ctx.moveTo(px + 5, py - 5);
+          ctx.lineTo(px - 5, py + 5);
+          ctx.stroke();
+        }
+
+        // 坐标标签（智能偏移避免出界）
+        const label = `(${node.point[0]},${node.point[1]})`;
+        ctx.font = (isActive || isBest) ? 'bold 11px "JetBrains Mono", monospace' : '11px "JetBrains Mono", monospace';
+        ctx.fillStyle = isBest ? '#6ee7b7' : isActive ? '#fde68a' : isPruned ? '#64748b' : '#cbd5e1';
+        const offsetLabelX = node.point[0] >= GRID_MAX - 1 ? -10 : 9;
+        const offsetLabelY = node.point[1] >= GRID_MAX - 1 ? 12 : -8;
+        ctx.textAlign = node.point[0] >= GRID_MAX - 1 ? 'right' : 'left';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(label, px + offsetLabelX, py + offsetLabelY);
+        ctx.restore();
+
+        drawNodes(node.left);
+        drawNodes(node.right);
+      }
+      drawNodes(kdRoot);
+
+      // 7. 绘制目标查询点 Q
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(qx, qy, 13, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(244, 63, 94, 0.25)';
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.arc(qx, qy, 6.5, 0, Math.PI * 2);
+      ctx.fillStyle = '#f43f5e';
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 2;
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = '#fda4af';
+      ctx.font = 'bold 12px "JetBrains Mono", monospace';
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'bottom';
+      ctx.fillText(`Q(${queryPoint[0]},${queryPoint[1]})`, qx + 9, qy - 6);
+      ctx.restore();
+
+      // 8. 鼠标悬停预览十字准星
+      if (hoverGridCoord) {
+        const hx = tf.toPxX(hoverGridCoord[0]);
+        const hy = tf.toPxY(hoverGridCoord[1]);
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(hx, hy, 5, 0, Math.PI * 2);
+        ctx.strokeStyle = clickMode === 'query' ? '#fb7185' : '#38bdf8';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      ctx.restore();
+    }
+
+    /**
+     * =========================================================================
+     * 右侧 KD 树 SVG 结构渲染
+     * =========================================================================
+     */
+    function drawTreeSVG() {
+      const svg = document.getElementById('tree-svg');
+      svg.innerHTML = '';
+      if (!kdRoot) return;
+
+      const step = steps[currentStepIdx] || null;
+      const ns = 'http://www.w3.org/2000/svg';
+
+      // 先画连线
+      function drawEdges(node) {
+        if (!node) return;
+        [node.left, node.right].forEach((child, idx) => {
+          if (!child) return;
+          const isPrunedEdge = step && step.prunedIds.has(child.id);
+          const inStackEdge = step &&
+            step.stackSnapshot.some(s => s.id === node.id) &&
+            (step.activeNodeId === child.id || step.stackSnapshot.some(s => s.id === child.id));
+
+          const line = document.createElementNS(ns, 'line');
+          line.setAttribute('x1', node.svgX);
+          line.setAttribute('y1', node.svgY);
+          line.setAttribute('x2', child.svgX);
+          line.setAttribute('y2', child.svgY);
+          line.setAttribute('stroke', isPrunedEdge ? '#475569' : inStackEdge ? '#f59e0b' : '#334155');
+          line.setAttribute('stroke-width', inStackEdge ? '2.5' : '1.8');
+          if (isPrunedEdge) {
+            line.setAttribute('stroke-dasharray', '4 4');
+          }
+          svg.appendChild(line);
+
+          // 边上的 L / R 标记
+          const midX = (node.svgX + child.svgX) / 2 + (idx === 0 ? -7 : 7);
+          const midY = (node.svgY + child.svgY) / 2 - 3;
+          const lrText = document.createElementNS(ns, 'text');
+          lrText.setAttribute('x', midX);
+          lrText.setAttribute('y', midY);
+          lrText.setAttribute('text-anchor', 'middle');
+          lrText.setAttribute('fill', '#64748b');
+          lrText.setAttribute('font-size', '9');
+          lrText.setAttribute('font-family', 'JetBrains Mono, monospace');
+          lrText.textContent = idx === 0 ? 'L' : 'R';
+          svg.appendChild(lrText);
+
+          drawEdges(child);
+        });
+      }
+      drawEdges(kdRoot);
+
+      // 再画节点圆圈与标签
+      function drawVertices(node) {
+        if (!node) return;
+        const isActive = step && step.activeNodeId === node.id;
+        const isBest = step && step.bestNodeId === node.id;
+        const isPruned = step && step.prunedIds.has(node.id);
+        const isVisited = step && step.visitedIds.has(node.id);
+        const inStack = step && step.stackSnapshot.some(s => s.id === node.id);
+
+        const g = document.createElementNS(ns, 'g');
+
+        // 高亮光环
+        if (isActive || isBest) {
+          const halo = document.createElementNS(ns, 'circle');
+          halo.setAttribute('cx', node.svgX);
+          halo.setAttribute('cy', node.svgY);
+          halo.setAttribute('r', '23');
+          halo.setAttribute('fill', isBest ? 'rgba(16, 185, 129, 0.25)' : 'rgba(245, 158, 11, 0.28)');
+          halo.setAttribute('class', 'svg-pulse');
+          g.appendChild(halo);
+        }
+
+        // 节点主圆
+        const circle = document.createElementNS(ns, 'circle');
+        circle.setAttribute('cx', node.svgX);
+        circle.setAttribute('cy', node.svgY);
+        circle.setAttribute('r', '18');
+
+        let fill = '#1e293b';
+        let stroke = node.axis === 0 ? '#f43f5e' : '#22d3ee';
+        if (isBest) {
+          fill = '#065f46';
+          stroke = '#10b981';
+        } else if (isActive) {
+          fill = '#78350f';
+          stroke = '#f59e0b';
+        } else if (isPruned) {
+          fill = '#0f172a';
+          stroke = '#475569';
+        } else if (inStack) {
+          fill = '#312e81';
+          stroke = '#818cf8';
+        } else if (isVisited) {
+          fill = '#1e1b4b';
+          stroke = '#6366f1';
+        }
+
+        circle.setAttribute('fill', fill);
+        circle.setAttribute('stroke', stroke);
+        circle.setAttribute('stroke-width', isActive || isBest ? '2.8' : '2');
+        if (isPruned) circle.setAttribute('stroke-dasharray', '3 2');
+        g.appendChild(circle);
+
+        // 节点坐标文字
+        const text = document.createElementNS(ns, 'text');
+        text.setAttribute('x', node.svgX);
+        text.setAttribute('y', node.svgY + 3.5);
+        text.setAttribute('text-anchor', 'middle');
+        text.setAttribute('fill', isPruned ? '#64748b' : '#f8fafc');
+        text.setAttribute('font-size', '10.5');
+        text.setAttribute('font-weight', 'bold');
+        text.setAttribute('font-family', 'JetBrains Mono, monospace');
+        text.textContent = `${node.point[0]},${node.point[1]}`;
+        g.appendChild(text);
+
+        // 节点下方切分轴小徽章 (X=4 / Y=10)
+        const axisTag = document.createElementNS(ns, 'text');
+        axisTag.setAttribute('x', node.svgX);
+        axisTag.setAttribute('y', node.svgY + 29);
+        axisTag.setAttribute('text-anchor', 'middle');
+        axisTag.setAttribute('fill', isPruned ? '#475569' : (node.axis === 0 ? '#fda4af' : '#67e8f9'));
+        axisTag.setAttribute('font-size', '9.5');
+        axisTag.setAttribute('font-family', 'JetBrains Mono, monospace');
+        axisTag.textContent = `${node.axis === 0 ? 'X' : 'Y'}=${node.point[node.axis]}`;
+        g.appendChild(axisTag);
+
+        // 剪枝叉号覆盖
+        if (isPruned) {
+          const x1 = node.svgX - 12, y1 = node.svgY - 12;
+          const x2 = node.svgX + 12, y2 = node.svgY + 12;
+          const cross = document.createElementNS(ns, 'path');
+          cross.setAttribute('d', `M${x1},${y1} L${x2},${y2} M${x2},${y1} L${x1},${y2}`);
+          cross.setAttribute('stroke', '#ef4444');
+          cross.setAttribute('stroke-width', '2');
+          g.appendChild(cross);
+        }
+
+        svg.appendChild(g);
+
+        drawVertices(node.left);
+        drawVertices(node.right);
+      }
+      drawVertices(kdRoot);
+    }
+
+    /**
+     * =========================================================================
+     * 更新解说面板与交互控制
+     * =========================================================================
+     */
+    function updateUI() {
+      const step = steps[currentStepIdx];
+      if (!step) return;
+
+      // 更新进度计数与按钮状态
+      document.getElementById('step-counter').textContent = currentStepIdx + 1;
+      document.getElementById('step-total').textContent = steps.length;
+      document.getElementById('btn-prev').disabled = currentStepIdx === 0;
+      document.getElementById('btn-next').disabled = currentStepIdx === steps.length - 1;
+
+      // 更新步骤徽章颜色
+      const badge = document.getElementById('step-badge');
+      badge.textContent = step.badge;
+      const badgeStyles = {
+        start: 'bg-slate-800 text-slate-300 border-slate-700',
+        descend: 'bg-indigo-500/20 text-indigo-300 border-indigo-500/40',
+        leaf: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40',
+        update: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40',
+        backtrack: 'bg-amber-500/20 text-amber-300 border-amber-500/40',
+        cross: 'bg-orange-500/20 text-orange-300 border-orange-500/40',
+        prune: 'bg-rose-500/20 text-rose-300 border-rose-500/40',
+        done: 'bg-cyan-500/20 text-cyan-300 border-cyan-500/40'
+      };
+      badge.className = `px-2.5 py-1 rounded-lg text-xs font-bold tracking-wide border ${badgeStyles[step.type] || badgeStyles.start}`;
+
+      // 更新指标栏
+      document.getElementById('info-query').textContent = fmtPt(queryPoint);
+      document.getElementById('info-best').textContent = fmtPt(step.bestPoint);
+      document.getElementById('info-radius').textContent = fmtNum(step.bestDist);
+
+      // 更新解说文本与数学过程
+      document.getElementById('step-title').textContent = step.title;
+      document.getElementById('step-desc').textContent = step.desc;
+      document.getElementById('step-math').innerText = step.math;
+
+      // 更新回溯栈
+      const stackContainer = document.getElementById('stack-container');
+      if (step.stackSnapshot.length === 0) {
+        stackContainer.innerHTML = '<span class="text-xs text-slate-500 italic">空栈（无待回溯父节点）</span>';
+      } else {
+        stackContainer.innerHTML = step.stackSnapshot.map((item, idx) => {
+          const isTop = idx === step.stackSnapshot.length - 1;
+          return `<span class="px-2 py-0.5 rounded-md text-xs font-mono-code border ${
+            isTop
+              ? 'bg-amber-500/20 text-amber-300 border-amber-500/40 font-bold'
+              : 'bg-slate-800 text-slate-300 border-slate-700'
+          }">${fmtPt(item.point)} <span class="text-[10px] opacity-75">(${item.axis === 0 ? 'X' : 'Y'})</span></span>`;
+        }).join('<span class="text-slate-600 text-xs">→</span>');
+      }
+
+      drawCanvas();
+      drawTreeSVG();
+    }
+
+    function rebuildAndSimulate(resetStep = true) {
+      stopPlay();
+      nodeIdCounter = 0;
+      kdRoot = buildKDTree(points);
+      layoutTreeSVG(kdRoot);
+      steps = generateSearchSteps(kdRoot, queryPoint);
+      if (resetStep) currentStepIdx = 0;
+      else currentStepIdx = Math.min(currentStepIdx, steps.length - 1);
+      updateUI();
+    }
+
+    function loadPreset(id) {
+      currentPresetId = id;
+      const p = PRESETS[id];
+      points = p.points.map(pt => [...pt]);
+      queryPoint = [...p.query];
+
+      // 切换按钮高亮
+      document.getElementById('btn-preset-1').className = id === 1
+        ? 'px-3 py-1.5 rounded-lg text-xs font-medium transition-all bg-indigo-600 text-white shadow'
+        : 'px-3 py-1.5 rounded-lg text-xs font-medium transition-all text-slate-300 hover:text-white';
+      document.getElementById('btn-preset-2').className = id === 2
+        ? 'px-3 py-1.5 rounded-lg text-xs font-medium transition-all bg-indigo-600 text-white shadow'
+        : 'px-3 py-1.5 rounded-lg text-xs font-medium transition-all text-slate-300 hover:text-white';
+
+      rebuildAndSimulate(true);
+    }
+
+    function clearCustomPoints() {
+      loadPreset(currentPresetId);
+    }
+
+    function setClickMode(mode) {
+      clickMode = mode;
+      document.getElementById('btn-mode-query').className = mode === 'query'
+        ? 'px-2.5 py-1.5 rounded-lg text-xs font-medium transition-all bg-rose-600/90 text-white flex items-center gap-1'
+        : 'px-2.5 py-1.5 rounded-lg text-xs font-medium transition-all text-slate-300 hover:text-white flex items-center gap-1';
+      document.getElementById('btn-mode-add').className = mode === 'add'
+        ? 'px-2.5 py-1.5 rounded-lg text-xs font-medium transition-all bg-sky-600 text-white flex items-center gap-1'
+        : 'px-2.5 py-1.5 rounded-lg text-xs font-medium transition-all text-slate-300 hover:text-white flex items-center gap-1';
+    }
+
+    // 播放控制
+    function stepNext() {
+      if (currentStepIdx < steps.length - 1) {
+        currentStepIdx++;
+        updateUI();
+      } else {
+        stopPlay();
+      }
+    }
+
+    function stepPrev() {
+      if (currentStepIdx > 0) {
+        currentStepIdx--;
+        updateUI();
+      }
+    }
+
+    function stepReset() {
+      stopPlay();
+      currentStepIdx = 0;
+      updateUI();
+    }
+
+    function togglePlay() {
+      if (isPlaying) {
+        stopPlay();
+      } else {
+        if (currentStepIdx >= steps.length - 1) {
+          currentStepIdx = 0;
+        }
+        isPlaying = true;
+        document.getElementById('icon-play').classList.add('hidden');
+        document.getElementById('icon-pause').classList.remove('hidden');
+        document.getElementById('text-play').textContent = '暂停演示';
+        scheduleNextTick();
+      }
+    }
+
+    function scheduleNextTick() {
+      if (!isPlaying) return;
+      const delay = 2500 - parseInt(document.getElementById('speed-slider').value, 10);
+      playTimer = setTimeout(() => {
+        if (!isPlaying) return;
+        if (currentStepIdx < steps.length - 1) {
+          currentStepIdx++;
+          updateUI();
+          scheduleNextTick();
+        } else {
+          stopPlay();
+        }
+      }, Math.max(250, delay));
+    }
+
+    function stopPlay() {
+      isPlaying = false;
+      if (playTimer) clearTimeout(playTimer);
+      document.getElementById('icon-play').classList.remove('hidden');
+      document.getElementById('icon-pause').classList.add('hidden');
+      document.getElementById('text-play').textContent = '自动演示';
+    }
+
+    // Canvas 鼠标交互（悬停看整数/半整数网格坐标 + 点击设置 Q 或添加点）
+    function getSnappedGridCoord(e) {
+      const rect = canvas.getBoundingClientRect();
+      const px = e.clientX - rect.left;
+      const py = e.clientY - rect.top;
+      const tf = getCanvasTransform();
+      const rawX = tf.toGridX(px);
+      const rawY = tf.toGridY(py);
+      if (rawX < GRID_MIN - 0.4 || rawX > GRID_MAX + 0.4 || rawY < GRID_MIN - 0.4 || rawY > GRID_MAX + 0.4) {
+        return null;
+      }
+      // 吸附到整数刻度，方便精确验证公式
+      const gx = Math.max(GRID_MIN, Math.min(GRID_MAX, Math.round(rawX)));
+      const gy = Math.max(GRID_MIN, Math.min(GRID_MAX, Math.round(rawY)));
+      return [gx, gy];
+    }
+
+    canvas.addEventListener('mousemove', (e) => {
+      const coord = getSnappedGridCoord(e);
+      hoverGridCoord = coord;
+      const tip = document.getElementById('hover-coord');
+      if (coord) {
+        tip.textContent = clickMode === 'query'
+          ? `坐标 (${coord[0]}, ${coord[1]}) · 点击设为新查询点 Q`
+          : `坐标 (${coord[0]}, ${coord[1]}) · 点击添加新样本点`;
+      } else {
+        tip.textContent = '移动鼠标至网格内进行交互';
+      }
+      drawCanvas();
+    });
+
+    canvas.addEventListener('mouseleave', () => {
+      hoverGridCoord = null;
+      drawCanvas();
+    });
+
+    canvas.addEventListener('click', (e) => {
+      const coord = getSnappedGridCoord(e);
+      if (!coord) return;
+
+      if (clickMode === 'query') {
+        queryPoint = coord;
+        rebuildAndSimulate(true);
+      } else {
+        // 避免添加完全重复的坐标点导致树过深
+        const exists = points.some(p => p[0] === coord[0] && p[1] === coord[1]);
+        if (!exists && points.length < 15) {
+          points.push(coord);
+          rebuildAndSimulate(true);
+        }
+      }
+    });
+
+    // 支持键盘左右方向键单步推演
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') stepNext();
+      else if (e.key === 'ArrowLeft') stepPrev();
+      else if (e.key === ' ') {
+        e.preventDefault();
+        togglePlay();
+      }
+    });
+
+    // 响应式窗口缩放重绘
+    window.addEventListener('resize', () => {
+      drawCanvas();
+    });
+
+    // DOM 就绪立即启动渲染（无需等待外部字体或脚本超时），并在窗口或容器尺寸变化时自适应重绘
+    function initVisualizer() {
+      if (kdRoot) return;
+      loadPreset(1);
+      if (window.ResizeObserver) {
+        const ro = new ResizeObserver(() => drawCanvas());
+        ro.observe(document.getElementById('canvas-wrapper'));
+      }
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initVisualizer);
+    } else {
+      initVisualizer();
+    }
+    window.addEventListener('load', () => drawCanvas());
+  </script>
+</body>
+</html>
