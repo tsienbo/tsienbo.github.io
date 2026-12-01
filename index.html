@@ -4,9 +4,9 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>TSIEN BO · 钱博 — Space Partition</title>
-<meta name="description" content="钱博（Tsien Bo）的数字工作台：机器学习全书题库、KD 树回溯剪枝实验室与计网2001班旧时光。" />
+<meta name="description" content="钱博（Tsien Bo）的机器学习与交互算法工作台：931题全书云同步题库、KD树几何回溯剪枝实验室与考场纯代数 r² 手算引擎。" />
 <meta name="theme-color" content="#0c0c0b" />
-<link rel="icon" type="image/png" href="img/favicon.png" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c0c0b'/%3E%3Cpath d='M34 8v48M8 38h26M34 24h22' stroke='%23d4ff3a' stroke-width='4'/%3E%3Ccircle cx='22' cy='22' r='6' fill='%23d4ff3a'/%3E%3C/svg%3E" />
 <style>
 :root {
   --bg: #0c0c0b;
@@ -35,13 +35,12 @@ body {
 }
 body.locked { overflow: hidden; }
 a { color: inherit; text-decoration: none; }
-img { display: block; max-width: 100%; }
 ::selection { background: var(--acc); color: var(--bg); }
 em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: -0.02em; }
 
 /* ---------- Grain ---------- */
 .grain {
-  position: fixed; inset: -50%; z-index: 90; pointer-events: none; opacity: 0.07;
+  position: fixed; inset: -50%; z-index: 90; pointer-events: none; opacity: 0.065;
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
   animation: grain 0.9s steps(6) infinite;
 }
@@ -66,8 +65,8 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
 .cursor, .cursor-dot { position: fixed; top: 0; left: 0; z-index: 95; pointer-events: none; border-radius: 50%; display: none; }
 .cursor {
   width: 38px; height: 38px; margin: -19px 0 0 -19px; border: 1px solid rgba(239, 238, 232, 0.55);
-  display: none; align-items: center; justify-content: center;
-  font-family: var(--mono); font-size: 10px; letter-spacing: 0.08em; color: var(--bg);
+  align-items: center; justify-content: center;
+  font-family: var(--mono); font-size: 10px; letter-spacing: 0.08em; color: var(--bg); font-weight: 700;
   transition: width 0.35s var(--ease-out), height 0.35s var(--ease-out), margin 0.35s var(--ease-out), background 0.35s, border-color 0.35s;
 }
 .cursor span { opacity: 0; transition: opacity 0.2s; }
@@ -102,7 +101,7 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
   clip-path: circle(0% at calc(100% - 40px) 32px); transition: clip-path 0.8s var(--ease);
 }
 .mobile-menu.open { clip-path: circle(150% at calc(100% - 40px) 32px); }
-.mobile-menu a { font-size: 13vw; font-weight: 800; letter-spacing: -0.05em; line-height: 1.05; }
+.mobile-menu a { font-size: 12vw; font-weight: 800; letter-spacing: -0.05em; line-height: 1.08; }
 .mobile-menu a em { font-size: 0.8em; }
 .mobile-menu .close { position: absolute; top: 18px; right: 26px; background: none; border: 0; font: 600 12px var(--mono); letter-spacing: 0.08em; color: inherit; }
 
@@ -148,7 +147,7 @@ section.block { padding: 130px 26px; position: relative; }
 .about-grid { display: grid; grid-template-columns: 1fr 2fr; gap: 26px; margin-top: 60px; }
 .about-side { font-family: var(--mono); font-size: 12px; color: var(--mut); line-height: 1.9; text-transform: uppercase; letter-spacing: 0.04em; }
 .about-side b { color: var(--fg); font-weight: 500; }
-.statement { margin: 0; font-size: clamp(26px, 3.6vw, 54px); line-height: 1.18; letter-spacing: -0.03em; font-weight: 500; }
+.statement { margin: 0; font-size: clamp(26px, 3.6vw, 54px); line-height: 1.22; letter-spacing: -0.03em; font-weight: 500; }
 .statement .w { display: inline; color: rgba(239, 238, 232, 0.16); transition: color 0.4s; }
 .statement .w.lit { color: var(--fg); }
 .statement .w.acc.lit { color: var(--acc); }
@@ -180,56 +179,65 @@ section.block { padding: 130px 26px; position: relative; }
 .work-item:hover .w-arrow { transform: rotate(-45deg); }
 .preview {
   position: fixed; top: 0; left: 0; z-index: 50; width: 340px; height: 230px; margin: -115px 0 0 -170px;
-  pointer-events: none; overflow: hidden; border-radius: 4px;
+  pointer-events: none; overflow: hidden; border-radius: 6px;
   transform: scale(0); transition: transform 0.5s var(--ease-out); will-change: transform;
 }
 .preview.show { transform: scale(1); }
-.pv { position: absolute; inset: 0; opacity: 0; transition: opacity 0.3s; background-size: cover; background-position: center; }
+.pv { position: absolute; inset: 0; opacity: 0; transition: opacity 0.3s; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; }
 .pv.on { opacity: 1; }
-.pv-ml { background: #0c0c0b; display: flex; flex-direction: column; justify-content: space-between; padding: 18px; color: var(--acc); border: 1px solid var(--acc); }
+.pv-ml { background: #0c0c0b; color: var(--acc); border: 1px solid var(--acc); }
 .pv-ml b { font-size: 108px; line-height: 0.8; letter-spacing: -0.07em; }
 .pv-ml span { font-family: var(--mono); font-size: 11px; text-transform: uppercase; color: var(--fg); }
-.pv-kd { background-color: #0a0f1c; background-image: linear-gradient(rgba(34, 211, 238, 0.15) 1px, transparent 1px), linear-gradient(90deg, rgba(34, 211, 238, 0.15) 1px, transparent 1px); background-size: 23px 23px; }
-.pv-kd::before { content: ""; position: absolute; left: 40%; top: 0; bottom: 0; width: 2px; background: #f43f5e; }
-.pv-kd::after { content: ""; position: absolute; left: 22%; top: 34%; width: 110px; height: 110px; border: 2px dashed #34d399; border-radius: 50%; background: rgba(16, 185, 129, 0.12); }
+.pv-kd { background-color: #090e1a; border: 1px solid rgba(34, 211, 238, 0.45); background-image: linear-gradient(rgba(34, 211, 238, 0.14) 1px, transparent 1px), linear-gradient(90deg, rgba(34, 211, 238, 0.14) 1px, transparent 1px); background-size: 23px 23px; }
+.pv-kd::before { content: ""; position: absolute; left: 42%; top: 0; bottom: 0; width: 2px; background: #f43f5e; }
+.pv-kd::after { content: ""; position: absolute; left: 20%; top: 30%; width: 112px; height: 112px; border: 2px dashed #34d399; border-radius: 50%; background: rgba(16, 185, 129, 0.14); }
+.pv-hc { background: #0f172a; border: 1px solid #34d399; color: #34d399; font-family: var(--mono); }
+.pv-hc b { font-size: 46px; line-height: 1; letter-spacing: -0.05em; color: #efeee8; }
+.pv-hc span { font-size: 11px; text-transform: uppercase; color: #94a3b8; }
 
-/* ---------- Horizontal gallery ---------- */
+/* ---------- Horizontal Algorithm Atlas ---------- */
 .hs { position: relative; }
 .hs-sticky { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; display: flex; flex-direction: column; justify-content: center; }
 .hs-head { position: absolute; top: 90px; left: 26px; right: 26px; display: flex; justify-content: space-between; align-items: flex-end; }
 .hs-head h2 { margin: 0; font-size: clamp(36px, 5vw, 80px); letter-spacing: -0.05em; line-height: 0.9; }
 .hs-progress { width: 180px; height: 1px; background: var(--line); position: relative; }
 .hs-progress i { position: absolute; inset: 0; background: var(--acc); transform-origin: left; transform: scaleX(0); }
-.track { display: flex; gap: 3vw; padding: 0 26px; will-change: transform; margin-top: 70px; }
-.frame { flex: 0 0 auto; width: clamp(260px, 34vw, 520px); }
-.frame:nth-child(3n+2) { margin-top: 9vh; }
-.frame:nth-child(3n) { margin-top: -5vh; }
-.frame-img { aspect-ratio: 4 / 3; overflow: hidden; background: var(--bg-2); position: relative; }
-.frame-img img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.18); transition: transform 1.2s var(--ease-out), filter 0.8s; filter: grayscale(1) contrast(1.05); }
-.frame:hover .frame-img img { transform: scale(1.04); filter: grayscale(0); }
-.frame figcaption { display: flex; justify-content: space-between; margin-top: 12px; font-family: var(--mono); font-size: 11px; color: var(--mut); text-transform: uppercase; letter-spacing: 0.06em; }
-.frame.intro { width: clamp(260px, 30vw, 440px); align-self: center; margin-top: 0; }
-.frame.intro p { font-size: clamp(22px, 2.2vw, 34px); line-height: 1.2; letter-spacing: -0.02em; margin: 0; }
-.frame.intro a { display: inline-block; margin-top: 22px; font-family: var(--mono); font-size: 12px; text-transform: uppercase; border-bottom: 1px solid var(--acc); color: var(--acc); padding-bottom: 3px; }
+.track { display: flex; gap: 2.4vw; padding: 0 26px; will-change: transform; margin-top: 76px; align-items: stretch; }
+.atlas-card {
+  flex: 0 0 auto; width: clamp(290px, 31vw, 440px); min-height: 330px;
+  border: 1px solid var(--line); background: var(--bg-2); padding: 28px;
+  display: flex; flex-direction: column; justify-content: space-between;
+  transition: border-color 0.4s, transform 0.6s var(--ease-out), background 0.4s;
+}
+.atlas-card:nth-child(even) { transform: translateY(28px); }
+.atlas-card:hover { border-color: var(--acc); background: #181914; }
+.ac-top { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 11px; color: var(--mut); text-transform: uppercase; letter-spacing: 0.08em; }
+.ac-top strong { color: var(--acc); font-weight: 600; }
+.ac-formula {
+  font-family: var(--serif); font-style: italic; font-size: clamp(26px, 2.6vw, 40px);
+  color: var(--fg); letter-spacing: -0.02em; margin: 26px 0; line-height: 1.15;
+}
+.ac-title { font-size: 24px; font-weight: 800; letter-spacing: -0.03em; margin: 0 0 6px; }
+.ac-desc { font-size: 13px; color: var(--mut); margin: 0; line-height: 1.6; }
 
-/* ---------- Timeline ---------- */
+/* ---------- Engineering Highlights ---------- */
 .tl { margin-top: 0; }
 .tl-row { display: grid; grid-template-columns: 1fr 2fr; gap: 26px; padding: 30px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
 .tl-year { font-size: clamp(40px, 5vw, 76px); font-weight: 800; letter-spacing: -0.06em; line-height: 1; color: transparent; -webkit-text-stroke: 1px var(--mut); transition: color 0.5s, -webkit-text-stroke-color 0.5s; }
 .tl-row:hover .tl-year { color: var(--acc); -webkit-text-stroke-color: var(--acc); }
 .tl-body h3 { margin: 0 0 6px; font-size: clamp(20px, 2vw, 28px); letter-spacing: -0.02em; font-weight: 600; }
-.tl-body p { margin: 0; color: var(--mut); max-width: 620px; }
+.tl-body p { margin: 0; color: var(--mut); max-width: 640px; }
 
 /* ---------- Toolbox ---------- */
 .tools { display: grid; grid-template-columns: repeat(3, 1fr); border-left: 1px solid var(--line); }
-.tool { position: relative; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 26px; min-height: 230px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; }
+.tool { position: relative; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 26px; min-height: 220px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; }
 .tool::after { content: ""; position: absolute; left: var(--mx, 50%); top: var(--my, 50%); width: 0; height: 0; border-radius: 50%; background: var(--acc); transform: translate(-50%, -50%); transition: width 0.7s var(--ease), height 0.7s var(--ease); z-index: 0; }
 .tool:hover::after { width: 280%; height: 280%; }
 .tool > * { position: relative; z-index: 1; transition: color 0.4s; }
 .tool:hover > * { color: var(--bg) !important; }
 .tool .t-k { font-family: var(--mono); font-size: 11px; color: var(--mut); text-transform: uppercase; letter-spacing: 0.08em; display: flex; justify-content: space-between; }
 .tool .t-n { font-size: clamp(28px, 3vw, 46px); font-weight: 800; letter-spacing: -0.05em; line-height: 0.95; }
-.tool .t-d { font-size: 13px; color: var(--mut); margin-top: 8px; }
+.tool .t-d { font-size: 13px; color: var(--mut); margin: 8px 0 0; }
 
 /* ---------- Footer ---------- */
 footer { padding: 120px 26px 26px; border-top: 1px solid var(--line); position: relative; overflow: hidden; }
@@ -238,8 +246,8 @@ footer { padding: 120px 26px 26px; border-top: 1px solid var(--line); position: 
 .cta em { text-transform: none; color: var(--acc); }
 .cta .ar { display: inline-block; transition: transform 0.7s var(--ease-out); }
 .cta:hover .ar { transform: translateX(3vw) rotate(-45deg); }
-.magnet { display: inline-flex; align-items: center; justify-content: center; width: 150px; height: 150px; border-radius: 50%; background: var(--acc); color: var(--bg); font-weight: 700; font-size: 14px; text-align: center; line-height: 1.2; transition: transform 0.4s var(--ease-out); }
-.foot-grid { display: grid; grid-template-columns: 1fr 1fr 1fr auto; gap: 26px; align-items: end; border-top: 1px solid var(--line); padding-top: 26px; font-size: 13px; }
+.magnet { display: inline-flex; align-items: center; justify-content: center; width: 154px; height: 154px; border-radius: 50%; background: var(--acc); color: var(--bg); font-weight: 700; font-size: 14px; text-align: center; line-height: 1.25; transition: transform 0.4s var(--ease-out); }
+.foot-grid { display: grid; grid-template-columns: 1.2fr 1fr auto; gap: 26px; align-items: end; border-top: 1px solid var(--line); padding-top: 26px; font-size: 13px; }
 .foot-grid h4 { margin: 0 0 10px; font-family: var(--mono); font-weight: 500; font-size: 11px; color: var(--mut); text-transform: uppercase; letter-spacing: 0.08em; }
 .foot-grid a { display: block; line-height: 1.9; width: fit-content; background: linear-gradient(var(--acc), var(--acc)) left bottom / 0 1px no-repeat; transition: background-size 0.4s var(--ease-out); }
 .foot-grid a:hover { background-size: 100% 1px; }
@@ -267,14 +275,14 @@ footer { padding: 120px 26px 26px; border-top: 1px solid var(--line); position: 
   .preview { display: none; }
   .hs-head { top: 76px; left: 18px; right: 18px; }
   .hs-progress { width: 90px; }
-  .track { padding: 0 18px; gap: 18px; }
-  .frame { width: 74vw; }
-  .frame.intro { width: 78vw; }
+  .track { padding: 0 18px; gap: 16px; }
+  .atlas-card { width: 80vw; min-height: 290px; }
+  .atlas-card:nth-child(even) { transform: none; }
   .tools { grid-template-columns: 1fr; }
   .tool { min-height: 170px; padding: 22px 18px; }
   footer { padding: 90px 18px 22px; }
-  .foot-grid { grid-template-columns: 1fr 1fr; }
-  .magnet { width: 120px; height: 120px; }
+  .foot-grid { grid-template-columns: 1fr; gap: 22px; }
+  .magnet { width: 124px; height: 124px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
@@ -301,9 +309,9 @@ footer { padding: 120px 26px 26px; border-top: 1px solid var(--line); position: 
   <a href="#top" class="logo">TB<sup>®</sup></a>
   <nav class="nav-links">
     <a href="#work"><span>Work</span><span>作品</span></a>
-    <a href="#about"><span>About</span><span>关于</span></a>
-    <a href="#gallery"><span>Archive</span><span>旧时光</span></a>
-    <a href="#tools"><span>Toolbox</span><span>工具箱</span></a>
+    <a href="#atlas"><span>Atlas</span><span>知识图谱</span></a>
+    <a href="#engine"><span>Engine</span><span>架构</span></a>
+    <a href="#tools"><span>Links</span><span>导航</span></a>
   </nav>
   <div class="nav-right">
     <span class="clock" id="navClock">WZ 00:00:00</span>
@@ -313,11 +321,11 @@ footer { padding: 120px 26px 26px; border-top: 1px solid var(--line); position: 
 
 <div class="mobile-menu" id="mobileMenu">
   <button class="close" id="menuClose" type="button">Close ✕</button>
-  <a href="#work" data-close>Work <em>作品</em></a>
-  <a href="#about" data-close>About <em>关于</em></a>
-  <a href="#gallery" data-close>Archive <em>旧时光</em></a>
-  <a href="#tools" data-close>Tools <em>工具</em></a>
   <a href="./ml/" data-close>Quiz <em>题库↗</em></a>
+  <a href="./ml/knn.html" data-close>KD-Lab <em>演示↗</em></a>
+  <a href="./ml/kd-handcalc.html" data-close>r² Calc <em>手算↗</em></a>
+  <a href="#atlas" data-close>Atlas <em>图谱</em></a>
+  <a href="#tools" data-close>Links <em>导航</em></a>
 </div>
 
 <main id="top">
@@ -327,11 +335,11 @@ footer { padding: 120px 26px 26px; border-top: 1px solid var(--line); position: 
     <div class="scroll-hint">Scroll to explore</div>
     <div class="hero-inner">
       <div class="hero-meta fade-up" style="transition-delay:.9s">
-        <span>(Portfolio ’26)<br>Network Engineering × Machine Learning</span>
+        <span>(Machine Learning Lab ’26)<br>Interactive Geometry × Pure Algebra</span>
         <span class="q-read" id="qRead">Q(—,—) → NN(—,—) · r = —</span>
       </div>
       <h1 class="hero-title">
-        <div class="row"><span class="split" data-delay="0.15">Tsien</span><span class="cn fade-up" style="transition-delay:1.1s">钱博的数字工作台<small>Move cursor = Query point Q</small></span></div>
+        <div class="row"><span class="split" data-delay="0.15">Tsien</span><span class="cn fade-up" style="transition-delay:1.1s">钱博的机器学习实验室<small>Move cursor = Query point Q</small></span></div>
         <div class="row"><span class="split" data-delay="0.35">Bo</span><em class="split" data-delay="0.55">space partition</em></div>
       </h1>
     </div>
@@ -340,80 +348,65 @@ footer { padding: 120px 26px 26px; border-top: 1px solid var(--line); position: 
   <!-- MARQUEE -->
   <div class="marquee" aria-hidden="true">
     <div class="marquee-track" id="marquee">
-      <span>Machine Learning</span><span>k-nearest neighbours</span><span>Network Engineering</span><span>back-tracking</span><span>Decision Trees</span><span>gradient descent</span><span>Space Partition</span><span>since 2020</span>
+      <span>Machine Learning</span><span>k-nearest neighbours</span><span>Pure Algebra r²</span><span>back-tracking</span><span>Decision Trees</span><span>support vector machines</span><span>Ensemble Learning</span><span>cloud synced</span>
     </div>
   </div>
 
   <!-- ABOUT -->
   <section class="block" id="about">
     <div class="sec-head rv">
-      <div class="sec-num">(01) — About</div>
+      <div class="sec-num">(01) — Manifesto</div>
       <h2 class="sec-title">把公式<em>变成</em><br>能动的东西。</h2>
     </div>
     <div class="about-grid">
       <div class="about-side rv">
         <b>Tsien Bo / 钱博</b><br>
-        网络工程 · 专升本 2026<br>
-        Prev. 长江职业学院 · 计网2001<br>
-        Now — 机器学习 / 期末冲刺<br><br>
-        <b>Focus</b><br>
-        KNN · KD-Tree · 决策树<br>
-        集成学习 · SVM · 聚类
+        Machine Learning Workbench<br>
+        15 Chapters + Python Appendix<br>
+        PC ↔ Mobile Gist Cloud Sync<br><br>
+        <b>Core Modules</b><br>
+        931 全题库刷题系统<br>
+        KD-Tree 几何剪枝实验室<br>
+        考场免画图 r² 纯代数引擎
       </div>
-      <p class="statement" id="statement" data-text="我是钱博，一名在读的网络工程专升本学生。这里是我的数字工作台：一边把机器学习课本拆成 931 道可刷、可同步的题目，一边把 KD 树的回溯剪枝做成可以亲手拖动的实验。|从 2021 年和同学写下的第一个班级网页，到今天的 Space Partition，每一次重写，都是一次更近的最近邻搜索。"></p>
+      <p class="statement" id="statement" data-text="这里是专为《机器学习》打造的交互式数字工作台：把全书 15 章、课后习题、模拟考与课程 PPT 精编拆解为 931 道可跨端云同步的题库。|当抽象公式遇到瓶颈，先用 2D 超球面几何画布看懂剪枝原理，再切换纯代数 r² 三步法在任意高维空间秒算最近邻。"></p>
     </div>
     <div class="stats">
-      <div class="stat rv"><div class="n"><span data-count="931">0</span><sup>Qs</sup></div><div class="l">去重题目总量</div></div>
-      <div class="stat rv"><div class="n"><span data-count="15">0</span><sup>CH</sup></div><div class="l">全书章节覆盖</div></div>
-      <div class="stat rv"><div class="n"><span data-count="283">0</span><sup>PPT</sup></div><div class="l">课程 PPT 精编题</div></div>
-      <div class="stat rv"><div class="n"><span data-count="2020">0</span><sup>→</sup></div><div class="l">开始写代码的那年</div></div>
+      <div class="stat rv"><div class="n"><span data-count="931">0</span><sup>Qs</sup></div><div class="l">全书去重总题量</div></div>
+      <div class="stat rv"><div class="n"><span data-count="15">0</span><sup>CH</sup></div><div class="l">核心章节 + 附录全覆盖</div></div>
+      <div class="stat rv"><div class="n"><span data-count="283">0</span><sup>PPT</sup></div><div class="l">课程 PPT 深度拓展题</div></div>
+      <div class="stat rv"><div class="n"><span data-count="100">0</span><sup>%</sup></div><div class="l">离线可用 · 零外部 CDN 阻塞</div></div>
     </div>
   </section>
 
   <!-- WORK -->
   <section class="block" id="work" style="padding-top:40px">
     <div class="sec-head rv">
-      <div class="sec-num">(02) — Selected Work</div>
+      <div class="sec-num">(02) — Interactive Suite</div>
       <h2 class="sec-title">Selected <em>work</em></h2>
     </div>
     <ul class="work-list">
       <li class="work-item rv" data-pv="0">
         <a href="./ml/" data-cursor="QUIZ">
           <span class="w-idx">01</span>
-          <span class="w-name">机器学习全书题库<small>Machine Learning Quiz Bank — 1~15 章 · 双语 · Gist 云同步</small></span>
-          <span class="w-tags">Web App<br>2026</span>
+          <span class="w-name">机器学习全书刷题系统<small>Full-Course Quiz Engine — 1~15 章 + Python 附录 · 双语发音 · GitHub Gist 跨端同步</small></span>
+          <span class="w-tags">931 Questions<br>Cloud Sync</span>
           <span class="w-arrow">→</span>
         </a>
       </li>
       <li class="work-item rv" data-pv="1">
         <a href="./ml/knn.html" data-cursor="PLAY">
           <span class="w-idx">02</span>
-          <span class="w-name">KD 树 <em>回溯剪枝</em> 实验室<small>KD-Tree Lab — 超球面搜索 · 垂直投影剪枝逐帧推演</small></span>
-          <span class="w-tags">Visualization<br>2026</span>
-          <span class="w-arrow">→</span>
-        </a>
-      </li>
-      <li class="work-item rv" data-pv="1">
-        <a href="./ml/kd-handcalc.html" data-cursor="CALC">
-          <span class="w-idx">03</span>
-          <span class="w-name">KD 树 <em>纯代数</em> 手算模板<small>Pure Algebra r² — 考场免画坐标系三步法 · 2D/3D/高维自动推演</small></span>
-          <span class="w-tags">Exam Method<br>2026</span>
+          <span class="w-name">KD 树 <em>回溯剪枝</em> 实验室<small>Geometric Visualizer — 2D 笛卡尔空间切分 · 欧氏超球面搜索 · 垂直投影逐帧推演</small></span>
+          <span class="w-tags">Canvas + SVG<br>Interactive</span>
           <span class="w-arrow">→</span>
         </a>
       </li>
       <li class="work-item rv" data-pv="2">
-        <a href="./main.html" data-cursor="2021">
-          <span class="w-idx">04</span>
-          <span class="w-name">计网2001班の小窝<small>Class Site — 我写下的第一个网站（原版保留）</small></span>
-          <span class="w-tags">HTML / CSS<br>2021</span>
-          <span class="w-arrow">→</span>
-        </a>
-      </li>
-      <li class="work-item rv" data-pv="3">
-        <a href="./album.html" data-cursor="VIEW">
-          <span class="w-idx">05</span>
-          <span class="w-name">班级相册 <em>&amp;</em> 课表<small>Album &amp; Schedule — 计网2001 的日常存档</small></span>
-          <span class="w-tags">Archive<br>2021</span>
+        <a href="./ml/kd-handcalc.html" data-cursor="CALC">
+          <span class="w-idx">03</span>
+          <span class="w-name">KD 树 <em>纯代数 r²</em> 手算模板<small>Pure Algebra Engine — 考场免画坐标系三步法 · 2D/3D/高维自动推演 · 口算遮罩自测</small></span>
+          <span class="w-tags">N-Dimension<br>Exam Ready</span>
           <span class="w-arrow">→</span>
         </a>
       </li>
@@ -421,82 +414,96 @@ footer { padding: 120px 26px 26px; border-top: 1px solid var(--line); position: 
   </section>
 
   <div class="preview" id="preview" aria-hidden="true">
-    <div class="pv pv-ml"><span>Quiz bank · 1—15</span><b>931</b><span>Questions · synced</span></div>
+    <div class="pv pv-ml"><span>Quiz bank · Ch.1—15</span><b>931</b><span>Bilingual · Gist synced</span></div>
     <div class="pv pv-kd"></div>
-    <div class="pv" style="background-image:url('img/main/dusk.webp')"></div>
-    <div class="pv" data-bg="img/album/img10.webp"></div>
+    <div class="pv pv-hc"><span>No coordinate plot</span><b>Δ² ≥ r²</b><span>Prune subtree ✗ instantly</span></div>
   </div>
 
-  <!-- HORIZONTAL GALLERY -->
-  <section class="hs" id="gallery">
+  <!-- HORIZONTAL ALGORITHM ATLAS -->
+  <section class="hs" id="atlas">
     <div class="hs-sticky">
       <div class="hs-head">
-        <h2>(03) <em>Archive</em><br>计网2001</h2>
+        <h2>(03) <em>Atlas</em><br>15 章算法图谱</h2>
         <div class="hs-progress"><i id="hsBar"></i></div>
       </div>
       <div class="track" id="track">
-        <div class="frame intro">
-          <p>2020 — 2023，长江职业学院。<em>一群人</em>、一个班级网站、十张没舍得删的照片。</p>
-          <a href="./album.html">打开原版相册 →</a>
-        </div>
-        <figure class="frame"><div class="frame-img"><img data-src="img/album/img1.webp" alt="计网2001班回忆照片 01"></div><figcaption><span>Memory 01</span><span>/10</span></figcaption></figure>
-        <figure class="frame"><div class="frame-img"><img data-src="img/album/img2.webp" alt="计网2001班回忆照片 02"></div><figcaption><span>Memory 02</span><span>/10</span></figcaption></figure>
-        <figure class="frame"><div class="frame-img"><img data-src="img/album/img3.webp" alt="计网2001班回忆照片 03"></div><figcaption><span>Memory 03</span><span>/10</span></figcaption></figure>
-        <figure class="frame"><div class="frame-img"><img data-src="img/album/img4.webp" alt="计网2001班回忆照片 04"></div><figcaption><span>Memory 04</span><span>/10</span></figcaption></figure>
-        <figure class="frame"><div class="frame-img"><img data-src="img/album/img5.webp" alt="计网2001班回忆照片 05"></div><figcaption><span>Memory 05</span><span>/10</span></figcaption></figure>
-        <figure class="frame"><div class="frame-img"><img data-src="img/album/img6.webp" alt="计网2001班回忆照片 06"></div><figcaption><span>Memory 06</span><span>/10</span></figcaption></figure>
-        <figure class="frame"><div class="frame-img"><img data-src="img/album/img7.webp" alt="计网2001班回忆照片 07"></div><figcaption><span>Memory 07</span><span>/10</span></figcaption></figure>
-        <figure class="frame"><div class="frame-img"><img data-src="img/album/img8.webp" alt="计网2001班回忆照片 08"></div><figcaption><span>Memory 08</span><span>/10</span></figcaption></figure>
-        <figure class="frame"><div class="frame-img"><img data-src="img/album/img9.webp" alt="计网2001班回忆照片 09"></div><figcaption><span>Memory 09</span><span>/10</span></figcaption></figure>
-        <figure class="frame"><div class="frame-img"><img data-src="img/album/img10.webp" alt="计网2001班回忆照片 10"></div><figcaption><span>Memory 10</span><span>/10</span></figcaption></figure>
+        <a class="atlas-card" href="./ml/" data-cursor="CH1-4">
+          <div class="ac-top"><span>Ch.01 — 04</span><strong>310 Qs</strong></div>
+          <div class="ac-formula">θ := θ − η∇J(θ)</div>
+          <div><h3 class="ac-title">数学基础与线性回归</h3><p class="ac-desc">矩阵微积分、概率与最大似然估计、最小二乘正规方程与梯度下降收敛性分析。</p></div>
+        </a>
+        <a class="atlas-card" href="./ml/" data-cursor="CH5-7">
+          <div class="ac-top"><span>Ch.05 — 07</span><strong>251 Qs</strong></div>
+          <div class="ac-formula">P(y|x) = σ(wᵀx + b)</div>
+          <div><h3 class="ac-title">逻辑回归 · 贝叶斯 · 评估</h3><p class="ac-desc">交叉熵损失、拉普拉斯平滑、混淆矩阵 PR/ROC-AUC 与 L1/L2 正则化偏差方差权衡。</p></div>
+        </a>
+        <a class="atlas-card" href="./ml/knn.html" data-cursor="PLAY">
+          <div class="ac-top"><span>Ch.08 · Lab</span><strong>64 Qs + 2 Labs</strong></div>
+          <div class="ac-formula">(Qₐ − Pₐ)² ≥ r²</div>
+          <div><h3 class="ac-title">KNN 与 KD 树回溯剪枝</h3><p class="ac-desc">闵可夫斯基距离族、中位数递归空间切分、超球面相交判定与免画图纯代数 r² 速算。</p></div>
+        </a>
+        <a class="atlas-card" href="./ml/" data-cursor="CH9-10">
+          <div class="ac-top"><span>Ch.09 — 10</span><strong>52 Qs</strong></div>
+          <div class="ac-formula">Gain(D, a) &amp; Gini(D)</div>
+          <div><h3 class="ac-title">决策树与集成学习</h3><p class="ac-desc">ID3 信息增益、C4.5 增益率、CART 基尼指数，以及 RF、AdaBoost、GBDT、XGBoost、LightGBM。</p></div>
+        </a>
+        <a class="atlas-card" href="./ml/" data-cursor="CH11-12">
+          <div class="ac-top"><span>Ch.11 — 12</span><strong>43 Qs</strong></div>
+          <div class="ac-formula">min ½‖w‖² + C∑ξᵢ</div>
+          <div><h3 class="ac-title">神经网络与支持向量机</h3><p class="ac-desc">感知机、BP 链式法则误差反向传播、最大间隔对偶推导、软间隔松弛变量与高斯核技巧。</p></div>
+        </a>
+        <a class="atlas-card" href="./ml/" data-cursor="CH13-15">
+          <div class="ac-top"><span>Ch.13 — 15 + App</span><strong>211 Qs</strong></div>
+          <div class="ac-formula">A = UΣVᵀ · PCA</div>
+          <div><h3 class="ac-title">聚类 · 降维 · 关联规则 · Python</h3><p class="ac-desc">K-means/DBSCAN/轮廓系数、SVD 与 PCA 方差最大化、Apriori/FP-Growth 及 NumPy 实战题库。</p></div>
+        </a>
       </div>
     </div>
   </section>
 
-  <!-- TIMELINE -->
-  <section class="block" id="timeline">
+  <!-- ENGINE ARCHITECTURE -->
+  <section class="block" id="engine">
     <div class="sec-head rv">
-      <div class="sec-num">(04) — Timeline</div>
-      <h2 class="sec-title">Depth <em>first</em></h2>
+      <div class="sec-num">(04) — Architecture</div>
+      <h2 class="sec-title">Zero <em>friction</em></h2>
     </div>
     <div class="tl">
-      <div class="tl-row rv"><div class="tl-year">2020</div><div class="tl-body"><h3>长江职业学院 · 计算机网络技术</h3><p>进入计网2001班，第一次认识 HTML、交换机和命令行。</p></div></div>
-      <div class="tl-row rv"><div class="tl-year">2021</div><div class="tl-body"><h3>写下第一个网站</h3><p>和同学一起做出「计网2001班の小窝」：主页、相册、课表与学习导航——也就是这个仓库的起点。</p></div></div>
-      <div class="tl-row rv"><div class="tl-year">2026</div><div class="tl-body"><h3>专升本 · 网络工程</h3><p>开始系统学习《机器学习入门基础》，把全书 15 章、作业与模拟考整理成可云同步的刷题系统。</p></div></div>
-      <div class="tl-row rv"><div class="tl-year">Now</div><div class="tl-body"><h3>Space Partition</h3><p>KD 树回溯剪枝实验室上线，网站整体重写。下一站：决策树与集成学习的可视化。</p></div></div>
+      <div class="tl-row rv"><div class="tl-year">931</div><div class="tl-body"><h3>四源合一 · 同类考点精细聚类</h3><p>融合学习通全套作业、教材课后习题、期中模拟考与 283 道课程 PPT 深度拓展题，每道选择题均附 A/B/C/D 逐项正误精析。</p></div></div>
+      <div class="tl-row rv"><div class="tl-year">r²</div><div class="tl-body"><h3>几何直觉 × 考场纯代数双引擎</h3><p>既可在 2D 画布上直观观察搜索圆跨线与阴影剪枝，又可一键切换免画坐标系的纯代数 r² 手算三步法，轻松应对 3D/4D 高维考题。</p></div></div>
+      <div class="tl-row rv"><div class="tl-year">Sync</div><div class="tl-body"><h3>GitHub Gist 跨设备无感云同步</h3><p>配置一次私有 Gist Token，电脑端与手机端自动合并做题记录、错题本、收藏夹、熟练题库与当前阅读题号。</p></div></div>
+      <div class="tl-row rv"><div class="tl-year">0ms</div><div class="tl-body"><h3>国内移动网络离线级秒开架构</h3><p>自研零依赖 HTML 数学公式降级排版与内联样式引擎，彻底告别外部 CDN 阻塞，手机 5G 与离线环境均可瞬间渲染。</p></div></div>
     </div>
   </section>
 
   <!-- TOOLBOX -->
   <section class="block" id="tools" style="padding-top:20px">
     <div class="sec-head rv" style="margin-bottom:0">
-      <div class="sec-num">(05) — Toolbox</div>
-      <h2 class="sec-title">常用 <em>书签</em></h2>
+      <div class="sec-num">(05) — Quick Links</div>
+      <h2 class="sec-title">常用 <em>导航</em></h2>
     </div>
     <div class="tools">
-      <a class="tool rv" href="https://github.com/fengdu78/WZU-machine-learning-course" target="_blank" rel="noopener" data-cursor="PPT"><div class="t-k"><span>01 / Course</span><span>↗</span></div><div><div class="t-n">课程 PPT</div><div class="t-d">fengdu78 · WZU machine learning course</div></div></a>
-      <a class="tool rv" href="https://scikit-learn.org/stable/" target="_blank" rel="noopener" data-cursor="DOCS"><div class="t-k"><span>02 / Library</span><span>↗</span></div><div><div class="t-n">scikit-learn</div><div class="t-d">KNeighbors · DecisionTree · SVC 官方文档</div></div></a>
-      <a class="tool rv" href="https://www.runoob.com/" target="_blank" rel="noopener" data-cursor="LEARN"><div class="t-k"><span>03 / Tutorial</span><span>↗</span></div><div><div class="t-n">菜鸟教程</div><div class="t-d">Python · NumPy · 速查</div></div></a>
-      <a class="tool rv" href="https://developer.mozilla.org/zh-CN/" target="_blank" rel="noopener" data-cursor="MDN"><div class="t-k"><span>04 / Web</span><span>↗</span></div><div><div class="t-n">MDN</div><div class="t-d">HTML · CSS · JavaScript 权威参考</div></div></a>
-      <a class="tool rv" href="https://www.w3school.com.cn/" target="_blank" rel="noopener" data-cursor="W3"><div class="t-k"><span>05 / Web</span><span>↗</span></div><div><div class="t-n">w3school</div><div class="t-d">2021 年入门时的老朋友</div></div></a>
-      <a class="tool rv" href="https://www.awwwards.com/" target="_blank" rel="noopener" data-cursor="WOW"><div class="t-k"><span>06 / Inspiration</span><span>↗</span></div><div><div class="t-n">Awwwards</div><div class="t-d">这个网站的灵感来源</div></div></a>
+      <a class="tool rv" href="./ml/" data-cursor="QUIZ"><div class="t-k"><span>01 / Core App</span><span>→</span></div><div><div class="t-n">进入刷题系统</div><div class="t-d">逐题 · 背题 · 50题模考 · 错题与简单题分桶</div></div></a>
+      <a class="tool rv" href="./ml/knn.html" data-cursor="PLAY"><div class="t-k"><span>02 / Visualizer</span><span>→</span></div><div><div class="t-n">KD 树几何演示</div><div class="t-d">点击画布自定义查询点 Q 与样本点集</div></div></a>
+      <a class="tool rv" href="./ml/kd-handcalc.html" data-cursor="CALC"><div class="t-k"><span>03 / Hand-Calc</span><span>→</span></div><div><div class="t-n">r² 纯代数手算</div><div class="t-d">2D / 3D / 高维自动草稿树与口算遮罩自测</div></div></a>
+      <a class="tool rv" href="https://github.com/fengdu78/WZU-machine-learning-course" target="_blank" rel="noopener" data-cursor="PPT"><div class="t-k"><span>04 / Courseware</span><span>↗</span></div><div><div class="t-n">课程教学 PPT</div><div class="t-d">fengdu78 · WZU Machine Learning Course</div></div></a>
+      <a class="tool rv" href="https://scikit-learn.org/stable/" target="_blank" rel="noopener" data-cursor="DOCS"><div class="t-k"><span>05 / Reference</span><span>↗</span></div><div><div class="t-n">scikit-learn</div><div class="t-d">KNeighbors · DecisionTree · SVC 官方文档</div></div></a>
+      <a class="tool rv" href="https://github.com/tsienbo/tsienbo.github.io" target="_blank" rel="noopener" data-cursor="CODE"><div class="t-k"><span>06 / Repository</span><span>↗</span></div><div><div class="t-n">GitHub 源码</div><div class="t-d">tsienbo / tsienbo.github.io</div></div></a>
     </div>
   </section>
 </main>
 
 <footer>
-  <div class="cta-small rv">(06) — Next nearest neighbour</div>
-  <a class="cta rv" href="./ml/" data-cursor="GO">Keep <em>learning</em> <span class="ar">→</span></a>
-  <div style="display:flex;justify-content:flex-end;margin:-40px 0 60px" class="rv">
-    <a class="magnet" id="magnet" href="./ml/knn.html" data-cursor="PLAY">打开<br>KD 树实验室</a>
+  <div class="cta-small rv">(06) — Ready for final exam</div>
+  <a class="cta rv" href="./ml/" data-cursor="GO">Start <em>solving</em> <span class="ar">→</span></a>
+  <div style="display:flex;justify-content:flex-end;margin:-40px 0 60px;gap:16px;flex-wrap:wrap" class="rv">
+    <a class="magnet" id="magnet" href="./ml/kd-handcalc.html" data-cursor="CALC">免画图<br>r² 手算模板</a>
   </div>
   <div class="foot-grid">
-    <div><h4>Projects</h4><a href="./ml/">机器学习题库</a><a href="./ml/knn.html">KD 树实验室</a><a href="./ml/kd-handcalc.html">KD 树 r² 手算模板</a></div>
-    <div><h4>Archive ’21</h4><a href="./main.html">班级主页</a><a href="./album.html">班级相册</a><a href="./schedule.html">班级课表</a><a href="./learning.html">学习导航</a><a href="./login.html">2021 登录页</a></div>
-    <div><h4>Elsewhere</h4><a href="https://github.com/tsienbo" target="_blank" rel="noopener">GitHub ↗</a><a href="#top">Back to top ↑</a></div>
-    <div><h4>Local time · Wenzhou</h4><span id="footClock" style="font-family:var(--mono);font-size:22px;letter-spacing:-0.02em">00:00:00</span></div>
+    <div><h4>Applications</h4><a href="./ml/">《机器学习》全书刷题题库</a><a href="./ml/knn.html">KD 树几何回溯剪枝实验室</a><a href="./ml/kd-handcalc.html">KD 树纯代数 r² 手算三步法</a></div>
+    <div><h4>Elsewhere</h4><a href="https://github.com/tsienbo" target="_blank" rel="noopener">GitHub @tsienbo ↗</a><a href="#top">Back to top ↑</a></div>
+    <div><h4>Local time · GMT+8</h4><span id="footClock" style="font-family:var(--mono);font-size:22px;letter-spacing:-0.02em">00:00:00</span></div>
   </div>
-  <div class="foot-bottom"><span>© 2026 Tsien Bo · 钱博</span><span>Hand-coded · No frameworks · No CDN</span><span>Space Partition v3.0</span></div>
+  <div class="foot-bottom"><span>© 2026 Tsien Bo · 钱博</span><span>Pure HTML / CSS / Canvas · Zero CDN</span><span>Space Partition v4.0</span></div>
 </footer>
 
 <script>
@@ -521,9 +528,9 @@ footer { padding: 120px 26px 26px; border-top: 1px solid var(--line); position: 
 
   /* ---------- Statement word spans ---------- */
   const st = $("#statement");
-  const accWords = new Set(["931", "KD", "Space", "Partition，", "最近邻搜索。"]);
+  const accWords = new Set(["931", "15", "2D", "r²", "秒算"]);
   st.innerHTML = st.dataset.text.split("|").map(par =>
-    Array.from(par.matchAll(/\s+|[A-Za-z0-9]+[，。：]?|[^\sA-Za-z0-9]/g)).map(m => {
+    Array.from(par.matchAll(/\s+|r²|[A-Za-z0-9]+[，。：]?|[^\sA-Za-z0-9]/g)).map(m => {
       const w = m[0];
       if (/^\s+$/.test(w)) return " ";
       return `<span class="w${accWords.has(w) ? " acc" : ""}">${w}</span>`;
@@ -535,12 +542,12 @@ footer { padding: 120px 26px 26px; border-top: 1px solid var(--line); position: 
   const loader = $("#loader"), lc = $("#loaderCount"), lb = $("#loaderBar");
   let shown = 0, loaded = false;
   window.addEventListener("load", () => { loaded = true; });
-  setTimeout(() => { loaded = true; }, 2600);
+  setTimeout(() => { loaded = true; }, 1800);
   const t0 = performance.now();
   function tickLoader(now) {
-    const minT = Math.min(1, (now - t0) / 1300);
+    const minT = Math.min(1, (now - t0) / 1100);
     const target = minT * (loaded ? 100 : 90);
-    shown += (target - shown) * 0.14;
+    shown += (target - shown) * 0.16;
     if (loaded && minT >= 1 && shown > 99) shown = 100;
     const v = Math.min(100, Math.floor(shown));
     lc.textContent = String(v).padStart(3, "0");
@@ -554,13 +561,13 @@ footer { padding: 120px 26px 26px; border-top: 1px solid var(--line); position: 
       document.body.classList.remove("locked");
       document.body.classList.add("ready");
       setTimeout(() => loader.remove(), 1200);
-    }, 180);
+    }, 150);
   }
   if (reduce) { lc.textContent = "100"; finishLoader(); } else requestAnimationFrame(tickLoader);
 
   /* ---------- Clock ---------- */
   const fmt = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Shanghai", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false });
-  function clock() { const t = fmt.format(new Date()); $("#navClock").textContent = "WZ " + t; $("#footClock").textContent = t + " GMT+8"; }
+  function clock() { const t = fmt.format(new Date()); $("#navClock").textContent = "CN " + t; $("#footClock").textContent = t + " GMT+8"; }
   clock(); setInterval(clock, 1000);
 
   /* ---------- Mobile menu ---------- */
@@ -585,7 +592,6 @@ footer { padding: 120px 26px 26px; border-top: 1px solid var(--line); position: 
   /* ---------- Work preview ---------- */
   const preview = $("#preview"), pvs = $$(".pv", preview);
   const pvPos = { x: mouse.x, y: mouse.y };
-  pvs.forEach(p => { if (p.dataset.bg) p.style.backgroundImage = `url('${p.dataset.bg}')`; });
   $$(".work-item").forEach(li => {
     li.addEventListener("mouseenter", () => { pvs.forEach((p, i) => p.classList.toggle("on", i === +li.dataset.pv)); preview.classList.add("show"); });
     li.addEventListener("mouseleave", () => preview.classList.remove("show"));
@@ -621,7 +627,7 @@ footer { padding: 120px 26px 26px; border-top: 1px solid var(--line); position: 
   }, { threshold: 0.15, rootMargin: "0px 0px -6% 0px" });
   $$(".rv").forEach(el => io.observe(el));
   function countUp(el) {
-    const end = +el.dataset.count, start = end > 1000 ? end - 60 : 0, dur = 1600, t1 = performance.now();
+    const end = +el.dataset.count, start = 0, dur = 1500, t1 = performance.now();
     (function step(now) {
       const p = Math.min(1, (now - t1) / dur), e = 1 - Math.pow(1 - p, 4);
       el.textContent = Math.round(start + (end - start) * e);
@@ -629,15 +635,8 @@ footer { padding: 120px 26px 26px; border-top: 1px solid var(--line); position: 
     })(t1);
   }
 
-  /* ---------- Gallery lazy load ---------- */
-  const hs = $("#gallery"), track = $("#track"), hsBar = $("#hsBar");
-  const gio = new IntersectionObserver(es => {
-    if (es.some(e => e.isIntersecting)) {
-      $$("img[data-src]", track).forEach(img => { img.src = img.dataset.src; img.decoding = "async"; img.removeAttribute("data-src"); });
-      gio.disconnect();
-    }
-  }, { rootMargin: "120% 0px" });
-  gio.observe(hs);
+  /* ---------- Horizontal Atlas sizing ---------- */
+  const hs = $("#atlas"), track = $("#track"), hsBar = $("#hsBar");
   let hsDist = 0;
   function sizeHS() {
     hsDist = Math.max(0, track.scrollWidth - innerWidth);
@@ -670,13 +669,11 @@ footer { padding: 120px 26px 26px; border-top: 1px solid var(--line); position: 
     if (ax === "x") { build(left, depth + 1, { ...b, x1: p.x }, q); build(right, depth + 1, { ...b, x0: p.x }, q); }
     else { build(left, depth + 1, { ...b, y1: p.y }, q); build(right, depth + 1, { ...b, y0: p.y }, q); }
   }
-  const qPt = { x: W / 2, y: H / 2 };
+  const qPt = { x: 0, y: 0 };
   let tA = 0;
   function drawKD() {
     tA += 0.004;
-    const heroVisible = window.scrollY < H;
-    if (!heroVisible) return;
-    // query point: cursor when over hero, else autonomous lissajous orbit
+    if (window.scrollY >= H) return;
     let tx, ty;
     if (mouse.active && mouse.y < H) { tx = mouse.x; ty = mouse.y; }
     else { tx = W * (0.5 + 0.32 * Math.sin(tA * 1.3)); ty = H * (0.42 + 0.26 * Math.sin(tA * 2.1 + 1)); }
@@ -710,7 +707,6 @@ footer { padding: 120px 26px 26px; border-top: 1px solid var(--line); position: 
       ctx.stroke();
     });
 
-    // search circle
     ctx.setLineDash([5, 5]);
     ctx.strokeStyle = "rgba(212,255,58,0.8)";
     ctx.beginPath(); ctx.arc(qPt.x, qPt.y, best, 0, Math.PI * 2); ctx.stroke();
@@ -728,15 +724,14 @@ footer { padding: 120px 26px 26px; border-top: 1px solid var(--line); position: 
         ctx.fillText(`NN(${Math.round(p.x)},${Math.round(p.y)})`, p.x + 12, p.y - 10);
       }
     });
-    // query point crosshair
     ctx.strokeStyle = "#efeee8"; ctx.lineWidth = 1;
     ctx.beginPath(); ctx.moveTo(qPt.x - 9, qPt.y); ctx.lineTo(qPt.x + 9, qPt.y); ctx.moveTo(qPt.x, qPt.y - 9); ctx.lineTo(qPt.x, qPt.y + 9); ctx.stroke();
     ctx.fillStyle = "#efeee8"; ctx.fillText("Q", qPt.x + 8, qPt.y + 16);
 
-    qRead.textContent = `Q(${Math.round(qPt.x)},${Math.round(qPt.y)}) → NN(${Math.round(nn.x)},${Math.round(nn.y)}) · r = ${best.toFixed(1)}px · ${lines.length} splits`;
+    qRead.textContent = `Q(${Math.round(qPt.x)},${Math.round(qPt.y)}) → NN(${Math.round(nn.x)},${Math.round(nn.y)}) · r² = ${Math.round(best * best)} · ${lines.length} splits`;
   }
 
-  /* ---------- Main loop: cursor, preview, marquee, gallery, statement ---------- */
+  /* ---------- Main loop ---------- */
   const mq = $("#marquee");
   let mqX = 0, lastY = window.scrollY, vel = 0, mqW = 0;
   function sizeMarquee() {
@@ -744,14 +739,12 @@ footer { padding: 120px 26px 26px; border-top: 1px solid var(--line); position: 
     mqW = mq.scrollWidth / 2;
   }
   function loop() {
-    // cursor
     ring.x += (mouse.x - ring.x) * 0.18; ring.y += (mouse.y - ring.y) * 0.18;
     cur.style.transform = `translate3d(${ring.x}px,${ring.y}px,0)`;
     dot.style.transform = `translate3d(${mouse.x}px,${mouse.y}px,0)`;
     pvPos.x += (mouse.x - pvPos.x) * 0.1; pvPos.y += (mouse.y - pvPos.y) * 0.1;
     preview.style.left = pvPos.x + "px"; preview.style.top = pvPos.y + "px";
 
-    // scroll velocity → marquee speed & skew
     const y = window.scrollY;
     vel += ((y - lastY) - vel) * 0.1; lastY = y;
     if (!reduce) {
@@ -760,14 +753,12 @@ footer { padding: 120px 26px 26px; border-top: 1px solid var(--line); position: 
       mq.style.transform = `translate3d(${mqX}px,0,0) skewX(${Math.max(-12, Math.min(12, -vel * 0.4))}deg)`;
     }
 
-    // horizontal gallery
     const r = hs.getBoundingClientRect();
     const span = hs.offsetHeight - innerHeight;
     const p = span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 0;
     track.style.transform = `translate3d(${-p * hsDist}px,0,0)`;
     hsBar.style.transform = `scaleX(${p})`;
 
-    // statement word lighting
     const sr = st.getBoundingClientRect();
     const prog = Math.min(1, Math.max(0, (innerHeight * 0.85 - sr.top) / (sr.height + innerHeight * 0.35)));
     const lit = Math.floor(prog * words.length);
