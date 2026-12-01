@@ -194,6 +194,9 @@ section.block { padding: 130px 26px; position: relative; }
 .pv-hc { background: #0f172a; border: 1px solid #34d399; color: #34d399; font-family: var(--mono); }
 .pv-hc b { font-size: 46px; line-height: 1; letter-spacing: -0.05em; color: #efeee8; }
 .pv-hc span { font-size: 11px; text-transform: uppercase; color: #94a3b8; }
+.pv-drv { background: #11120e; border: 1px solid var(--acc); color: var(--acc); font-family: var(--mono); }
+.pv-drv b { font-size: 84px; line-height: 0.85; letter-spacing: -0.06em; }
+.pv-drv span { font-size: 11px; text-transform: uppercase; color: var(--fg); }
 
 /* ---------- Horizontal Algorithm Atlas ---------- */
 .hs { position: relative; }
@@ -309,6 +312,7 @@ footer { padding: 120px 26px 26px; border-top: 1px solid var(--line); position: 
   <a href="#top" class="logo">TB<sup>®</sup></a>
   <nav class="nav-links">
     <a href="#work"><span>Work</span><span>作品</span></a>
+    <a href="./drive/"><span>Drive</span><span>云盘</span></a>
     <a href="#atlas"><span>Atlas</span><span>知识图谱</span></a>
     <a href="#engine"><span>Engine</span><span>架构</span></a>
     <a href="#tools"><span>Links</span><span>导航</span></a>
@@ -321,11 +325,11 @@ footer { padding: 120px 26px 26px; border-top: 1px solid var(--line); position: 
 
 <div class="mobile-menu" id="mobileMenu">
   <button class="close" id="menuClose" type="button">Close ✕</button>
+  <a href="./drive/" data-close>Drive <em>云盘↗</em></a>
   <a href="./ml/" data-close>Quiz <em>题库↗</em></a>
   <a href="./ml/knn.html" data-close>KD-Lab <em>演示↗</em></a>
   <a href="./ml/kd-handcalc.html" data-close>r² Calc <em>手算↗</em></a>
   <a href="#atlas" data-close>Atlas <em>图谱</em></a>
-  <a href="#tools" data-close>Links <em>导航</em></a>
 </div>
 
 <main id="top">
@@ -410,6 +414,14 @@ footer { padding: 120px 26px 26px; border-top: 1px solid var(--line); position: 
           <span class="w-arrow">→</span>
         </a>
       </li>
+      <li class="work-item rv" data-pv="3">
+        <a href="./drive/" data-cursor="DRIVE">
+          <span class="w-idx">04</span>
+          <span class="w-name">OSCA <em>1TB</em> 跨端私有云盘<small>S3 Direct Drive — PC ↔ iPhone 满速文件互传 · 5GB 分片 · 跨端剪贴板</small></span>
+          <span class="w-tags">AWS S3 SigV4<br>1024 GB</span>
+          <span class="w-arrow">→</span>
+        </a>
+      </li>
     </ul>
   </section>
 
@@ -417,6 +429,7 @@ footer { padding: 120px 26px 26px; border-top: 1px solid var(--line); position: 
     <div class="pv pv-ml"><span>Quiz bank · Ch.1—15</span><b>1084</b><span>Bilingual · Gist synced</span></div>
     <div class="pv pv-kd"></div>
     <div class="pv pv-hc"><span>No coordinate plot</span><b>Δ² ≥ r²</b><span>Prune subtree ✗ instantly</span></div>
+    <div class="pv pv-drv"><span>PC ↔ iPhone S3 Direct</span><b>1TB</b><span>OSCA · Zero speed limit</span></div>
   </div>
 
   <!-- HORIZONTAL ALGORITHM ATLAS -->
@@ -499,7 +512,7 @@ footer { padding: 120px 26px 26px; border-top: 1px solid var(--line); position: 
     <a class="magnet" id="magnet" href="./ml/kd-handcalc.html" data-cursor="CALC">免画图<br>r² 手算模板</a>
   </div>
   <div class="foot-grid">
-    <div><h4>Applications</h4><a href="./ml/">《机器学习》全书刷题题库</a><a href="./ml/knn.html">KD 树几何回溯剪枝实验室</a><a href="./ml/kd-handcalc.html">KD 树纯代数 r² 手算三步法</a></div>
+    <div><h4>Applications</h4><a href="./drive/">OSCA 1TB 跨端私有云盘</a><a href="./ml/">《机器学习》全书刷题题库</a><a href="./ml/knn.html">KD 树几何回溯剪枝实验室</a><a href="./ml/kd-handcalc.html">KD 树纯代数 r² 手算三步法</a></div>
     <div><h4>Elsewhere</h4><a href="https://github.com/tsienbo" target="_blank" rel="noopener">GitHub @tsienbo ↗</a><a href="#top">Back to top ↑</a></div>
     <div><h4>Local time · GMT+8</h4><span id="footClock" style="font-family:var(--mono);font-size:22px;letter-spacing:-0.02em">00:00:00</span></div>
   </div>
