@@ -673,6 +673,84 @@ a { color: inherit; text-decoration: none; }
     return { text, headers: res.headers };
   }
 
+  function isCorsOrFetchTypeError(err) {
+    return err instanceof TypeError || /failed to fetch|load failed|networkerror/i.test(String(err?.message || err));
+  }
+
+  async function objectStillExists(key) {
+    const { text } = await s3Fetch("GET", "", { "list-type": "2", prefix: key, "max-keys": "20" });
+    const xml = new DOMParser().parseFromString(text, "application/xml");
+    const keys = Array.from(xml.querySelectorAll("Contents > Key")).map(n => n.textContent || "");
+    return keys.includes(key);
+  }
+
+  async function s3DeleteKey(key, queryObj = {}) {
+    try {
+      await s3Fetch("DELETE", key, queryObj);
+    } catch (err) {
+      const msg = String(err?.message || err);
+      if (/NoSuchKey|NoSuchUpload|HTTP 404/i.test(msg)) return;
+      // OSCA JWanFS gateway responds to DELETE with HTTP 204 No Content without
+      // Access-Control-Allow-Origin, causing browsers to throw TypeError ("Failed to fetch"
+      // / "Load failed") after the server has already deleted the object.
+      if (Object.prototype.hasOwnProperty.call(queryObj, "uploadId")) {
+        if (isCorsOrFetchTypeError(err)) return;
+        throw err;
+      }
+      if (isCorsOrFetchTypeError(err)) {
+        const stillThere = await objectStillExists(key);
+        if (!stillThere) return;
+      }
+      throw err;
+    }
+  }
+
+  async function s3DeleteFolderRecursive(dirPrefix) {
+    const allKeys = [];
+    let token = null;
+    do {
+      const q = { "list-type": "2", prefix: dirPrefix, "max-keys": "1000" };
+      if (token) q["continuation-token"] = token;
+      const { text } = await s3Fetch("GET", "", q);
+      const xml = new DOMParser().parseFromString(text, "application/xml");
+      xml.querySelectorAll("Contents > Key").forEach(node => {
+        const k = node.textContent || "";
+        if (k && k.startsWith(dirPrefix)) allKeys.push(k);
+      });
+      const isTrunc = xml.querySelector("IsTruncated")?.textContent === "true";
+      token = isTrunc ? (xml.querySelector("NextContinuationToken")?.textContent || null) : null;
+    } while (token);
+
+    // JWanFS is a filesystem-backed S3 gateway: delete regular files first, then
+    // nested directory markers from deepest to shallowest, and dirPrefix last.
+    const fileKeys = allKeys.filter(k => !k.endsWith("/"));
+    const dirKeys = Array.from(new Set([...allKeys.filter(k => k.endsWith("/")), dirPrefix]))
+      .sort((a, b) => b.split("/").length - a.split("/").length || b.length - a.length);
+
+    const CONCURRENCY = 4;
+    let idx = 0;
+    const workers = Array.from({ length: Math.min(CONCURRENCY, fileKeys.length) }, async () => {
+      while (idx < fileKeys.length) {
+        const k = fileKeys[idx++];
+        await s3DeleteKey(k);
+      }
+    });
+    await Promise.all(workers);
+
+    for (const dk of dirKeys) {
+      await s3DeleteKey(dk);
+    }
+
+    const { text: checkText } = await s3Fetch("GET", "", { "list-type": "2", prefix: dirPrefix, "max-keys": "5" });
+    const checkXml = new DOMParser().parseFromString(checkText, "application/xml");
+    const rem = Array.from(checkXml.querySelectorAll("Contents > Key"))
+      .map(n => n.textContent || "")
+      .filter(k => k && k.startsWith(dirPrefix));
+    if (rem.length > 0) {
+      throw new Error("部分文件未能删除（可能是网关内部暂存目录或权限受限）");
+    }
+  }
+
   function xhrPutWithProgress(url, headers, blobOrBuf, onProgress, signal) {
     return new Promise((resolve, reject) => {
       const xhr = new XMLHttpRequest();
@@ -787,7 +865,7 @@ a { color: inherit; text-decoration: none; }
 
         xml.querySelectorAll("CommonPrefixes > Prefix").forEach(node => {
           const p = node.textContent || "";
-          if (p === ".cloudbox/") return; // hide internal clipboard folder on root unless navigated
+          if (p === ".cloudbox/" || p === ".uploads/") return; // hide internal clipboard & gateway multipart staging folders
           const name = p.slice(currentPrefix.length).replace(/\/$/, "");
           if (name) dirs.push({ type: "dir", name, key: p, size: null, date: "" });
         });
@@ -795,7 +873,7 @@ a { color: inherit; text-decoration: none; }
         xml.querySelectorAll("Contents").forEach(node => {
           const key = node.querySelector("Key")?.textContent || "";
           if (key === currentPrefix) return; // skip folder placeholder itself
-          if (key.startsWith(".cloudbox/")) return;
+          if (key.startsWith(".cloudbox/") || key.startsWith(".uploads/")) return;
           const size = Number(node.querySelector("Size")?.textContent || 0);
           const date = node.querySelector("LastModified")?.textContent || "";
           const name = key.slice(currentPrefix.length);
@@ -921,7 +999,7 @@ a { color: inherit; text-decoration: none; }
         <td class="col-date">${isDir ? "—" : fmtDate(item.date)}</td>
         <td class="col-ops">
           ${isDir
-            ? `<button class="mini-btn del" data-del-dir="${esc(item.key)}" type="button">删除空目录</button>`
+            ? `<button class="mini-btn del" data-del-dir="${esc(item.key)}" type="button">删除目录</button>`
             : `<button class="mini-btn" data-dl="${esc(item.key)}" data-name="${esc(item.name)}" type="button" title="浏览器满速直连下载">下载</button>
                <button class="mini-btn" data-share="${esc(item.key)}" data-name="${esc(item.name)}" type="button" title="预览或复制临时直链">直链</button>
                <button class="mini-btn del" data-del="${esc(item.key)}" type="button" title="删除文件">✕</button>`}
@@ -964,22 +1042,34 @@ a { color: inherit; text-decoration: none; }
     });
     tbody.querySelectorAll("[data-del]").forEach(btn => {
       btn.onclick = async () => {
-        if (!confirm(`确定从云盘永久删除「${btn.dataset.del}」吗？`)) return;
+        const key = btn.dataset.del;
+        if (!confirm(`确定从云盘永久删除「${key}」吗？`)) return;
+        btn.disabled = true;
         try {
-          await s3Fetch("DELETE", btn.dataset.del);
-          toast("已删除文件");
-          loadDirectory();
-        } catch (e) { alert("删除失败：" + e.message); }
+          await s3DeleteKey(key);
+          toast("✓ 已删除文件");
+          await loadDirectory();
+        } catch (e) {
+          btn.disabled = false;
+          alert("删除失败：" + e.message);
+        }
       };
     });
     tbody.querySelectorAll("[data-del-dir]").forEach(btn => {
       btn.onclick = async () => {
-        if (!confirm(`确定删除空目录标记「${btn.dataset.delDir}」吗？`)) return;
+        const dirKey = btn.dataset.delDir;
+        if (!confirm(`确定永久删除目录「${dirKey}」及其内部所有文件吗？`)) return;
+        btn.disabled = true;
+        btn.textContent = "删除中...";
         try {
-          await s3Fetch("DELETE", btn.dataset.delDir);
-          toast("已移除目录");
-          loadDirectory();
-        } catch (e) { alert("删除目录失败：" + e.message); }
+          await s3DeleteFolderRecursive(dirKey);
+          toast("✓ 已删除目录");
+          await loadDirectory();
+        } catch (e) {
+          btn.disabled = false;
+          btn.textContent = "删除目录";
+          alert("删除目录失败：" + e.message);
+        }
       };
     });
   }
@@ -1002,12 +1092,30 @@ a { color: inherit; text-decoration: none; }
 
   $("btnBatchDelete").onclick = async () => {
     if (!selectedKeys.size) return;
-    if (!confirm(`确定批量删除选中的 ${selectedKeys.size} 个文件吗？`)) return;
-    for (const key of Array.from(selectedKeys)) {
-      try { await s3Fetch("DELETE", key); } catch (e) { console.error(e); }
+    const targets = Array.from(selectedKeys);
+    if (!confirm(`确定批量删除选中的 ${targets.length} 个文件吗？`)) return;
+    let okCount = 0;
+    const failed = [];
+    const CONCURRENCY = 4;
+    let idx = 0;
+    const workers = Array.from({ length: Math.min(CONCURRENCY, targets.length) }, async () => {
+      while (idx < targets.length) {
+        const key = targets[idx++];
+        try {
+          await s3DeleteKey(key);
+          okCount++;
+        } catch (e) {
+          failed.push(`${key} (${e.message})`);
+        }
+      }
+    });
+    await Promise.all(workers);
+    await loadDirectory();
+    if (failed.length) {
+      alert(`已删除 ${okCount} 个文件，${failed.length} 个删除失败：\n${failed.slice(0, 5).join("\n")}`);
+    } else {
+      toast(`✓ 已删除 ${okCount} 个文件`);
     }
-    toast(`已删除 ${selectedKeys.size} 个文件`);
-    loadDirectory();
   };
 
   /* ---------- Sorting & Search ---------- */
@@ -1089,26 +1197,47 @@ a { color: inherit; text-decoration: none; }
 
         const totalParts = Math.ceil(file.size / PART_SIZE);
         const uploadedParts = [];
-        for (let partNum = 1; partNum <= totalParts; partNum++) {
-          if (aborter.signal.aborted) throw new Error("已取消上传");
-          const start = (partNum - 1) * PART_SIZE;
-          const end = Math.min(file.size, start + PART_SIZE);
-          const chunkBuf = await file.slice(start, end).arrayBuffer();
-          const chunkHash = await sha256Hex(chunkBuf);
-          const signedPart = await signS3Request("PUT", targetKey, {
-            partNumber: String(partNum),
-            uploadId
-          }, chunkHash);
-          const { etag } = await xhrPutWithProgress(
-            signedPart.url,
-            signedPart.headers,
-            chunkBuf,
-            inChunk => updateProg(start + inChunk),
-            aborter.signal
-          );
-          if (!etag) throw new Error(`分片 ${partNum} 未返回 ETag`);
-          uploadedParts.push({ partNum, etag });
-        }
+        const partLoaded = new Array(totalParts).fill(0);
+        let nextPart = 1;
+        const PART_CONCURRENCY = 3;
+
+        const partWorkers = Array.from({ length: Math.min(PART_CONCURRENCY, totalParts) }, async () => {
+          try {
+            while (true) {
+              if (aborter.signal.aborted) throw new Error("已取消上传");
+              const partNum = nextPart++;
+              if (partNum > totalParts) break;
+              const start = (partNum - 1) * PART_SIZE;
+              const end = Math.min(file.size, start + PART_SIZE);
+              const chunkBuf = await file.slice(start, end).arrayBuffer();
+              if (aborter.signal.aborted) throw new Error("已取消上传");
+              const chunkHash = await sha256Hex(chunkBuf);
+              const signedPart = await signS3Request("PUT", targetKey, {
+                partNumber: String(partNum),
+                uploadId
+              }, chunkHash);
+              const { etag } = await xhrPutWithProgress(
+                signedPart.url,
+                signedPart.headers,
+                chunkBuf,
+                inChunk => {
+                  partLoaded[partNum - 1] = inChunk;
+                  updateProg(partLoaded.reduce((s, v) => s + v, 0));
+                },
+                aborter.signal
+              );
+              if (!etag) throw new Error(`分片 ${partNum} 未返回 ETag`);
+              partLoaded[partNum - 1] = end - start;
+              updateProg(partLoaded.reduce((s, v) => s + v, 0));
+              uploadedParts.push({ partNum, etag });
+            }
+          } catch (err) {
+            aborter.abort();
+            throw err;
+          }
+        });
+        await Promise.all(partWorkers);
+        uploadedParts.sort((a, b) => a.partNum - b.partNum);
 
         const xmlBody = `<CompleteMultipartUpload>${uploadedParts
           .map(p => `<Part><PartNumber>${p.partNum}</PartNumber><ETag>${p.etag}</ETag></Part>`)
@@ -1124,7 +1253,7 @@ a { color: inherit; text-decoration: none; }
       toast(`已上传：${file.name}`);
     } catch (e) {
       if (uploadId) {
-        try { await s3Fetch("DELETE", targetKey, { uploadId }); } catch (_) {}
+        try { await s3DeleteKey(targetKey, { uploadId }); } catch (_) {}
       }
       statEl.textContent = "✕ " + e.message;
       statEl.style.color = "var(--err)";
