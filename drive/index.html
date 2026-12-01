@@ -54,40 +54,45 @@ body {
 a { color: inherit; text-decoration: none; }
 ::selection { background: #d4ff3a; color: #0c0c0b; }
 
-/* ---------- Top Navbar ---------- */
+/* ---------- Top Navbar (Single-Row Compact) ---------- */
 .topbar {
   position: sticky; top: 0; z-index: 50;
-  background: rgba(12, 12, 11, 0.88);
+  background: rgba(12, 12, 11, 0.92);
   backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--line);
-  padding: 12px 22px;
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 8px 18px;
+  display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: 8px;
 }
-[data-theme="light"] .topbar { background: rgba(244, 243, 237, 0.9); }
-.brand { display: flex; align-items: center; gap: 10px; }
-.logo { font-weight: 800; font-size: 17px; letter-spacing: -0.04em; }
+[data-theme="light"] .topbar { background: rgba(244, 243, 237, 0.94); }
+.brand { display: flex; align-items: center; gap: 8px; min-width: 0; flex-shrink: 0; }
+.logo { font-weight: 800; font-size: 16px; letter-spacing: -0.04em; }
 .logo sup { font-size: 9px; font-weight: 500; }
 .badge-pill {
+  border: 0; cursor: pointer;
   font-family: var(--mono); font-size: 11px; padding: 2px 8px; border-radius: 999px;
-  background: #d4ff3a; color: #0c0c0b; font-weight: 700; letter-spacing: 0.04em;
+  background: #d4ff3a; color: #0c0c0b; font-weight: 700; letter-spacing: 0.02em;
+  white-space: nowrap;
 }
-.top-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.top-actions { display: flex; flex-wrap: nowrap; align-items: center; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+.top-actions::-webkit-scrollbar { display: none; }
 .btn {
   border: 1px solid var(--line-strong); background: var(--bg-2); color: var(--fg);
   font-family: inherit; font-size: 12.5px; font-weight: 600;
-  padding: 6px 12px; border-radius: 7px; cursor: pointer;
-  display: inline-flex; align-items: center; gap: 6px; transition: all 0.16s;
-  white-space: nowrap;
+  padding: 5px 10px; border-radius: 7px; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 5px; transition: all 0.16s;
+  white-space: nowrap; flex-shrink: 0;
 }
-.btn:hover:not(:disabled) { border-color: var(--fg); background: var(--bg-3); }
+.btn:hover:not(:disabled), .btn.active { border-color: #d4ff3a; background: var(--bg-3); color: #d4ff3a; }
+[data-theme="light"] .btn:hover:not(:disabled), [data-theme="light"] .btn.active { border-color: #111110; color: #111110; }
 .btn.lime { background: #d4ff3a; border-color: #d4ff3a; color: #0c0c0b; font-weight: 700; }
-.btn.lime:hover:not(:disabled) { filter: brightness(0.94); }
+.btn.lime:hover:not(:disabled) { filter: brightness(0.94); color: #0c0c0b; background: #d4ff3a; }
 .btn.danger { color: var(--err); border-color: rgba(255, 107, 107, 0.4); background: transparent; }
-.btn.danger:hover:not(:disabled) { background: var(--err-soft); border-color: var(--err); }
+.btn.danger:hover:not(:disabled) { background: var(--err-soft); border-color: var(--err); color: var(--err); }
 .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.mob-only { display: none; }
 
 /* ---------- Main Container ---------- */
-.wrap { max-width: 1260px; margin: 0 auto; padding: 20px 20px 80px; display: flex; flex-direction: column; gap: 16px; }
+.wrap { max-width: 1260px; margin: 0 auto; padding: 12px 18px 64px; display: flex; flex-direction: column; gap: 10px; }
 
 /* ---------- Dropzone Overlay ---------- */
 .drop-mask {
@@ -100,56 +105,52 @@ a { color: inherit; text-decoration: none; }
 .drop-mask h2 { margin: 0 0 6px; font-size: 28px; color: #d4ff3a; }
 .drop-mask p { margin: 0; color: var(--mut); font-family: var(--mono); font-size: 13px; }
 
-/* ---------- Quick Clipboard Bar (PC <-> iPhone) ---------- */
+/* ---------- Collapsible Quick Clipboard Drawer ---------- */
 .clip-card {
-  background: var(--bg-2); border: 1px solid var(--line); border-radius: 10px;
-  padding: 12px 16px; display: flex; flex-direction: column; gap: 8px;
+  background: var(--bg-2); border: 1px solid #d4ff3a; border-radius: 10px;
+  padding: 10px 14px; display: none; flex-direction: column; gap: 8px;
 }
+.clip-card.open { display: flex; }
 .clip-head {
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
-  font-size: 12.5px; font-weight: 700;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px;
+  font-size: 12px; font-weight: 700;
 }
-.clip-head small { font-family: var(--mono); font-weight: 400; color: var(--mut); font-size: 11.5px; }
+.clip-head small { font-family: var(--mono); font-weight: 400; color: var(--mut); font-size: 11px; }
 .clip-row { display: flex; gap: 8px; align-items: stretch; }
 .clip-input {
-  flex: 1; min-width: 0; resize: vertical; min-height: 38px; max-height: 180px;
-  padding: 8px 11px; border-radius: 7px; border: 1px solid var(--line-strong);
-  background: var(--bg); color: var(--fg); font-family: var(--mono); font-size: 13px;
+  flex: 1; min-width: 0; resize: vertical; min-height: 36px; max-height: 160px;
+  padding: 7px 10px; border-radius: 7px; border: 1px solid var(--line-strong);
+  background: var(--bg); color: var(--fg); font-family: var(--mono); font-size: 12.5px;
 }
 .clip-input:focus { outline: none; border-color: #d4ff3a; }
 
-/* ---------- Path & Search Toolbar (52pojie Directory Style) ---------- */
-.dir-bar {
-  background: var(--bg-2); border: 1px solid var(--line); border-radius: 10px;
-  padding: 12px 16px; display: flex; flex-direction: column; gap: 12px;
+/* ---------- Integrated Table Toolbar (Path + Search in 1 Slim Bar) ---------- */
+.table-toolbar {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 8px 12px; border-bottom: 1px solid var(--line); background: var(--bg-2);
 }
-.crumbs-row {
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
-  padding-bottom: 10px; border-bottom: 1px solid var(--line);
+.crumbs-wrap {
+  display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; overflow-x: auto; scrollbar-width: none;
 }
+.crumbs-wrap::-webkit-scrollbar { display: none; }
 .crumbs {
-  display: flex; flex-wrap: wrap; align-items: center; gap: 4px;
-  font-family: var(--mono); font-size: 13px;
+  display: flex; flex-wrap: nowrap; align-items: center; gap: 3px;
+  font-family: var(--mono); font-size: 12.5px; white-space: nowrap;
 }
 .crumb {
-  padding: 3px 7px; border-radius: 5px; cursor: pointer; color: var(--mut);
+  padding: 2px 6px; border-radius: 5px; cursor: pointer; color: var(--mut);
 }
 .crumb:hover { background: var(--bg-3); color: var(--fg); }
 .crumb.current { color: var(--fg); font-weight: 700; }
 .crumb-sep { color: var(--dim); }
-.storage-stat { font-family: var(--mono); font-size: 12px; color: var(--mut); }
-
-.ctrl-row {
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
-}
-.search-group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; flex: 1; min-width: 220px; }
+.storage-stat { font-family: var(--mono); font-size: 11.5px; color: var(--mut); white-space: nowrap; flex-shrink: 0; }
+.toolbar-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
 .search-inp {
-  flex: 1; max-width: 340px; min-width: 150px;
-  padding: 7px 12px; border-radius: 7px; border: 1px solid var(--line-strong);
-  background: var(--bg); color: var(--fg); font-family: inherit; font-size: 13px;
+  width: 200px;
+  padding: 5px 10px; border-radius: 6px; border: 1px solid var(--line-strong);
+  background: var(--bg); color: var(--fg); font-family: inherit; font-size: 12.5px;
 }
 .search-inp:focus { outline: none; border-color: #d4ff3a; }
-.op-group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 
 /* ---------- Upload Queue Panel ---------- */
 .upload-panel {
@@ -266,12 +267,20 @@ a { color: inherit; text-decoration: none; }
 .toast.show { transform: translateY(0); opacity: 1; }
 
 @media (max-width: 760px) {
-  .topbar { padding: 10px 14px; }
-  .wrap { padding: 12px 12px 60px; }
+  .topbar { padding: 7px 10px; gap: 6px; }
+  .pc-only { display: none !important; }
+  .mob-only { display: inline !important; }
+  .btn { padding: 5px 8px; font-size: 12px; gap: 3px; }
+  .wrap { padding: 8px 8px 60px; gap: 8px; }
+  .table-toolbar { padding: 7px 9px; gap: 6px; }
+  .storage-stat { display: none; }
+  .search-inp { width: 118px; padding: 4px 8px; font-size: 12px; }
+  .col-chk { width: 30px; }
   .col-date { display: none; }
-  .col-size { width: 82px; font-size: 11.5px; }
+  .col-size { width: 72px; font-size: 11px; }
   .col-ops { width: auto; }
-  .file-table th, .file-table td { padding: 10px 8px; }
+  .file-table th, .file-table td { padding: 9px 6px; }
+  .empty-box { padding: 36px 14px; }
   .up-item { grid-template-columns: 1fr; gap: 6px; }
   .clip-row { flex-direction: column; }
 }
@@ -289,30 +298,31 @@ a { color: inherit; text-decoration: none; }
 <header class="topbar">
   <div class="brand">
     <a href="../" class="logo" title="返回个人主页">TB<sup>®</sup></a>
-    <span style="color:var(--dim)">/</span>
-    <strong>OSCA DRIVE</strong>
-    <span class="badge-pill" id="connBadge">未连接密钥</span>
+    <span class="pc-only" style="color:var(--dim)">/</span>
+    <strong class="pc-only">DRIVE</strong>
+    <button class="badge-pill" id="connBadge" type="button" title="点击配置或查看密钥状态">未连接</button>
   </div>
   <div class="top-actions">
-    <button class="btn lime" id="btnUploadTrigger" type="button">⬆️ 上传文件 / 照片</button>
+    <button class="btn lime" id="btnUploadTrigger" type="button">⬆️ 上传<span class="pc-only">文件</span></button>
     <input type="file" id="fileInput" multiple hidden />
-    <button class="btn" id="btnNewFolder" type="button">📁 新建文件夹</button>
-    <button class="btn" id="btnRefresh" type="button">↻ 刷新</button>
-    <button class="btn" id="btnConfig" type="button">🔑 密钥设置</button>
-    <button class="btn" id="btnTheme" type="button">☀️ 浅色</button>
-    <a class="btn" href="../">🏠 主页</a>
+    <button class="btn" id="btnToggleClip" type="button" title="展开/收起 PC ↔ iPhone 跨端文字剪贴板">⚡ <span class="pc-only">跨端剪贴板</span><span class="mob-only">便签</span></button>
+    <button class="btn" id="btnNewFolder" type="button" title="新建文件夹">📁<span class="pc-only"> 新建目录</span><span class="mob-only">+</span></button>
+    <button class="btn" id="btnRefresh" type="button" title="刷新列表">↻<span class="pc-only"> 刷新</span></button>
+    <button class="btn" id="btnConfig" type="button" title="密钥设置">🔑<span class="pc-only"> 密钥</span></button>
+    <button class="btn" id="btnTheme" type="button" title="切换深浅色">☀️</button>
+    <a class="btn pc-only" href="../" title="返回主页">🏠 主页</a>
   </div>
 </header>
 
 <main class="wrap">
-  <!-- 跨端剪贴板速传 -->
-  <section class="clip-card">
+  <!-- 默认收起的跨端剪贴板抽屉（点顶部「⚡ 便签 / 跨端剪贴板」展开） -->
+  <section class="clip-card" id="clipCard">
     <div class="clip-head">
-      <span>⚡ PC ↔ iPhone 跨端文字 / 链接剪贴板（也支持在本页直接按 Ctrl+V 粘贴截图秒传文件）</span>
-      <small id="clipTime">云端便签：连接后自动同步</small>
+      <span>⚡ PC ↔ iPhone 跨端文字剪贴板</span>
+      <small id="clipTime">云端便签</small>
     </div>
     <div class="clip-row">
-      <textarea class="clip-input" id="clipInput" rows="1" placeholder="在此粘贴网址、验证码、代码片段或备忘文字，点「推送到云端」，另一台设备打开即取..."></textarea>
+      <textarea class="clip-input" id="clipInput" rows="2" placeholder="粘贴网址、验证码或文字，点「推送」，另一端打开即取..."></textarea>
       <div style="display:flex;gap:6px;flex-shrink:0;">
         <button class="btn lime" id="btnPushClip" type="button">⬆️ 推送</button>
         <button class="btn" id="btnPullClip" type="button">⬇️ 拉取</button>
@@ -321,34 +331,27 @@ a { color: inherit; text-decoration: none; }
     </div>
   </section>
 
-  <!-- 实时上传队列 -->
+  <!-- 实时上传队列（仅上传时显示） -->
   <section class="upload-panel" id="uploadPanel">
     <div style="display:flex;justify-content:space-between;align-items:center;font-size:12.5px;font-weight:700;">
-      <span>🚀 正在传输队列（支持 5GB 大文件自动 S3 分片并发直传）</span>
+      <span>🚀 传输队列</span>
       <button class="mini-btn" id="btnClearDoneUploads" type="button">清理已完成</button>
     </div>
     <div id="uploadList"></div>
   </section>
 
-  <!-- 路径面包屑与搜索栏 -->
-  <section class="dir-bar">
-    <div class="crumbs-row">
-      <div class="crumbs" id="breadcrumbs"></div>
-      <div class="storage-stat" id="folderStat">0 个项目</div>
-    </div>
-    <div class="ctrl-row">
-      <div class="search-group">
-        <input type="text" class="search-inp" id="searchInput" placeholder="🔍 查找当前目录文件名..." />
-        <button class="btn danger" id="btnBatchDelete" type="button" style="display:none;">🗑️ 删除选中 (<span id="selCount">0</span>)</button>
-      </div>
-      <div class="op-group">
-        <span style="font-family:var(--mono);font-size:11.5px;color:var(--mut);">支持拖拽上传 · iPhone Safari 原生满速直连</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- 目录文件列表 -->
+  <!-- 首屏置顶目录文件列表（面包屑路径与搜索合入单行表头） -->
   <section class="table-card">
+    <div class="table-toolbar">
+      <div class="crumbs-wrap">
+        <div class="crumbs" id="breadcrumbs"></div>
+        <span class="storage-stat" id="folderStat"></span>
+      </div>
+      <div class="toolbar-right">
+        <button class="btn danger" id="btnBatchDelete" type="button" style="display:none;padding:4px 8px;font-size:11.5px;">🗑️ (<span id="selCount">0</span>)</button>
+        <input type="text" class="search-inp" id="searchInput" placeholder="🔍 搜索..." />
+      </div>
+    </div>
     <table class="file-table">
       <thead>
         <tr>
@@ -450,7 +453,7 @@ a { color: inherit; text-decoration: none; }
   let theme = localStorage.getItem(THEME_KEY) || "dark";
   function applyTheme() {
     document.documentElement.setAttribute("data-theme", theme);
-    $("btnTheme").textContent = theme === "dark" ? "☀️ 浅色" : "🌙 深色";
+    $("btnTheme").innerHTML = theme === "dark" ? '☀️<span class="pc-only"> 浅色</span>' : '🌙<span class="pc-only"> 深色</span>';
   }
   $("btnTheme").onclick = () => {
     theme = theme === "dark" ? "light" : "dark";
@@ -739,15 +742,22 @@ a { color: inherit; text-decoration: none; }
   function updateConnBadge() {
     const b = $("connBadge");
     if (cfg.ak && cfg.sk) {
-      b.textContent = `${cfg.bucket} · 1TB 已就绪`;
+      b.innerHTML = `<span class="pc-only">${esc(cfg.bucket)} · </span>1TB`;
       b.style.background = "#d4ff3a";
       b.style.color = "#0c0c0b";
     } else {
-      b.textContent = "未配置密钥";
+      b.textContent = "未配密钥";
       b.style.background = "rgba(255,107,107,0.2)";
       b.style.color = "#ff6b6b";
     }
   }
+  $("connBadge").onclick = () => $("btnConfig").click();
+
+  $("btnToggleClip").onclick = () => {
+    const open = $("clipCard").classList.toggle("open");
+    $("btnToggleClip").classList.toggle("active", open);
+    if (open && cfg.ak && cfg.sk) pullCloudClipboard(false);
+  };
 
   async function loadDirectory(prefix = currentPrefix) {
     currentPrefix = prefix;
