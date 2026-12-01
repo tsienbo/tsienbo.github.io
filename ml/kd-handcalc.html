@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>KD 树纯代数手算三步法（免画坐标系 · r² 考场速算模板）</title>
+<style>
+:root {
+  --bg: #f4f6fb;
+  --surface: #ffffff;
+  --surface-2: #f8fafc;
+  --code-bg: #0f172a;
+  --code-fg: #e2e8f0;
+  --text: #0f172a;
+  --muted: #475569;
+  --border: #e2e8f0;
+  --primary: #2563eb;
+  --primary-soft: rgba(37, 99, 235, 0.1);
+  --ok: #059669;
+  --ok-soft: rgba(16, 185, 129, 0.12);
+  --ok-border: rgba(16, 185, 129, 0.35);
+  --err: #dc2626;
+  --err-soft: rgba(239, 68, 68, 0.1);
+  --err-border: rgba(239, 68, 68, 0.35);
+  --warn: #d97706;
+  --warn-soft: rgba(245, 158, 11, 0.13);
+  --warn-border: rgba(245, 158, 11, 0.38);
+  --cyan: #0891b2;
+  --cyan-soft: rgba(8, 145, 178, 0.11);
+  --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+  --mono: ui-monospace, "SFMono-Regular", "JetBrains Mono", Menlo, Consolas, monospace;
+}
+[data-theme="dark"] {
+  --bg: #0b1120;
+  --surface: #111827;
+  --surface-2: #1e293b;
+  --code-bg: #070b14;
+  --code-fg: #e2e8f0;
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --border: #263349;
+  --primary: #60a5fa;
+  --primary-soft: rgba(96, 165, 250, 0.15);
+  --ok: #34d399;
+  --ok-soft: rgba(16, 185, 129, 0.16);
+  --ok-border: rgba(52, 211, 153, 0.38);
+  --err: #f87171;
+  --err-soft: rgba(239, 68, 68, 0.16);
+  --err-border: rgba(248, 113, 113, 0.38);
+  --warn: #fbbf24;
+  --warn-soft: rgba(245, 158, 11, 0.16);
+  --warn-border: rgba(251, 191, 36, 0.38);
+  --cyan: #22d3ee;
+  --cyan-soft: rgba(34, 211, 238, 0.14);
+  --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+}
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  line-height: 1.65;
+  font-size: 15px;
+}
+a { color: inherit; text-decoration: none; }
+code, pre, .mono { font-family: var(--mono); }
+code.k {
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  font-size: 0.92em;
+  color: var(--cyan);
+}
+.math {
+  font-family: "Times New Roman", "Cambria Math", Georgia, serif;
+  font-style: italic;
+  font-size: 1.05em;
+}
+.math b, .math sup, .math sub { font-style: normal; }
+
+/* Topbar */
+.topbar {
+  position: sticky; top: 0; z-index: 40;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 18px;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+}
+.brand { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.brand-badge {
+  width: 34px; height: 34px; border-radius: 10px;
+  background: linear-gradient(135deg, #10b981, #06b6d4);
+  color: #fff; font-weight: 800; display: grid; place-items: center; font-family: var(--mono); font-size: 14px;
+}
+.brand h1 { margin: 0; font-size: 16px; font-weight: 700; }
+.brand .sub { font-size: 12px; color: var(--muted); }
+.actions { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+.btn {
+  border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+  padding: 6px 11px; border-radius: 8px; font-size: 12.5px; font-weight: 600;
+  cursor: pointer; display: inline-flex; align-items: center; gap: 5px; transition: all 0.15s;
+  font-family: inherit;
+}
+.btn:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-soft); }
+.btn.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+.btn.primary:hover { opacity: 0.92; color: #fff; }
+.btn.cyan { border-color: var(--cyan); color: var(--cyan); background: var(--cyan-soft); }
+.btn.ok { border-color: var(--ok-border); color: var(--ok); background: var(--ok-soft); }
+
+/* Container */
+.wrap { max-width: 1120px; margin: 0 auto; padding: 20px 16px 60px; display: flex; flex-direction: column; gap: 18px; }
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 14px; padding: 20px 22px; box-shadow: var(--shadow);
+}
+.hero-callout {
+  border-left: 4px solid var(--ok);
+  background: linear-gradient(90deg, var(--ok-soft), transparent 85%);
+}
+.hero-callout h2 { margin: 0 0 8px; font-size: 19px; line-height: 1.35; }
+.hero-callout p { margin: 0; color: var(--muted); font-size: 14.5px; }
+
+/* Golden Rules */
+.rules-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.rule-box {
+  padding: 15px 17px; border-radius: 12px;
+  border: 1px solid var(--warn-border); background: var(--warn-soft);
+}
+.rule-box h3 { margin: 0 0 6px; font-size: 15px; color: var(--warn); display: flex; align-items: center; gap: 6px; }
+.rule-box p { margin: 0; font-size: 13.8px; line-height: 1.6; }
+
+/* Section headers */
+.sec-title {
+  margin: 0 0 14px; font-size: 18px; font-weight: 800;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+  padding-bottom: 10px; border-bottom: 1px solid var(--border);
+}
+.pill {
+  font-size: 11.5px; padding: 2px 9px; border-radius: 999px; font-weight: 600;
+  background: var(--primary-soft); color: var(--primary); font-family: var(--mono);
+}
+
+/* Tree ASCII block */
+.tree-panel {
+  display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 14px; margin-bottom: 16px;
+}
+.code-card {
+  background: var(--code-bg); color: var(--code-fg);
+  border: 1px solid var(--border); border-radius: 11px; padding: 14px 16px; overflow-x: auto;
+}
+.code-card-head {
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 12px; color: #94a3b8; margin-bottom: 8px; padding-bottom: 6px; border-bottom: 1px solid #1e293b;
+}
+.code-card pre { margin: 0; font-size: 13px; line-height: 1.55; white-space: pre; }
+.mk-best { color: #34d399; font-weight: 700; }
+.mk-vis { color: #93c5fd; }
+.mk-prune { color: #f87171; text-decoration: line-through; opacity: 0.85; }
+.mk-axis { color: #fbbf24; font-weight: 600; }
+
+/* Step timeline */
+.step-block { margin-top: 14px; }
+.step-block h3 { margin: 0 0 8px; font-size: 16px; color: var(--primary); }
+.path-chain {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+  padding: 11px 14px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border);
+  font-family: var(--mono); font-size: 13.5px; margin: 10px 0;
+}
+.node-chip {
+  padding: 3px 9px; border-radius: 7px; font-weight: 700;
+  background: var(--surface); border: 1px solid var(--border);
+}
+.node-chip.best { border-color: var(--ok-border); background: var(--ok-soft); color: var(--ok); }
+.node-chip.pruned { border-color: var(--err-border); background: var(--err-soft); color: var(--err); text-decoration: line-through; }
+
+.calc-list { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
+.calc-item {
+  border: 1px solid var(--border); background: var(--surface-2);
+  border-radius: 11px; padding: 13px 16px;
+}
+.calc-item.is-update { border-left: 4px solid var(--ok); }
+.calc-item.is-prune { border-left: 4px solid var(--err); }
+.calc-item.is-cross { border-left: 4px solid var(--warn); }
+.calc-head {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+  font-weight: 700; font-size: 14.5px; margin-bottom: 6px;
+}
+.tag {
+  font-size: 11.5px; padding: 2px 8px; border-radius: 6px; font-weight: 700; font-family: var(--mono);
+}
+.tag.ok { background: var(--ok-soft); color: var(--ok); border: 1px solid var(--ok-border); }
+.tag.err { background: var(--err-soft); color: var(--err); border: 1px solid var(--err-border); }
+.tag.warn { background: var(--warn-soft); color: var(--warn); border: 1px solid var(--warn-border); }
+.tag.neutral { background: var(--surface); color: var(--muted); border: 1px solid var(--border); }
+.calc-lines { margin: 0; padding-left: 18px; font-size: 14px; }
+.calc-lines li { margin: 4px 0; }
+
+/* Interactive Generator */
+.sim-controls {
+  display: grid; grid-template-columns: 1fr 220px auto; gap: 10px; align-items: end;
+  background: var(--surface-2); padding: 14px; border-radius: 12px; border: 1px solid var(--border); margin-bottom: 14px;
+}
+.field { display: flex; flex-direction: column; gap: 4px; }
+.field label { font-size: 12px; font-weight: 700; color: var(--muted); }
+.inp {
+  width: 100%; padding: 8px 10px; border-radius: 8px;
+  border: 1px solid var(--border); background: var(--surface); color: var(--text);
+  font-family: var(--mono); font-size: 13px;
+}
+.inp:focus { outline: none; border-color: var(--primary); }
+.preset-bar { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; align-items: center; }
+
+/* Self-test mask mode */
+.masked .secret {
+  filter: blur(6px);
+  user-select: none;
+  cursor: pointer;
+  transition: filter 0.2s;
+  background: rgba(148, 163, 184, 0.18);
+  border-radius: 4px;
+  padding: 0 4px;
+}
+.masked .secret.revealed { filter: none; background: transparent; }
+
+@media (max-width: 780px) {
+  .rules-grid, .tree-panel, .sim-controls { grid-template-columns: 1fr; }
+  .card { padding: 15px 14px; }
+  .topbar { padding: 8px 12px; }
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-badge">r²</div>
+    <div>
+      <h1>KD 树纯代数手算三步法 · 考场免画图模板</h1>
+      <div class="sub">树形列表标记 + 距离平方 r² 比较 · 2D / 3D / 高维空间 100% 通用</div>
+    </div>
+  </div>
+  <div class="actions">
+    <a class="btn cyan" href="./knn.html">🧭 几何剪枝可视化</a>
+    <a class="btn" href="#simulator">🧮 任意维度手算推演器</a>
+    <button class="btn" id="btnTheme" type="button">☀️ 日间</button>
+    <a class="btn primary" href="./">← 返回刷题题库</a>
+    <a class="btn" href="../">🏠 主页</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- 核心理念 -->
+  <section class="card hero-callout">
+    <h2>💡 完全不需要画坐标系平面图，甚至树结构图都可以简化成“带标记的列表”！</h2>
+    <p>
+      画二维平面图只是为了帮你理解<strong>“为什么搜索圆没跨过切分线就能剪枝”</strong>这个几何原理；一旦进入考试做题和手算阶段（尤其是到了 <strong>3 维、4 维以上，根本没法画平面图</strong>），纯靠<strong>「树形结构 + 两个平方不等式算术」</strong>就能 100% 精准算出来，既快又不会因为手绘比例不准而看走眼。
+    </p>
+  </section>
+
+  <!-- 防错口诀置顶 -->
+  <section class="rules-grid">
+    <div class="rule-box">
+      <h3>📌 防错口诀一：草稿纸上只画树，绝不画坐标轴</h3>
+      <p>
+        只需写出建好的树并标出每层的<strong>切分维度</strong>（如第1层 <code class="k">x</code>、第2层 <code class="k">y</code>…）。手算时直接用笔在节点旁打勾 <strong style="color:var(--ok)">✓ 已访问</strong>、标星 <strong style="color:var(--ok)">★ Best</strong>、打叉 <strong style="color:var(--err)">✗ 整枝剪掉</strong>即可。
+      </p>
+    </div>
+    <div class="rule-box">
+      <h3>⚡ 防错口诀二：全程用距离平方 r² 代替 r（不开根号！）</h3>
+      <p>
+        省去估算 <span class="math">√5 ≈ 2.24</span> 的麻烦！每次回溯只算两个整数平方：<br>
+        ① <strong>点距平方</strong> <span class="math">d² = ∑(Q<sub>k</sub> − P<sub>k</sub>)²</span>（比 <span class="math">r²</span> 小就更新冠军）；<br>
+        ② <strong>跨线平方</strong> <span class="math">Δ² = (Q<sub>axis</sub> − P<sub>axis</sub>)²</span>：只要满足 <strong><span class="math">(Q<sub>axis</sub> − P<sub>axis</sub>)² ≥ r²</span></strong>，立刻把另一半子树打叉划掉！
+      </p>
+    </div>
+  </section>
+
+  <!-- 纯代数手算标准模板（Q=(3,7) 完整拆解） -->
+  <section class="card">
+    <div class="sec-title">
+      <span>📖 纯代数手算标准模板（以查找目标点 <code class="k">Q = (3, 7)</code> 为例）</span>
+      <span class="pill">标准考场草稿纸范例</span>
+    </div>
+
+    <div class="tree-panel">
+      <div class="code-card">
+        <div class="code-card-head">
+          <span>① 草稿纸初始树（只需标出每层切分轴）</span>
+          <span>切分轮换：x → y → x → y</span>
+        </div>
+<pre><span class="mk-axis">第1层 (x):</span>          (4, 6)
+                   /      \
+<span class="mk-axis">第2层 (y):</span>     (2, 10)    (6, 3)
+               /     \    /    \
+<span class="mk-axis">第3层 (x):</span>  (4, 9) (1,12)(7,1) (9,3)
+             /
+<span class="mk-axis">第4层 (y):</span>  (4, 3)</pre>
+      </div>
+
+      <div class="code-card">
+        <div class="code-card-head">
+          <span>② 算完后的草稿纸批注态（打勾 ✓ / 打叉 ✗）</span>
+          <span>共剪掉 2 个节点</span>
+        </div>
+<pre><span class="mk-axis">第1层 (x):</span>        <span class="mk-best">★(4, 6) [r²=2]</span>
+                   /          \
+<span class="mk-axis">第2层 (y):</span>   <span class="mk-vis">✓(2, 10)</span>        <span class="mk-vis">✓(6, 3)</span>
+              /     \        /     \
+<span class="mk-axis">第3层 (x):</span> <span class="mk-vis">✓(4,9)</span> <span class="mk-prune">✗(1,12)</span>  <span class="mk-prune">✗(7,1)</span> <span class="mk-vis">✓(9,3)</span>
+            /
+<span class="mk-axis">第4层 (y):</span> <span class="mk-vis">✓(4,3)</span></pre>
+      </div>
+    </div>
+
+    <!-- 第一步 -->
+    <div class="step-block">
+      <h3>第一步：写下“向下路径”（只需比大小，不作任何距离计算）</h3>
+      <p style="margin:0 0 8px;color:var(--muted);font-size:14px;">
+        从根开始，<strong>只看当前层的指定切分坐标</strong>：比 <code class="k">Q(3, 7)</code> 小或等就往左（≤ 左），比它大就往右（&gt; 右），把路过的节点排成一列：
+      </p>
+      <ul class="calc-lines">
+        <li>根 <code class="k">(4, 6)</code> 看 <strong>x</strong>：<code class="k">3 ≤ 4</code> → 往<strong>左</strong>走</li>
+        <li><code class="k">(2, 10)</code> 看 <strong>y</strong>：<code class="k">7 ≤ 10</code> → 往<strong>左</strong>走</li>
+        <li><code class="k">(4, 9)</code> 看 <strong>x</strong>：<code class="k">3 ≤ 4</code> → 往<strong>左</strong>走</li>
+        <li>到底叶节点：<code class="k">(4, 3)</code></li>
+      </ul>
+      <div class="path-chain">
+        <span style="color:var(--muted);font-size:12.5px;">直接倒序写出<strong>回溯栈（从下往上退的顺序）</strong>：</span>
+        <span class="node-chip">(4, 3)</span> <span>→</span>
+        <span class="node-chip">(4, 9)</span> <span>→</span>
+        <span class="node-chip">(2, 10)</span> <span>→</span>
+        <span class="node-chip best">(4, 6)</span>
+      </div>
+    </div>
+
+    <!-- 第二步 -->
+    <div class="step-block">
+      <h3>第二步：从栈底往上逐个算两个平方数（全程纯加减平方，不开根号！）</h3>
+
+      <div class="calc-list">
+        <div class="calc-item is-update">
+          <div class="calc-head">
+            <span>1. 起点保底点 <code>(4, 3)</code></span>
+            <span class="tag ok">锁定初始冠军 · r² = 17</span>
+          </div>
+          <ul class="calc-lines">
+            <li><strong>距离平方</strong>：<span class="math">r² = (3 − 4)² + (7 − 3)² = 1 + 16 = <b>17</b></span></li>
+            <li>当前冠军：<code class="k">Best = (4, 3)</code>，<code class="k">r² = 17</code></li>
+          </ul>
+        </div>
+
+        <div class="calc-item is-update">
+          <div class="calc-head">
+            <span>2. 退到 <code>(4, 9)</code>（第3层看 x）</span>
+            <span class="tag ok">更新 Best = (4,9) · r² = 5</span>
+          </div>
+          <ul class="calc-lines">
+            <li><strong>算点距平方</strong>：<span class="math">(3 − 4)² + (7 − 9)² = 1 + 4 = <b>5</b> &lt; 17</span> ⟹ <strong style="color:var(--ok)">更新 Best = (4, 9)，r² = 5</strong></li>
+            <li><strong>算跨线平方</strong>（看 x）：<span class="math">(3 − 4)² = <b>1</b> &lt; 5</span> ⟹ 需看另一侧（但 <code class="k">(4,9)</code> 的右子树为空，直接跳过）</li>
+          </ul>
+        </div>
+
+        <div class="calc-item is-prune">
+          <div class="calc-head">
+            <span>3. 退到 <code>(2, 10)</code>（第2层看 y）</span>
+            <span class="tag err">✗ 直接剪枝右子树 (1, 12)</span>
+          </div>
+          <ul class="calc-lines">
+            <li><strong>算点距平方</strong>：<span class="math">(3 − 2)² + (7 − 10)² = 1 + 9 = <b>10</b> &gt; 5</span> ⟹ 不更新 Best</li>
+            <li><strong>算跨线平方</strong>（看 y）：<span class="math">(7 − 10)² = <b>9</b> ≥ 5</span> ⟹ <strong style="color:var(--err)">直接剪枝！</strong>（右子树 <code class="k">(1, 12)</code> 直接打叉划掉，省算 1 个点）</li>
+          </ul>
+        </div>
+
+        <div class="calc-item is-cross">
+          <div class="calc-head">
+            <span>4. 退到根节点 <code>(4, 6)</code>（第1层看 x）</span>
+            <span class="tag warn">更新 r² = 2 · 且必须跨进右子树 (6,3)</span>
+          </div>
+          <ul class="calc-lines">
+            <li><strong>算点距平方</strong>：<span class="math">(3 − 4)² + (7 − 6)² = 1 + 1 = <b>2</b> &lt; 5</span> ⟹ <strong style="color:var(--ok)">更新 Best = (4, 6)，r² = 2</strong></li>
+            <li><strong>算跨线平方</strong>（看 x）：<span class="math">(3 − 4)² = <b>1</b> &lt; 2</span> ⟹ <strong style="color:var(--warn)">必须进入另一侧右子树 <code>(6, 3)</code> 排查！</strong></li>
+          </ul>
+        </div>
+
+        <div class="calc-item is-prune">
+          <div class="calc-head">
+            <span>5. 进入右子树 <code>(6, 3)</code> 子问题（同样先下探再回溯）</span>
+            <span class="tag err">✗ 直接剪枝左子树 (7, 1) · 搜索结束</span>
+          </div>
+          <ul class="calc-lines">
+            <li><strong>向下走</strong>：<code class="k">(6, 3)</code> 在第2层看 <strong>y</strong>，比较 <code class="k">7 &gt; 3</code> → 往<strong>右</strong>走到叶子 <code class="k">(9, 3)</code></li>
+            <li><strong>算叶子 <code>(9, 3)</code></strong>：<span class="math">(3 − 9)² + (7 − 3)² = 36 + 16 = <b>52</b> &gt; 2</span> ⟹ 不更新</li>
+            <li><strong>退回 <code>(6, 3)</code>（本层看 y）</strong>：
+              <ul>
+                <li>点距平方：<span class="math">(3 − 6)² + (7 − 3)² = 9 + 16 = <b>25</b> &gt; 2</span> ⟹ 不更新</li>
+                <li>跨线平方（看 y）：<span class="math">(7 − 3)² = <b>16</b> ≥ 2</span> ⟹ <strong style="color:var(--err)">直接剪枝！</strong>（左子树 <code class="k">(7, 1)</code> 直接打叉划掉）</li>
+              </ul>
+            </li>
+            <li>✅ <strong>回溯栈清空，最终答案</strong>：最近邻 <strong style="color:var(--ok)">Best = (4, 6)</strong>，最短距离平方 <code class="k">r² = 2</code>（若题目最后问欧氏距离，最后一步再写 <span class="math">r = √2</span> 即可！）。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 交互式任意维度纯代数手算生成器 -->
+  <section class="card" id="simulator">
+    <div class="sec-title">
+      <span>🧮 任意维度（2D / 3D / 4D）纯代数草稿纸自动生成器 &amp; 口算自测</span>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn ok" id="btnToggleMask" type="button" title="遮住所有算式结果，先自己心算再点击任一模糊块核对">🙈 开启口算遮罩自测</button>
+      </div>
+    </div>
+
+    <div class="preset-bar">
+      <span style="font-size:12.5px;color:var(--muted);font-weight:600;">快速载入考题：</span>
+      <button class="btn" type="button" data-preset="1">预设1：本文 2D 经典题 Q=(3,7)</button>
+      <button class="btn" type="button" data-preset="2">预设2：2D 高密度撞线题 Q=(5,4)</button>
+      <button class="btn cyan" type="button" data-preset="3">🔥 预设3：3D 三维空间题 Q=(2,4,5)（无法画平面图！）</button>
+      <button class="btn" type="button" data-preset="4">预设4：李航《统计学习方法》经典6点集 Q=(3,4.5)</button>
+    </div>
+
+    <div class="sim-controls">
+      <div class="field">
+        <label for="inpPoints">样本点集（支持 2维 / 3维 / N维，用括号或分号分隔，按中位数偏右 len//2 递归建树）</label>
+        <input class="inp" id="inpPoints" type="text" value="(4,6), (2,10), (6,3), (4,9), (1,12), (7,1), (9,3), (4,3)" />
+      </div>
+      <div class="field">
+        <label for="inpQuery">查询目标点 Q</label>
+        <input class="inp" id="inpQuery" type="text" value="(3, 7)" />
+      </div>
+      <button class="btn primary" id="btnRunSim" type="button" style="height:37px;">⚡ 生成手算步骤</button>
+    </div>
+
+    <div id="simError" style="display:none;color:var(--err);font-size:13px;margin-bottom:10px;font-weight:600;"></div>
+
+    <div class="tree-panel">
+      <div class="code-card">
+        <div class="code-card-head">
+          <span>草稿纸缩进树（带切分轴与最终 ✓ / ★ / ✗ 标记）</span>
+          <span id="simDimInfo">2D</span>
+        </div>
+        <pre id="simTreeOut"></pre>
+      </div>
+      <div class="code-card">
+        <div class="code-card-head">
+          <span>极简“带标记列表”视图（连树线都不用画！）</span>
+          <span id="simSummaryInfo"></span>
+        </div>
+        <pre id="simListOut"></pre>
+      </div>
+    </div>
+
+    <div id="simStepsOut" class="calc-list"></div>
+  </section>
+
+</main>
+
+<script>
+(() => {
+  /* ---------- Theme ---------- */
+  const btnTheme = document.getElementById("btnTheme");
+  let theme = localStorage.getItem("ml_kd_hc_theme") || "dark";
+  function applyTheme() {
+    document.documentElement.setAttribute("data-theme", theme);
+    btnTheme.textContent = theme === "dark" ? "☀️ 日间" : "🌙 夜间";
+  }
+  btnTheme.onclick = () => {
+    theme = theme === "dark" ? "light" : "dark";
+    localStorage.setItem("ml_kd_hc_theme", theme);
+    applyTheme();
+  };
+  applyTheme();
+
+  /* ---------- Presets ---------- */
+  const PRESETS = {
+    1: { pts: "(4,6), (2,10), (6,3), (4,9), (1,12), (7,1), (9,3), (4,3)", q: "(3, 7)" },
+    2: { pts: "(6,5), (2,8), (8,5), (3,1), (6,2), (1,5), (6,9), (9,4)", q: "(5, 4)" },
+    3: { pts: "(3,1,4), (2,3,7), (4,3,4), (2,1,3), (6,1,4), (5,4,2), (7,2,6)", q: "(2, 4, 5)" },
+    4: { pts: "(2,3), (5,4), (9,6), (4,7), (8,1), (7,2)", q: "(3, 4.5)" }
+  };
+
+  const AXIS_NAMES = ["x", "y", "z", "w", "x₅", "x₆"];
+  const axisLabel = (ax, dim) => dim <= 4 ? AXIS_NAMES[ax] : `x${ax + 1}`;
+  const fmtNum = n => Number.isInteger(n) ? String(n) : Number(n.toFixed(4)).toString();
+  const fmtPt = p => `(${p.map(fmtNum).join(", ")})`;
+
+  function parsePoints(str) {
+    const matches = [...str.matchAll(/\(([^()]+)\)/g)];
+    let pts = [];
+    if (matches.length) {
+      pts = matches.map(m => m[1].split(/[,\s]+/).filter(Boolean).map(Number));
+    } else {
+      pts = str.split(/[;|]+/).map(s => s.trim()).filter(Boolean).map(s => s.split(/[,\s]+/).map(Number));
+    }
+    if (!pts.length || pts.some(p => !p.length || p.some(Number.isNaN))) {
+      throw new Error("样本点格式有误，请按 (4,6), (2,10) 或 (3,1,4), (2,3,7) 格式输入！");
+    }
+    const dim = pts[0].length;
+    if (pts.some(p => p.length !== dim)) {
+      throw new Error("所有样本点的维度必须一致！");
+    }
+    return pts;
+  }
+
+  function parseQuery(str, dim) {
+    const clean = str.replace(/[()[\]]/g, "").trim();
+    const q = clean.split(/[,\s]+/).filter(Boolean).map(Number);
+    if (q.length !== dim || q.some(Number.isNaN)) {
+      throw new Error(`查询点 Q 的维度需要与样本点一致（当前样本为 ${dim} 维）！`);
+    }
+    return q;
+  }
+
+  function stableSort(arr, axis) {
+    return arr.map((item, idx) => ({ item, idx }))
+      .sort((a, b) => a.item[axis] !== b.item[axis] ? a.item[axis] - b.item[axis] : a.idx - b.idx)
+      .map(x => x.item);
+  }
+
+  let nid = 0;
+  function buildTree(pts, depth, dim) {
+    if (!pts.length) return null;
+    const axis = depth % dim;
+    const sorted = stableSort(pts, axis);
+    const mid = Math.floor(sorted.length / 2);
+    return {
+      id: ++nid,
+      pt: sorted[mid],
+      axis,
+      depth,
+      left: buildTree(sorted.slice(0, mid), depth + 1, dim),
+      right: buildTree(sorted.slice(mid + 1), depth + 1, dim)
+    };
+  }
+
+  function collectSubtree(n, out = []) {
+    if (!n) return out;
+    out.push(n);
+    collectSubtree(n.left, out);
+    collectSubtree(n.right, out);
+    return out;
+  }
+
+  function esc(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+
+  function runHandCalc() {
+    const errEl = document.getElementById("simError");
+    errEl.style.display = "none";
+    let pts, q;
+    try {
+      pts = parsePoints(document.getElementById("inpPoints").value);
+      q = parseQuery(document.getElementById("inpQuery").value, pts[0].length);
+    } catch (e) {
+      errEl.textContent = "⚠️ " + e.message;
+      errEl.style.display = "block";
+      return;
+    }
+
+    const dim = pts[0].length;
+    nid = 0;
+    const root = buildTree(pts, 0, dim);
+
+    let bestNode = null;
+    let bestR2 = Infinity;
+    const visited = new Set();
+    const pruned = new Set();
+    const logs = [];
+    let stepNo = 0;
+
+    function solveSubtree(entryNode, isRootCall) {
+      // 1. 向下路径列写
+      const chain = [];
+      const cmpNotes = [];
+      let cur = entryNode;
+      while (cur) {
+        chain.push(cur);
+        const axName = axisLabel(cur.axis, dim);
+        const qv = q[cur.axis], pv = cur.pt[cur.axis];
+        const goLeft = qv <= pv;
+        const primary = goLeft ? cur.left : cur.right;
+        const secondary = goLeft ? cur.right : cur.left;
+        cur._goLeft = goLeft;
+        cur._secondary = secondary;
+        if (primary) {
+          cmpNotes.push(`${fmtPt(cur.pt)} 看 <b>${axName}</b>：<code>${fmtNum(qv)} ${goLeft ? "≤" : "&gt;"} ${fmtNum(pv)}</code> → 往<b>${goLeft ? "左" : "右"}</b>到 ${fmtPt(primary.pt)}`);
+          cur = primary;
+        } else {
+          cmpNotes.push(`${fmtPt(cur.pt)} 看 <b>${axName}</b>：<code>${fmtNum(qv)} ${goLeft ? "≤" : "&gt;"} ${fmtNum(pv)}</code> → ${goLeft ? "左" : "右"}侧为空，在此停下`);
+          break;
+        }
+      }
+
+      const reverseStack = [...chain].reverse();
+      logs.push({
+        cls: "",
+        title: isRootCall ? `第一步：从根 ${fmtPt(entryNode.pt)} 向下比大小找起点` : `↳ 子树下探：从 ${fmtPt(entryNode.pt)} 向下找叶子`,
+        tagCls: "neutral",
+        tagText: `入栈 ${chain.length} 个节点`,
+        lines: [
+          ...cmpNotes,
+          `写出本段回溯顺序：<strong>${reverseStack.map(n => fmtPt(n.pt)).join(" → ")}</strong>`
+        ]
+      });
+
+      // 2. 沿栈底往上逐个算 d² 与 Δ²
+      for (let i = 0; i < reverseStack.length; i++) {
+        const node = reverseStack[i];
+        stepNo++;
+        visited.add(node.id);
+        const terms = node.pt.map((pv, k) => `(${fmtNum(q[k])} − ${fmtNum(pv)})²`);
+        const sqVals = node.pt.map((pv, k) => { const d = q[k] - pv; return d * d; });
+        const d2 = sqVals.reduce((a, b) => a + b, 0);
+
+        const prevR2 = bestR2;
+        const updated = d2 < bestR2;
+        if (updated) {
+          bestR2 = d2;
+          bestNode = node;
+        }
+
+        const axName = axisLabel(node.axis, dim);
+        const delta = q[node.axis] - node.pt[node.axis];
+        const delta2 = delta * delta;
+        const sec = node._secondary;
+        const sideName = node._goLeft ? "右子树" : "左子树";
+
+        const itemLines = [];
+        itemLines.push(
+          `<strong>算点距平方 d²</strong>：<span class="math">${terms.join(" + ")} = ${sqVals.map(fmtNum).join(" + ")} = </span><span class="secret"><strong>${fmtNum(d2)}</strong></span> ` +
+          (prevR2 === Infinity
+            ? `⟹ <span class="secret"><strong style="color:var(--ok)">设为初始 Best = ${fmtPt(node.pt)}，r² = ${fmtNum(bestR2)}</strong></span>`
+            : (updated
+              ? `<span class="secret">&lt; ${fmtNum(prevR2)} ⟹ <strong style="color:var(--ok)">更新 Best = ${fmtPt(node.pt)}，r² = ${fmtNum(bestR2)}</strong></span>`
+              : `<span class="secret">≥ ${fmtNum(bestR2)} ⟹ 不更新（保持 r² = ${fmtNum(bestR2)}）</span>`))
+        );
+
+        let cls = updated ? "is-update" : "";
+        let tagCls = updated ? "ok" : "neutral";
+        let tagText = updated ? `更新 r² = ${fmtNum(bestR2)}` : `保持 r² = ${fmtNum(bestR2)}`;
+        let mustCross = false;
+
+        if (!sec) {
+          itemLines.push(`<strong>看另一侧（${sideName}）</strong>：为空，无需计算跨线，直接继续往上退。`);
+        } else {
+          mustCross = delta2 < bestR2;
+          if (mustCross) {
+            cls = "is-cross";
+            tagCls = "warn";
+            tagText = `Δ² < r² · 跨进${sideName}`;
+            itemLines.push(
+              `<strong>算跨线平方 Δ²（本层看 ${axName}）</strong>：<span class="math">(${fmtNum(q[node.axis])} − ${fmtNum(node.pt[node.axis])})² = </span>` +
+              `<span class="secret"><strong>${fmtNum(delta2)}</strong> &lt; r²(${fmtNum(bestR2)}) ⟹ <strong style="color:var(--warn)">必须进入${sideName} ${fmtPt(sec.pt)} 排查！</strong></span>`
+            );
+          } else {
+            cls = "is-prune";
+            tagCls = "err";
+            const subNodes = collectSubtree(sec);
+            subNodes.forEach(sn => pruned.add(sn.id));
+            tagText = `✗ 剪枝跳过 ${subNodes.length} 个点`;
+            itemLines.push(
+              `<strong>算跨线平方 Δ²（本层看 ${axName}）</strong>：<span class="math">(${fmtNum(q[node.axis])} − ${fmtNum(node.pt[node.axis])})² = </span>` +
+              `<span class="secret"><strong>${fmtNum(delta2)}</strong> ≥ r²(${fmtNum(bestR2)}) ⟹ <strong style="color:var(--err)">直接剪枝！</strong>（${sideName} ${subNodes.map(sn => fmtPt(sn.pt)).join("、")} 打叉划掉）</span>`
+            );
+          }
+        }
+
+        logs.push({
+          cls,
+          title: `动作 ${stepNo}：检查节点 ${fmtPt(node.pt)}（第${node.depth + 1}层 · 切分轴 ${axName}）`,
+          tagCls,
+          tagText,
+          lines: itemLines
+        });
+
+        if (mustCross && sec) {
+          solveSubtree(sec, false);
+        }
+      }
+    }
+
+    solveSubtree(root, true);
+
+    // Render indented ASCII tree
+    const treeLines = [];
+    function renderAscii(n, prefix, branchLabel) {
+      if (!n) return;
+      const ax = axisLabel(n.axis, dim);
+      const isB = bestNode && bestNode.id === n.id;
+      const isP = pruned.has(n.id);
+      const mark = isB ? `★Best[r²=${fmtNum(bestR2)}]` : (isP ? "✗已剪枝" : "✓已算");
+      const cls = isB ? "mk-best" : (isP ? "mk-prune" : "mk-vis");
+      treeLines.push(`${esc(prefix)}${branchLabel}<span class="mk-axis">[第${n.depth + 1}层 ${ax}=${fmtNum(n.pt[n.axis])}]</span> <span class="${cls}">${esc(fmtPt(n.pt))} ${esc(mark)}</span>`);
+      const childPrefix = prefix + (branchLabel ? "    " : "");
+      if (n.left || n.right) {
+        if (n.left) renderAscii(n.left, childPrefix, "├── 左(≤): ");
+        else treeLines.push(`${esc(childPrefix)}├── 左(≤): (空)`);
+        if (n.right) renderAscii(n.right, childPrefix, "└── 右(>): ");
+        else treeLines.push(`${esc(childPrefix)}└── 右(>): (空)`);
+      }
+    }
+    renderAscii(root, "", "");
+    document.getElementById("simTreeOut").innerHTML = treeLines.join("\n");
+
+    // Render flat marked list by level
+    const byLevel = {};
+    (function walk(n) {
+      if (!n) return;
+      (byLevel[n.depth] = byLevel[n.depth] || []).push(n);
+      walk(n.left); walk(n.right);
+    })(root);
+    const listLines = Object.keys(byLevel).map(d => {
+      const lv = Number(d);
+      const ax = axisLabel(lv % dim, dim);
+      const items = byLevel[d].map(n => {
+        const isB = bestNode && bestNode.id === n.id;
+        const isP = pruned.has(n.id);
+        if (isB) return `<span class="mk-best">★${esc(fmtPt(n.pt))}</span>`;
+        if (isP) return `<span class="mk-prune">✗${esc(fmtPt(n.pt))}</span>`;
+        return `<span class="mk-vis">✓${esc(fmtPt(n.pt))}</span>`;
+      }).join("   ");
+      return `<span class="mk-axis">L${lv + 1} (看 ${ax}):</span>  ${items}`;
+    });
+    listLines.push(`\n最终结论：Best = <span class="mk-best">${esc(fmtPt(bestNode.pt))}</span>,  r² = <span class="mk-best">${fmtNum(bestR2)}</span>  (r = √${fmtNum(bestR2)} ≈ ${ Math.sqrt(bestR2).toFixed(3) })`);
+    document.getElementById("simListOut").innerHTML = listLines.join("\n");
+
+    document.getElementById("simDimInfo").textContent = `${dim}维空间 · 共 ${pts.length} 个点`;
+    document.getElementById("simSummaryInfo").textContent = `实算 ${visited.size} 点 · 剪枝省去 ${pruned.size} 点`;
+
+    const stepsContainer = document.getElementById("simStepsOut");
+    stepsContainer.innerHTML = logs.map(l => `
+      <div class="calc-item ${l.cls}">
+        <div class="calc-head">
+          <span>${l.title}</span>
+          <span class="tag ${l.tagCls} secret">${esc(l.tagText)}</span>
+        </div>
+        <ul class="calc-lines">
+          ${l.lines.map(line => `<li>${line}</li>`).join("")}
+        </ul>
+      </div>
+    `).join("");
+
+    stepsContainer.querySelectorAll(".secret").forEach(el => {
+      el.onclick = () => el.classList.toggle("revealed");
+    });
+  }
+
+  document.querySelectorAll("[data-preset]").forEach(btn => {
+    btn.onclick = () => {
+      const p = PRESETS[btn.dataset.preset];
+      document.getElementById("inpPoints").value = p.pts;
+      document.getElementById("inpQuery").value = p.q;
+      runHandCalc();
+    };
+  });
+
+  document.getElementById("btnRunSim").onclick = runHandCalc;
+
+  const btnMask = document.getElementById("btnToggleMask");
+  let masked = false;
+  btnMask.onclick = () => {
+    masked = !masked;
+    document.getElementById("simStepsOut").classList.toggle("masked", masked);
+    btnMask.textContent = masked ? "👁️ 显示全部算式结果" : "🙈 开启口算遮罩自测";
+  };
+
+  runHandCalc();
+})();
+</script>
+</body>
+</html>

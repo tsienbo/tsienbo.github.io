@@ -998,6 +998,7 @@ a.btn {
     <button class="btn" id="btnShuffle" title="切换顺序或随机出题">🔀 顺序</button>
     <button class="btn" id="btnMock50" title="按当前所选范围（期末8~15章 / 全书1~15章）随机抽取50题模考">🎯 模考50</button>
     <a class="btn lab-btn" href="./knn.html" target="_blank" rel="noopener" title="打开第8章 KNN 与 KD 树构建及最近邻回溯剪枝交互可视化演示">🧭 KD树演示</a>
+    <a class="btn lab-btn" href="./kd-handcalc.html" target="_blank" rel="noopener" title="考试免画坐标系！KD 树纯代数 r² 手算三步法与 2D/3D 自动推演器">🧮 KD手算模板</a>
     <button class="btn sync-btn" id="btnCloudSync" title="配置 GitHub Gist 自动跨端同步或导入导出进度">☁️ 同步</button>
     <button class="btn active" id="btnToggleEn" title="一键开启或隐藏专有名词英文标注">🌐 双语:开</button>
     <button class="btn" id="btnBatchEasyOk" title="把当前筛选下已经做对的熟练题一键归入「简单/已熟练」，考前仍可快速瞟一眼">⚡ 已对→简单</button>
@@ -3103,8 +3104,11 @@ function renderQuestionCard(q, posIdx, totalLen, isBrowse) {
   const mathGuideHtml = renderMathSymbolGuide(q, showExp);
   const labBannerHtml = (!isBrowse && q.chapter === "ch8") ? `
     <div class="lab-banner">
-      <span>🧭 <strong>第8章交互实验室</strong>：KD 树切分建树 · 超球面搜索 · 垂直投影回溯剪枝逐步推演</span>
-      <a class="btn lab-btn" href="./knn.html" target="_blank" rel="noopener" style="padding:3px 9px;font-size:12px;">打开可视化演示 ↗</a>
+      <span>🧭 <strong>第8章 KD 树专题</strong>：几何空间剪枝演示 + 考场免画图 <code>r²</code> 纯代数手算三步法</span>
+      <span style="display:flex;gap:6px;flex-wrap:wrap;">
+        <a class="btn lab-btn" href="./knn.html" target="_blank" rel="noopener" style="padding:3px 9px;font-size:12px;">🧭 几何可视化 ↗</a>
+        <a class="btn lab-btn" href="./kd-handcalc.html" target="_blank" rel="noopener" style="padding:3px 9px;font-size:12px;">🧮 免画图·r²手算模板 ↗</a>
+      </span>
     </div>` : "";
 
   return `<article class="card">
@@ -3172,8 +3176,11 @@ function renderAll() {
     sidePanel.style.display = "none";
     ws.style.gridTemplateColumns = "1fr";
     const ch8BrowseBanner = state.chapter === "ch8" ? `<div class="lab-banner" style="margin-bottom:12px;">
-      <span>🧭 <strong>第8章交互实验室</strong>：KD 树切分建树 · 超球面搜索 · 垂直投影回溯剪枝逐步推演</span>
-      <a class="btn lab-btn" href="./knn.html" target="_blank" rel="noopener" style="padding:3px 9px;font-size:12px;">打开可视化演示 ↗</a>
+      <span>🧭 <strong>第8章 KD 树专题</strong>：几何空间剪枝演示 + 考场免画图 <code>r²</code> 纯代数手算三步法</span>
+      <span style="display:flex;gap:6px;flex-wrap:wrap;">
+        <a class="btn lab-btn" href="./knn.html" target="_blank" rel="noopener" style="padding:3px 9px;font-size:12px;">🧭 几何可视化 ↗</a>
+        <a class="btn lab-btn" href="./kd-handcalc.html" target="_blank" rel="noopener" style="padding:3px 9px;font-size:12px;">🧮 免画图·r²手算模板 ↗</a>
+      </span>
     </div>` : "";
     mainArea.innerHTML = ch8BrowseBanner + `<div class="browse-list">` + list.map((q, i) => renderQuestionCard(q, i, list.length, true)).join("") + `</div>`;
     renderMathIn(mainArea);
