@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>决策树在看条件时先看哪一个？ — TSIEN BO · Space Partition</title>
+<meta name="theme-color" content="#0c0c0b" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c0c0b'/%3E%3Ccircle cx='32' cy='16' r='6' fill='%23d4ff3a'/%3E%3Cpath d='M32 22L18 42M32 22L46 42' stroke='%23d4ff3a' stroke-width='4' stroke-linecap='round'/%3E%3Crect x='11' y='42' width='14' height='10' rx='3' stroke='%23efeee8' stroke-width='3' fill='none'/%3E%3Crect x='39' y='42' width='14' height='10' rx='3' fill='%23d4ff3a'/%3E%3C/svg%3E" />
+<style>
+:root {
+  --bg: #0c0c0b;
+  --bg-2: #141413;
+  --bg-3: #1b1b19;
+  --fg: #efeee8;
+  --mut: #8b8a83;
+  --dim: #5c5b55;
+  --acc: #d4ff3a;
+  --acc-soft: rgba(212, 255, 58, 0.1);
+  --line: rgba(239, 238, 232, 0.14);
+  --line-strong: rgba(239, 238, 232, 0.28);
+  --sans: "Helvetica Neue", "Inter", "Segoe UI", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --serif: "Times New Roman", "Songti SC", "STSong", Georgia, serif;
+  --mono: ui-monospace, "SFMono-Regular", "JetBrains Mono", Menlo, Consolas, monospace;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+[data-paper="light"] {
+  --bg: #f2f0e8;
+  --bg-2: #e8e5db;
+  --bg-3: #dedad0;
+  --fg: #111110;
+  --mut: #5c5b54;
+  --dim: #8a887f;
+  --acc: #111110;
+  --acc-soft: rgba(17, 17, 16, 0.07);
+  --line: rgba(17, 17, 16, 0.15);
+  --line-strong: rgba(17, 17, 16, 0.35);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.72;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  transition: background 0.35s, color 0.35s;
+}
+a { color: inherit; text-decoration: none; }
+::selection { background: #d4ff3a; color: #0c0c0b; }
+
+/* ---------- Film Grain ---------- */
+.grain {
+  position: fixed; inset: -50%; z-index: 90; pointer-events: none; opacity: 0.055;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* ---------- Custom Cursor ---------- */
+.cursor, .cursor-dot { position: fixed; top: 0; left: 0; z-index: 95; pointer-events: none; border-radius: 50%; display: none; }
+.cursor {
+  width: 36px; height: 36px; margin: -18px 0 0 -18px;
+  border: 1px solid rgba(239, 238, 232, 0.5);
+  align-items: center; justify-content: center;
+  font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.08em; font-weight: 700; color: #0c0c0b;
+  transition: width 0.3s var(--ease-out), height 0.3s var(--ease-out), margin 0.3s var(--ease-out), background 0.3s, border-color 0.3s;
+}
+[data-paper="light"] .cursor { border-color: rgba(17, 17, 16, 0.45); }
+.cursor span { opacity: 0; transition: opacity 0.2s; }
+.cursor.hover { width: 76px; height: 76px; margin: -38px 0 0 -38px; background: #d4ff3a; border-color: #d4ff3a; color: #0c0c0b; }
+.cursor.hover span { opacity: 1; }
+.cursor-dot { width: 5px; height: 5px; margin: -2.5px 0 0 -2.5px; background: #d4ff3a; }
+[data-paper="light"] .cursor-dot { background: #111110; }
+@media (pointer: fine) {
+  .cursor { display: flex; }
+  .cursor-dot { display: block; }
+  body, a, button, summary { cursor: none; }
+}
+
+/* ---------- Top Reading Progress ---------- */
+.read-bar { position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 80; background: transparent; }
+.read-bar i { display: block; height: 100%; width: 100%; background: #d4ff3a; transform-origin: left; transform: scaleX(0); }
+[data-paper="light"] .read-bar i { background: #111110; }
+
+/* ---------- Nav ---------- */
+.nav {
+  position: sticky; top: 0; z-index: 60;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 16px 28px;
+  background: rgba(12, 12, 11, 0.84);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+[data-paper="light"] .nav { background: rgba(242, 240, 232, 0.88); }
+.logo { font-weight: 800; font-size: 17px; letter-spacing: -0.04em; display: inline-flex; align-items: center; gap: 10px; }
+.logo sup { font-size: 9px; font-weight: 500; }
+.logo-sep { color: var(--dim); font-weight: 300; }
+.logo-sub { font-family: var(--mono); font-size: 11.5px; font-weight: 500; color: var(--mut); text-transform: uppercase; letter-spacing: 0.08em; }
+.nav-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.pill-btn {
+  border: 1px solid var(--line-strong); background: transparent; color: var(--fg);
+  font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.05em; text-transform: uppercase;
+  padding: 6px 13px; border-radius: 999px; transition: all 0.25s var(--ease-out);
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.pill-btn:hover { background: #d4ff3a; border-color: #d4ff3a; color: #0c0c0b; }
+
+/* ---------- Editorial Masthead ---------- */
+.page { max-width: 1280px; margin: 0 auto; padding: 56px 28px 110px; }
+.masthead {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 44px;
+  margin-bottom: 56px;
+}
+.q-prompt-row {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+  margin-bottom: 28px;
+}
+.eyebrow {
+  font-family: var(--mono); font-size: 11.5px; color: var(--mut);
+  text-transform: uppercase; letter-spacing: 0.1em;
+}
+.q-bubble {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 9px 18px; border-radius: 999px;
+  border: 1px solid var(--line-strong); background: var(--bg-2);
+  font-size: 14px; font-weight: 600; max-width: 100%;
+}
+.q-bubble::before {
+  content: "Q";
+  width: 20px; height: 20px; flex-shrink: 0; border-radius: 50%;
+  background: #d4ff3a; color: #0c0c0b;
+  font-family: var(--mono); font-size: 11px; font-weight: 800;
+  display: inline-grid; place-items: center;
+}
+.headline {
+  margin: 0;
+  font-size: clamp(32px, 5vw, 72px);
+  font-weight: 800;
+  line-height: 1.06;
+  letter-spacing: -0.045em;
+  max-width: 1080px;
+}
+.headline em {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--acc);
+  padding: 0 0.06em;
+}
+[data-paper="light"] .headline em {
+  background: #d4ff3a;
+  color: #111110;
+  padding: 0 0.14em;
+}
+.lead-grid {
+  display: grid; grid-template-columns: 1fr 2.2fr; gap: 36px;
+  margin-top: 36px; padding-top: 28px; border-top: 1px solid var(--line);
+  align-items: start;
+}
+.lead-meta {
+  font-family: var(--mono); font-size: 11.5px; color: var(--mut);
+  text-transform: uppercase; letter-spacing: 0.07em; line-height: 2;
+}
+.lead-meta b { color: var(--fg); font-weight: 600; }
+.lead-copy p {
+  margin: 0 0 14px; font-size: 17px; color: var(--fg); line-height: 1.78;
+}
+.lead-copy p:last-child { margin-bottom: 0; color: var(--mut); font-size: 15.5px; }
+
+/* ---------- Two-column Editorial Body ---------- */
+.editorial {
+  display: grid; grid-template-columns: 268px minmax(0, 1fr); gap: 56px; align-items: start;
+}
+.side-rail {
+  position: sticky; top: 88px;
+  display: flex; flex-direction: column; gap: 22px;
+}
+.toc {
+  list-style: none; margin: 0; padding: 0;
+  border-top: 1px solid var(--line);
+}
+.toc li { border-bottom: 1px solid var(--line); }
+.toc a {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 11px 0; font-size: 13px; color: var(--mut);
+  transition: color 0.25s, padding-left 0.25s var(--ease-out);
+}
+.toc a span.idx { font-family: var(--mono); font-size: 11px; opacity: 0.7; }
+.toc a:hover, .toc a.active { color: var(--fg); padding-left: 8px; }
+.toc a.active span.idx { color: #d4ff3a; opacity: 1; font-weight: 700; }
+[data-paper="light"] .toc a.active span.idx { background: #d4ff3a; color: #111110; padding: 0 4px; }
+
+.formula-card {
+  border: 1px solid var(--line); background: var(--bg-2); padding: 18px;
+}
+.formula-card .fc-k {
+  font-family: var(--mono); font-size: 10.5px; color: var(--mut);
+  text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 10px;
+}
+.formula-card .fc-eq {
+  font-family: var(--serif); font-size: 20px; font-style: italic;
+  color: var(--acc); margin-bottom: 8px; line-height: 1.3;
+}
+[data-paper="light"] .formula-card .fc-eq { color: #111110; font-weight: 700; }
+.formula-card .fc-d { font-size: 12.5px; color: var(--mut); line-height: 1.55; }
+
+/* ---------- Content Blocks ---------- */
+.content-sec {
+  padding-bottom: 52px; margin-bottom: 52px; border-bottom: 1px solid var(--line);
+  scroll-margin-top: 92px;
+}
+.content-sec:last-child { border-bottom: 0; margin-bottom: 0; padding-bottom: 0; }
+.sec-kicker {
+  font-family: var(--mono); font-size: 11.5px; color: var(--acc);
+  text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 8px;
+}
+[data-paper="light"] .sec-kicker {
+  display: inline-block; background: #d4ff3a; color: #111110; padding: 1px 7px; font-weight: 700;
+}
+.sec-h {
+  margin: 0 0 16px; font-size: clamp(24px, 3vw, 34px);
+  font-weight: 800; letter-spacing: -0.03em; line-height: 1.22;
+}
+.sec-p { margin: 0 0 18px; color: var(--mut); font-size: 15.5px; }
+.sec-p strong, li strong { color: var(--fg); font-weight: 700; }
+
+code.ic {
+  font-family: var(--mono); font-size: 0.88em;
+  padding: 2px 7px; background: var(--bg-3); border: 1px solid var(--line);
+  border-radius: 3px; color: var(--fg);
+}
+.m {
+  font-family: "Times New Roman", "STIX Two Math", "Cambria Math", Georgia, serif;
+  font-size: 1.07em;
+}
+.m i { font-style: italic; }
+.m sup, .m sub { font-size: 0.72em; line-height: 0; }
+
+/* ---------- Trial Split Cards ---------- */
+.trace-list { border-top: 1px solid var(--line-strong); }
+.trace-row {
+  display: grid; grid-template-columns: 54px 1fr; gap: 18px;
+  padding: 26px 0; border-bottom: 1px solid var(--line);
+}
+.trace-num {
+  font-family: var(--mono); font-size: 22px; font-weight: 800;
+  color: var(--dim); line-height: 1.2;
+}
+.trace-row:hover .trace-num { color: var(--acc); }
+.trace-head {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  margin-bottom: 12px;
+}
+.trace-title { font-size: 18px; font-weight: 700; }
+.badge {
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.05em;
+  padding: 3px 10px; border: 1px solid var(--line-strong); color: var(--mut);
+}
+.badge.lime {
+  background: #d4ff3a; border-color: #d4ff3a; color: #0c0c0b; font-weight: 700;
+}
+.badge.cut {
+  border-style: dashed; color: var(--mut);
+}
+.badge.mid {
+  border-color: var(--fg); color: var(--fg);
+}
+
+/* Visual Split Baskets */
+.baskets {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 12px 0 14px;
+}
+.basket {
+  border: 1px solid var(--line); background: var(--bg-2); padding: 12px 14px;
+}
+.basket.pure { border-color: #d4ff3a; }
+[data-paper="light"] .basket.pure { border-color: #111110; border-width: 1.5px; }
+.bk-top {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 8px;
+  font-size: 13.5px; font-weight: 700; margin-bottom: 8px;
+}
+.bk-top span { font-family: var(--mono); font-size: 11.5px; color: var(--mut); font-weight: 500; }
+.bk-bar {
+  height: 7px; background: var(--bg-3); border: 1px solid var(--line);
+  display: flex; overflow: hidden;
+}
+.bk-bar i { display: block; height: 100%; background: #d4ff3a; }
+[data-paper="light"] .bk-bar i { background: #111110; }
+.bk-sub { margin-top: 7px; font-size: 13px; color: var(--mut); }
+
+.trace-lines {
+  margin: 0; padding-left: 18px; font-size: 15.5px; line-height: 1.8;
+}
+.trace-lines li { margin: 5px 0; color: var(--mut); }
+.trace-lines li > ul { margin: 4px 0 8px; padding-left: 20px; list-style-type: circle; }
+.hl-lime { color: var(--acc); font-weight: 700; }
+[data-paper="light"] .hl-lime { background: #d4ff3a; color: #111110; padding: 1px 6px; }
+.hl-cut { color: var(--fg); font-weight: 700; border-bottom: 1.5px solid #d4ff3a; }
+
+/* ---------- Three Core Rules Grid ---------- */
+.rules-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 18px;
+}
+.rule-card {
+  border: 1px solid var(--line-strong); background: var(--bg-2); padding: 24px;
+  display: flex; flex-direction: column; justify-content: space-between; gap: 16px;
+  transition: border-color 0.3s;
+}
+.rule-card:hover { border-color: #d4ff3a; }
+.rc-num {
+  font-family: var(--mono); font-size: 34px; font-weight: 800; line-height: 1;
+  color: transparent; -webkit-text-stroke: 1px var(--mut);
+}
+.rule-card:hover .rc-num { color: var(--acc); -webkit-text-stroke-color: var(--acc); }
+.rule-card h4 { margin: 0 0 10px; font-size: 17px; font-weight: 800; line-height: 1.35; }
+.rule-card p { margin: 0; font-size: 14.5px; color: var(--mut); line-height: 1.72; }
+
+/* ---------- Follow-up Dialogue Bridge & Display Equation ---------- */
+.qa-bridge {
+  padding: 20px 24px; border-left: 3px solid #d4ff3a; background: var(--bg-2);
+  margin-bottom: 26px;
+}
+.qa-bridge .q-tag {
+  font-family: var(--mono); font-size: 11px; color: var(--acc);
+  text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 6px;
+}
+[data-paper="light"] .qa-bridge .q-tag {
+  display: inline-block; background: #d4ff3a; color: #111110; padding: 0 6px; font-weight: 700;
+}
+.qa-bridge p { margin: 0 0 10px; font-size: 16px; color: var(--fg); }
+.qa-bridge p:last-child { margin-bottom: 0; font-size: 15px; color: var(--mut); }
+
+.eq-display {
+  margin: 18px 0 28px; padding: 22px 24px;
+  border: 1px solid var(--line-strong); background: var(--bg-2);
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+}
+.eq-display .eq-main {
+  font-family: var(--serif); font-size: clamp(20px, 2.5vw, 28px); color: var(--fg);
+}
+.eq-display .eq-main strong { color: var(--acc); }
+[data-paper="light"] .eq-display .eq-main strong { background: #d4ff3a; color: #111110; padding: 0 6px; }
+.eq-display .eq-note { font-family: var(--mono); font-size: 11.5px; color: var(--mut); text-transform: uppercase; letter-spacing: 0.06em; }
+
+/* ---------- Podium Ranking Rows ---------- */
+.rank-board {
+  display: flex; flex-direction: column; gap: 12px; margin: 18px 0 28px;
+}
+.rank-item {
+  border: 1px solid var(--line-strong); background: var(--bg-2);
+  padding: 18px 22px; display: grid; grid-template-columns: 64px 140px 1fr auto;
+  align-items: center; gap: 16px;
+}
+.rank-item.winner { border-color: #d4ff3a; background: rgba(212, 255, 58, 0.05); }
+[data-paper="light"] .rank-item.winner { border-color: #111110; border-width: 2px; background: rgba(212, 255, 58, 0.28); }
+.rk-pos { font-family: var(--mono); font-size: 20px; font-weight: 800; color: var(--mut); }
+.rank-item.winner .rk-pos { color: var(--acc); }
+[data-paper="light"] .rank-item.winner .rk-pos { color: #111110; }
+.rk-feat { font-size: 18px; font-weight: 800; }
+.rk-drop { font-family: var(--mono); font-size: 14.5px; color: var(--fg); }
+.rk-verdict { font-size: 13.5px; color: var(--mut); text-align: right; }
+
+.closing-card {
+  border: 1px solid var(--line-strong); background: var(--bg-2); padding: 26px 28px;
+}
+.closing-card h3 { margin: 0 0 10px; font-size: 20px; font-weight: 800; }
+.closing-card p { margin: 0; font-size: 15.5px; color: var(--mut); line-height: 1.8; }
+
+/* ---------- Optional Python Verifier ---------- */
+details.py-box {
+  margin-top: 22px; border: 1px solid var(--line-strong); background: var(--bg-2);
+}
+details.py-box summary {
+  list-style: none; padding: 14px 20px; font-family: var(--mono); font-size: 12.5px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  color: var(--fg); font-weight: 600;
+}
+details.py-box summary::-webkit-details-marker { display: none; }
+details.py-box[open] summary { border-bottom: 1px solid var(--line); }
+.py-head-bar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 8px 18px; border-bottom: 1px solid var(--line);
+  font-family: var(--mono); font-size: 11px; color: var(--mut);
+}
+.copy-btn {
+  border: 1px solid var(--line-strong); background: transparent; color: var(--fg);
+  font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em;
+  padding: 4px 10px; transition: all 0.2s;
+}
+.copy-btn:hover, .copy-btn.copied { background: #d4ff3a; border-color: #d4ff3a; color: #0c0c0b; font-weight: 700; }
+details.py-box pre {
+  margin: 0; padding: 18px 20px; overflow-x: auto;
+  font-family: var(--mono); font-size: 13px; line-height: 1.65; color: var(--fg);
+}
+
+/* ---------- Bottom Nav ---------- */
+.foot-nav {
+  margin-top: 72px; padding-top: 28px; border-top: 1px solid var(--line);
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
+  font-family: var(--mono); font-size: 12px; color: var(--mut);
+}
+.foot-links { display: flex; gap: 10px; flex-wrap: wrap; }
+
+@media (max-width: 960px) {
+  .nav { padding: 14px 18px; }
+  .logo-sep, .logo-sub { display: none; }
+  .page { padding: 34px 18px 80px; }
+  .lead-grid, .editorial, .rules-grid, .baskets { grid-template-columns: 1fr; gap: 22px; }
+  .side-rail { position: static; }
+  .trace-row { grid-template-columns: 1fr; gap: 8px; }
+  .rank-item { grid-template-columns: 1fr; gap: 6px; padding: 16px; }
+  .rk-verdict { text-align: left; }
+}
+</style>
+</head>
+<body>
+
+<div class="read-bar"><i id="readProgress"></i></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor" id="cursor"><span id="cursorText">OPEN</span></div>
+<div class="cursor-dot" id="cursorDot"></div>
+
+<header class="nav">
+  <a href="../" class="logo" data-cursor="HOME">
+    <span>TB<sup>®</sup></span>
+    <span class="logo-sep">/</span>
+    <span class="logo-sub">Note 04 · Decision Tree Root Selection</span>
+  </a>
+  <div class="nav-right">
+    <button class="pill-btn" id="btnPaper" type="button" data-cursor="MODE">Paper: Dark</button>
+    <a class="pill-btn" href="./kd-handcalc.html" data-cursor="PREV">← KD树手算</a>
+    <a class="pill-btn" href="./" data-cursor="QUIZ">返回题库</a>
+    <a class="pill-btn" href="../" data-cursor="HOME">主页 ↗</a>
+  </div>
+</header>
+
+<main class="page">
+  <!-- MASTHEAD -->
+  <header class="masthead" id="sec-0">
+    <div class="q-prompt-row">
+      <span class="eyebrow">(04) — Study Monograph · Chapter 09 Decision Trees</span>
+      <span class="q-bubble">决策树在看条件时，比如说拿择偶标准看，看颜值，看家庭，看性格，他先看哪一个</span>
+    </div>
+
+    <h1 class="headline">
+      决策树不是靠“拍脑袋觉得哪个重要”来排序的，而是把历史记录拿出来<em>挨个试一遍</em>！
+    </h1>
+
+    <div class="lead-grid">
+      <div class="lead-meta">
+        <b>Dataset</b> — 10 条相亲记录（5 见 · 5 不见）<br>
+        <b>Candidates</b> — 家庭 / 颜值 / 性格<br>
+        <b>Scale</b> — 基尼系数 Gini &amp; 信息熵 Entropy
+      </div>
+      <div class="lead-copy">
+        <p>决策树不是靠“拍脑袋觉得哪个重要”来排序的，而是把你过去所有的相亲记录（历史数据）拿出来，<strong>挨个试一遍</strong>——看先问哪一个条件，能最快、最干脆地把“合得来（见）”和“合不来（不见）”这两拨人分得最干净（纯度最高）。</p>
+        <p>假设你过去相过 <strong>10 个人</strong>（其中 <strong>5 个见了面</strong>，<strong>5 个没见</strong>），现在算法要在“颜值、家庭、性格”三个条件里挑出<strong>第一个问题</strong>放在树根上。它会把这三个条件分别放进“分拣机”试分一次，看谁的分拣效果最立竿见影：</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- EDITORIAL 2-COLUMN -->
+  <div class="editorial">
+    <aside class="side-rail">
+      <ul class="toc" id="toc">
+        <li><a href="#sec-0" class="active"><span>核心直觉：挨个试分</span><span class="idx">00</span></a></li>
+        <li><a href="#sec-1"><span>三次试分：家庭 / 颜值 / 性格</span><span class="idx">01</span></a></li>
+        <li><a href="#sec-2"><span>决策树挑顺序三条法则</span><span class="idx">02</span></a></li>
+        <li><a href="#sec-3"><span>纯度电子秤：基尼系数实算</span><span class="idx">03</span></a></li>
+        <li><a href="#sec-4"><span>比大小出结果 &amp; 代码验证</span><span class="idx">04</span></a></li>
+      </ul>
+
+      <div class="formula-card">
+        <div class="fc-k">Purity Scale · 纯度电子秤</div>
+        <div class="fc-eq">Gini = 1 − p<sub>见</sub>² − p<sub>不见</sub>²</div>
+        <div class="fc-d">分数越低 = 越纯 = 越好。五五开最乱时 Gini = 0.50；100% 纯净时 Gini = 0。</div>
+      </div>
+
+      <div class="formula-card">
+        <div class="fc-k">Root Rule · 树根竞选判据</div>
+        <div class="fc-eq">max ΔGini = Gini<sub>0</sub> − Gini<sub>split</sub></div>
+        <div class="fc-d">谁让“混乱度”降得最多，谁直接当选第一层树根。</div>
+      </div>
+    </aside>
+
+    <div>
+      <!-- 01 三次试分 -->
+      <section class="content-sec" id="sec-1">
+        <div class="sec-kicker">(01) — Trial Splits</div>
+        <h2 class="sec-h">把三个条件分别放进“分拣机”试分一次</h2>
+        <p class="sec-p">10 条历史记录（<strong>5 见 · 5 不见</strong>），逐个测试先问哪一个特征最能一刀分清：</p>
+
+        <div class="trace-list">
+          <!-- Trial 1 -->
+          <div class="trace-row">
+            <div class="trace-num">01</div>
+            <div>
+              <div class="trace-head">
+                <span class="trace-title">试分第一个条件：先看“家庭”</span>
+                <span class="badge cut">✗ 淘汰 · 3:2 vs 2:3</span>
+              </div>
+              <p class="sec-p" style="margin-bottom:10px;">按“家庭条件好 / 一般”把 10 个人分成两堆：</p>
+              <div class="baskets">
+                <div class="basket">
+                  <div class="bk-top"><strong>家庭好（5人）</strong><span>60% : 40%</span></div>
+                  <div class="bk-bar"><i style="width:60%"></i></div>
+                  <div class="bk-sub">3 个见了，2 个没见。</div>
+                </div>
+                <div class="basket">
+                  <div class="bk-top"><strong>家庭一般（5人）</strong><span>40% : 60%</span></div>
+                  <div class="bk-bar"><i style="width:40%"></i></div>
+                  <div class="bk-sub">2 个见了，3 个没见。</div>
+                </div>
+              </div>
+              <ul class="trace-lines">
+                <li><strong>裁判点评</strong>：分完之后，两边还是“3对2”、“2对3”，几乎跟没分一样乱，问完之后依然拿不准到底见不见——<span class="hl-cut">淘汰</span>。</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Trial 2 -->
+          <div class="trace-row">
+            <div class="trace-num">02</div>
+            <div>
+              <div class="trace-head">
+                <span class="trace-title">试分第二个条件：先看“颜值”</span>
+                <span class="badge mid">候选晋级 · 80% 纯度</span>
+              </div>
+              <p class="sec-p" style="margin-bottom:10px;">按“颜值高 / 普通”把 10 个人分成两堆：</p>
+              <div class="baskets">
+                <div class="basket">
+                  <div class="bk-top"><strong>颜值高（5人）</strong><span>80% : 20%</span></div>
+                  <div class="bk-bar"><i style="width:80%"></i></div>
+                  <div class="bk-sub">4 个见了，1 个没见。</div>
+                </div>
+                <div class="basket">
+                  <div class="bk-top"><strong>颜值普通（5人）</strong><span>20% : 80%</span></div>
+                  <div class="bk-bar"><i style="width:20%"></i></div>
+                  <div class="bk-sub">1 个见了，4 个没见。</div>
+                </div>
+              </div>
+              <ul class="trace-lines">
+                <li><strong>裁判点评</strong>：效果很不错！只要颜值高，80% 都会见；颜值普通，80% 都不会见。混乱度大幅下降——<strong>候选晋级</strong>。</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Trial 3 -->
+          <div class="trace-row">
+            <div class="trace-num">03</div>
+            <div>
+              <div class="trace-head">
+                <span class="trace-title">试分第三个条件：先看“性格”</span>
+                <span class="badge lime">★ 全场最佳 · 直接当选树根</span>
+              </div>
+              <p class="sec-p" style="margin-bottom:10px;">按“性格好 / 暴躁”把 10 个人分成两堆：</p>
+              <div class="baskets">
+                <div class="basket pure">
+                  <div class="bk-top"><strong>性格好（5人）</strong><span>100% 纯净</span></div>
+                  <div class="bk-bar"><i style="width:100%"></i></div>
+                  <div class="bk-sub"><strong>5 个全见了，0 个没见</strong>（100% 纯净！）。</div>
+                </div>
+                <div class="basket pure">
+                  <div class="bk-top"><strong>性格暴躁（5人）</strong><span>100% 纯净</span></div>
+                  <div class="bk-bar"><i style="width:0%"></i></div>
+                  <div class="bk-sub"><strong>0 个见了，5 个全没见</strong>（100% 纯净！）。</div>
+                </div>
+              </div>
+              <ul class="trace-lines">
+                <li><strong>裁判点评</strong>：一刀切下去，两边直接得出 100% 确定的结论，连第二个问题都不用问了——<span class="hl-lime">全场最佳，直接当选树根（第一个看）！</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02 三条核心法则 -->
+      <section class="content-sec" id="sec-2">
+        <div class="sec-kicker">(02) — Core Principles</div>
+        <h2 class="sec-h">决策树挑顺序的三条核心法则</h2>
+
+        <div class="rules-grid">
+          <div class="rule-card">
+            <div class="rc-num">01</div>
+            <div>
+              <h4>谁让“混乱度”降得最多，谁排第一</h4>
+              <p>刚才视频里让你头疼的 <strong>信息增益（Information Gain）</strong> 和 <strong>基尼系数下降量</strong>，干的就是给上面三次试分打分的工作——“家庭”得分最低，“颜值”第二，“性格”拿到最高分，所以机器<strong>第一个看性格</strong>。</p>
+            </div>
+          </div>
+
+          <div class="rule-card">
+            <div class="rc-num">02</div>
+            <div>
+              <h4>标准完全由你的历史数据决定（因人而异）</h4>
+              <p>决策树没有预设的价值观。如果换成另一个人的历史相亲记录，只要是颜值高的全见了、颜值普通的全没见，那这个人的决策树树根就会自动变成<strong>先看颜值</strong>。</p>
+            </div>
+          </div>
+
+          <div class="rule-card">
+            <div class="rc-num">03</div>
+            <div>
+              <h4>排在第一层不代表后面不看</h4>
+              <p>如果问完第一个条件后，某个分支里依然混杂着“见”和“不见”（比如性格好的人里，依然有 3 个见了、2 个没见），决策树就会在这个分支下面继续把剩下的“颜值”和“家庭”拿出来试分，挑出<strong>第二个最能分干净的条件</strong>放在第二层，直到把所有人都分清楚为止。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03 基尼系数精确手算 -->
+      <section class="content-sec" id="sec-3">
+        <div class="sec-kicker">(03) — Exact Arithmetic</div>
+        <h2 class="sec-h">用基尼系数（Gini）给三个条件精确算分</h2>
+
+        <div class="qa-bridge">
+          <div class="q-tag">Follow-up · 纯度是靠公式算出来的吗？</div>
+          <p><strong>是的，纯度（严格来说是“不纯度”）完全是靠算术公式精确计算出来的——而计算这个分数的公式，正是你前面截图里让你头疼的那两个公式（基尼系数 Gini 和信息熵 Entropy）！</strong></p>
+          <p>刚才那一刻其实已经把整个决策树最核心的拼图闭环了。我们拿刚才那个 10 个人相亲（5 见 5 不见）的例子，用最简单的 <strong>基尼系数（<span class="m"><i>Gini</i> = 1 − <i>p</i><sub>见</sub><sup>2</sup> − <i>p</i><sub>不见</sub><sup>2</sup></span>）</strong> 实际算一遍，你就知道计算机是怎么用数字给“家庭”、“颜值”、“性格”排名的了：</p>
+        </div>
+
+        <h3 style="margin:0 0 10px;font-size:20px;font-weight:800;">第一步：算“还没开始挑之前”的混乱度</h3>
+        <p class="sec-p" style="margin-bottom:12px;">在还没问任何问题之前，10 个人混在一起（5 见 5 不见，各占 <span class="m">0.5</span>）：</p>
+
+        <div class="eq-display">
+          <div class="eq-main">初始混乱度 = <span class="m">1 − (0.5<sup>2</sup> + 0.5<sup>2</sup>) = </span><strong>0.50</strong></div>
+          <div class="eq-note">Baseline Impurity · 五五开最混沌状态</div>
+        </div>
+
+        <h3 style="margin:0 0 10px;font-size:20px;font-weight:800;">第二步：分别计算按三个条件拆分后的“加权平均混乱度”</h3>
+        <p class="sec-p">计算机会把每个条件拆出来的两个篮子分别算分，然后按人数比例求平均（记住：<strong>分数越低 = 越纯 = 越好</strong>）：</p>
+
+        <div class="trace-list">
+          <div class="trace-row">
+            <div class="trace-num">A</div>
+            <div>
+              <div class="trace-head">
+                <span class="trace-title">试算“家庭”（拆成 3见2不见 和 2见3不见，两边都是 60% vs 40%）</span>
+                <span class="badge cut">Gini = 0.48 · Δ = −0.02</span>
+              </div>
+              <ul class="trace-lines">
+                <li>左篮子混乱度：<span class="m">1 − (0.6<sup>2</sup> + 0.4<sup>2</sup>) = 1 − (0.36 + 0.16) = 0.48</span></li>
+                <li>右篮子混乱度：<span class="m">1 − (0.4<sup>2</sup> + 0.6<sup>2</sup>) = 0.48</span></li>
+                <li><strong>家庭总混乱度</strong> = <span class="m"><strong>0.48</strong></span>（只比初始的 0.50 下降了 0.02，几乎没变干净）。</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="trace-row">
+            <div class="trace-num">B</div>
+            <div>
+              <div class="trace-head">
+                <span class="trace-title">试算“颜值”（拆成 4见1不见 和 1见4不见，两边都是 80% vs 20%）</span>
+                <span class="badge mid">Gini = 0.32 · Δ = −0.18</span>
+              </div>
+              <ul class="trace-lines">
+                <li>左篮子混乱度：<span class="m">1 − (0.8<sup>2</sup> + 0.2<sup>2</sup>) = 1 − (0.64 + 0.04) = 0.32</span></li>
+                <li>右篮子混乱度：<span class="m">1 − (0.2<sup>2</sup> + 0.8<sup>2</sup>) = 0.32</span></li>
+                <li><strong>颜值总混乱度</strong> = <span class="m"><strong>0.32</strong></span>（比 0.50 下降了 0.18，干净了很多）。</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="trace-row">
+            <div class="trace-num">C</div>
+            <div>
+              <div class="trace-head">
+                <span class="trace-title">试算“性格”（拆成 5见0不见 和 0见5不见，两边都是 100% vs 0%）</span>
+                <span class="badge lime">Gini = 0 · Δ = −0.50</span>
+              </div>
+              <ul class="trace-lines">
+                <li>左篮子混乱度：<span class="m">1 − (1.0<sup>2</sup> + 0.0<sup>2</sup>) = 0</span></li>
+                <li>右篮子混乱度：<span class="m">1 − (0.0<sup>2</sup> + 1.0<sup>2</sup>) = 0</span></li>
+                <li><strong>性格总混乱度</strong> = <span class="hl-lime">0</span>（直接降到了最低点 0，彻底纯了！）。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04 第三步比大小 & 总结 -->
+      <section class="content-sec" id="sec-4">
+        <div class="sec-kicker">(04) — Verdict &amp; Takeaway</div>
+        <h2 class="sec-h">第三步：比大小，直接出结果</h2>
+        <p class="sec-p">计算机把三个算出来的数字摆在桌面上比大小（谁让混乱度降得最多，谁赢）：</p>
+
+        <div class="rank-board">
+          <div class="rank-item winner">
+            <span class="rk-pos">#01</span>
+            <span class="rk-feat">性格</span>
+            <span class="rk-drop">0.50 → 0（下降了 0.50）</span>
+            <span class="rk-verdict"><strong style="color:var(--fg)">第一名，放树根 ★</strong></span>
+          </div>
+          <div class="rank-item">
+            <span class="rk-pos">#02</span>
+            <span class="rk-feat">颜值</span>
+            <span class="rk-drop">0.50 → 0.32（下降了 0.18）</span>
+            <span class="rk-verdict">第二名</span>
+          </div>
+          <div class="rank-item">
+            <span class="rk-pos">#03</span>
+            <span class="rk-feat">家庭</span>
+            <span class="rk-drop">0.50 → 0.48（下降了 0.02）</span>
+            <span class="rk-verdict">第三名</span>
+          </div>
+        </div>
+
+        <div class="closing-card">
+          <h3>现在回头看，是不是一下子全通了？</h3>
+          <p>博主在笔记本上写的那些公式，根本不是为了考你高数，而是给计算机造了一把<strong>“纯度电子秤”</strong>——人眼看“100%纯”和“80%纯”是凭感觉，计算机靠的就是这几行平方和减法算出来的 <code class="ic">0</code>、<code class="ic">0.32</code>、<code class="ic">0.48</code> 来决定先看哪个条件。</p>
+        </div>
+
+        <details class="py-box">
+          <summary data-cursor="CODE">
+            <span>🐍 展开验证：用 12 行 Python (DecisionTreeClassifier) 复现 gini = 0.50 / 0.32 / 0.00</span>
+            <span style="color:var(--mut)">CLICK TO TOGGLE ▾</span>
+          </summary>
+          <div class="py-head-bar">
+            <span>Python · scikit-learn Gini Verification</span>
+            <button class="copy-btn" id="btnCopyPy" type="button" data-cursor="COPY">Copy</button>
+          </div>
+<pre id="pyCode">import numpy as np
+from sklearn.tree import DecisionTreeClassifier, export_text
+
+# 10 条历史相亲记录：[家庭好(1/0), 颜值高(1/0), 性格好(1/0)] -> 见(1) / 不见(0)
+# 满足：家庭(3:2 / 2:3)，颜值(4:1 / 1:4)，性格(5:0 / 0:5)
+X = np.array([
+    [1, 1, 1], [1, 1, 1], [1, 1, 1], [0, 1, 1], [0, 0, 1],  # 5 个见 (y=1)
+    [1, 1, 0], [1, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0],  # 5 个不见 (y=0)
+])
+y = np.array([1, 1, 1, 1, 1, 0, 0, 0, 0, 0])
+
+for i, name in enumerate(["家庭", "颜值", "性格"]):
+    clf = DecisionTreeClassifier(criterion="gini", max_depth=1).fit(X[:, [i]], y)
+    t = clf.tree_
+    w_gini = (t.n_node_samples[1] * t.impurity[1] + t.n_node_samples[2] * t.impurity[2]) / 10
+    print(f"单看【{name}】: 初始 gini={t.impurity[0]:.2f} -> 拆分后加权 gini={w_gini:.2f}")
+
+full_tree = DecisionTreeClassifier(criterion="gini").fit(X, y)
+print("\n完整决策树自动挑出的树根规则：\n" + export_text(full_tree, feature_names=["家庭", "颜值", "性格"]))</pre>
+        </details>
+      </section>
+    </div>
+  </div>
+
+  <footer class="foot-nav">
+    <span>TSIEN BO ® SPACE PARTITION — STUDY MONOGRAPH 04</span>
+    <div class="foot-links">
+      <a class="pill-btn" href="./kd-handcalc.html" data-cursor="PREV">← 上一篇：KD 树 r² 手算笔记</a>
+      <a class="pill-btn" href="./" data-cursor="QUIZ">返回《机器学习》全书题库</a>
+      <a class="pill-btn" href="../" data-cursor="HOME">返回个人主页 ↗</a>
+    </div>
+  </footer>
+</main>
+
+<script>
+(() => {
+  /* ---------- Theme Toggle (Obsidian Dark <-> Warm Paper) ---------- */
+  const btnPaper = document.getElementById("btnPaper");
+  let mode = localStorage.getItem("sp_note_paper") || "dark";
+  function applyMode() {
+    document.documentElement.setAttribute("data-paper", mode);
+    btnPaper.textContent = mode === "dark" ? "Paper: Dark" : "Paper: Light";
+  }
+  btnPaper.onclick = () => {
+    mode = mode === "dark" ? "light" : "dark";
+    localStorage.setItem("sp_note_paper", mode);
+    applyMode();
+  };
+  applyMode();
+
+  /* ---------- Copy Python Snippet ---------- */
+  const btnCopyPy = document.getElementById("btnCopyPy");
+  btnCopyPy.onclick = async () => {
+    const txt = document.getElementById("pyCode").textContent;
+    try {
+      await navigator.clipboard.writeText(txt);
+      btnCopyPy.textContent = "Copied ✓";
+      btnCopyPy.classList.add("copied");
+      setTimeout(() => { btnCopyPy.textContent = "Copy"; btnCopyPy.classList.remove("copied"); }, 1500);
+    } catch (_) {}
+  };
+
+  /* ---------- Reading Progress & Scroll-Spy TOC ---------- */
+  const bar = document.getElementById("readProgress");
+  const secs = ["sec-0", "sec-1", "sec-2", "sec-3", "sec-4"].map(id => document.getElementById(id));
+  const links = Array.from(document.querySelectorAll("#toc a"));
+  function onScroll() {
+    const max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+    bar.style.transform = `scaleX(${Math.min(1, Math.max(0, scrollY / max))})`;
+    let curIdx = 0;
+    secs.forEach((s, i) => {
+      if (s && s.getBoundingClientRect().top <= 160) curIdx = i;
+    });
+    links.forEach((a, i) => a.classList.toggle("active", i === curIdx));
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  /* ---------- Custom Cursor ---------- */
+  if (window.matchMedia("(pointer: fine)").matches) {
+    const cur = document.getElementById("cursor");
+    const dot = document.getElementById("cursorDot");
+    const txt = document.getElementById("cursorText");
+    let mx = innerWidth / 2, my = innerHeight / 2, rx = mx, ry = my;
+    window.addEventListener("pointermove", e => { mx = e.clientX; my = e.clientY; }, { passive: true });
+    document.querySelectorAll("a, button, summary").forEach(el => {
+      el.addEventListener("mouseenter", () => { cur.classList.add("hover"); txt.textContent = el.dataset.cursor || "OPEN"; });
+      el.addEventListener("mouseleave", () => cur.classList.remove("hover"));
+    });
+    (function tick() {
+      rx += (mx - rx) * 0.2; ry += (my - ry) * 0.2;
+      cur.style.transform = `translate3d(${rx}px,${ry}px,0)`;
+      dot.style.transform = `translate3d(${mx}px,${my}px,0)`;
+      requestAnimationFrame(tick);
+    })();
+  }
+})();
+</script>
+</body>
+</html>

@@ -999,6 +999,7 @@ a.btn {
     <button class="btn" id="btnMock50" title="按当前所选范围（期末8~15章 / 全书1~15章）随机抽取50题模考">🎯 模考50</button>
     <a class="btn lab-btn" href="./knn.html" target="_blank" rel="noopener" title="打开第8章 KNN 与 KD 树构建及最近邻回溯剪枝交互可视化演示">🧭 KD树演示</a>
     <a class="btn lab-btn" href="./kd-handcalc.html" target="_blank" rel="noopener" title="自己算 KD 树的搜索一定要画图吗？— 免画坐标系纯代数 r² 手算笔记">🧮 KD手算笔记</a>
+    <a class="btn lab-btn" href="./dt-split.html" target="_blank" rel="noopener" title="决策树在看条件时先看哪一个？— 择偶标准试分与基尼纯度手算笔记">🌳 决策树笔记</a>
     <button class="btn sync-btn" id="btnCloudSync" title="配置 GitHub Gist 自动跨端同步或导入导出进度">☁️ 同步</button>
     <button class="btn active" id="btnToggleEn" title="一键开启或隐藏专有名词英文标注">🌐 双语:开</button>
     <button class="btn" id="btnBatchEasyOk" title="把当前筛选下已经做对的熟练题一键归入「简单/已熟练」，考前仍可快速瞟一眼">⚡ 已对→简单</button>
@@ -3102,14 +3103,20 @@ function renderQuestionCard(q, posIdx, totalLen, isBrowse) {
   `;
 
   const mathGuideHtml = renderMathSymbolGuide(q, showExp);
-  const labBannerHtml = (!isBrowse && q.chapter === "ch8") ? `
+  const labBannerHtml = !isBrowse ? (q.chapter === "ch8" ? `
     <div class="lab-banner">
       <span>🧭 <strong>第8章 KD 树专题</strong>：几何空间剪枝演示 + 考场免画图 <code>r²</code> 纯代数手算三步法</span>
       <span style="display:flex;gap:6px;flex-wrap:wrap;">
         <a class="btn lab-btn" href="./knn.html" target="_blank" rel="noopener" style="padding:3px 9px;font-size:12px;">🧭 几何可视化 ↗</a>
         <a class="btn lab-btn" href="./kd-handcalc.html" target="_blank" rel="noopener" style="padding:3px 9px;font-size:12px;">🧮 免画图·r²手算模板 ↗</a>
       </span>
-    </div>` : "";
+    </div>` : (q.chapter === "ch9" ? `
+    <div class="lab-banner">
+      <span>🌳 <strong>第9章 决策树专题</strong>：先看颜值、家庭还是性格？用「纯度电子秤」基尼系数手算谁当树根</span>
+      <span style="display:flex;gap:6px;flex-wrap:wrap;">
+        <a class="btn lab-btn" href="./dt-split.html" target="_blank" rel="noopener" style="padding:3px 9px;font-size:12px;">🌳 择偶标准·基尼纯度笔记 ↗</a>
+      </span>
+    </div>` : "")) : "";
 
   return `<article class="card">
     <div class="q-meta">

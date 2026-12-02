@@ -194,6 +194,9 @@ section.block { padding: 130px 26px; position: relative; }
 .pv-hc { background: #0f172a; border: 1px solid #34d399; color: #34d399; font-family: var(--mono); }
 .pv-hc b { font-size: 46px; line-height: 1; letter-spacing: -0.05em; color: #efeee8; }
 .pv-hc span { font-size: 11px; text-transform: uppercase; color: #94a3b8; }
+.pv-dt { background: #12150e; border: 1px solid #d4ff3a; color: #d4ff3a; font-family: var(--mono); }
+.pv-dt b { font-size: 56px; line-height: 0.95; letter-spacing: -0.05em; color: #efeee8; }
+.pv-dt span { font-size: 11px; text-transform: uppercase; color: #a3a39a; }
 .pv-drv { background: #11120e; border: 1px solid var(--acc); color: var(--acc); font-family: var(--mono); }
 .pv-drv b { font-size: 84px; line-height: 0.85; letter-spacing: -0.06em; }
 .pv-drv span { font-size: 11px; text-transform: uppercase; color: var(--fg); }
@@ -329,6 +332,7 @@ footer { padding: 120px 26px 26px; border-top: 1px solid var(--line); position: 
   <a href="./ml/" data-close>Quiz <em>题库↗</em></a>
   <a href="./ml/knn.html" data-close>KD-Lab <em>演示↗</em></a>
   <a href="./ml/kd-handcalc.html" data-close>r² Calc <em>手算↗</em></a>
+  <a href="./ml/dt-split.html" data-close>DT-Note <em>决策树↗</em></a>
   <a href="#atlas" data-close>Atlas <em>图谱</em></a>
 </div>
 
@@ -415,8 +419,16 @@ footer { padding: 120px 26px 26px; border-top: 1px solid var(--line); position: 
         </a>
       </li>
       <li class="work-item rv" data-pv="3">
-        <a href="./drive/" data-cursor="DRIVE">
+        <a href="./ml/dt-split.html" data-cursor="NOTE">
           <span class="w-idx">04</span>
+          <span class="w-name">决策树 <em>纯度分拣</em> 笔记<small>Study Note — 择偶标准先看颜值、家庭还是性格？· 基尼系数「纯度电子秤」手算推导</small></span>
+          <span class="w-tags">Ch.09 Gini<br>Q&amp;A Note</span>
+          <span class="w-arrow">→</span>
+        </a>
+      </li>
+      <li class="work-item rv" data-pv="4">
+        <a href="./drive/" data-cursor="DRIVE">
+          <span class="w-idx">05</span>
           <span class="w-name">OSCA <em>1TB</em> 跨端私有云盘<small>S3 Direct Drive — PC ↔ iPhone 满速文件互传 · 5GB 分片 · 跨端剪贴板</small></span>
           <span class="w-tags">AWS S3 SigV4<br>1024 GB</span>
           <span class="w-arrow">→</span>
@@ -429,6 +441,7 @@ footer { padding: 120px 26px 26px; border-top: 1px solid var(--line); position: 
     <div class="pv pv-ml"><span>Quiz bank · Ch.1—15</span><b>1084</b><span>Bilingual · Gist synced</span></div>
     <div class="pv pv-kd"></div>
     <div class="pv pv-hc"><span>No coordinate plot</span><b>Δ² ≥ r²</b><span>Prune subtree ✗ instantly</span></div>
+    <div class="pv pv-dt"><span>Root Selection · Gini</span><b>0.5→0</b><span>家庭 0.48 · 颜值 0.32 · 性格 0</span></div>
     <div class="pv pv-drv"><span>PC ↔ iPhone S3 Direct</span><b>1TB</b><span>OSCA · Zero speed limit</span></div>
   </div>
 
@@ -455,10 +468,10 @@ footer { padding: 120px 26px 26px; border-top: 1px solid var(--line); position: 
           <div class="ac-formula">(Qₐ − Pₐ)² ≥ r²</div>
           <div><h3 class="ac-title">KNN 与 KD 树回溯剪枝</h3><p class="ac-desc">闵可夫斯基距离族、中位数递归空间切分、超球面相交判定与免画图纯代数 r² 速算。</p></div>
         </a>
-        <a class="atlas-card" href="./ml/" data-cursor="CH9-10">
-          <div class="ac-top"><span>Ch.09 — 10</span><strong>95 Qs</strong></div>
+        <a class="atlas-card" href="./ml/dt-split.html" data-cursor="NOTE">
+          <div class="ac-top"><span>Ch.09 — 10 · Note</span><strong>95 Qs + Note</strong></div>
           <div class="ac-formula">Gain(D, a) &amp; Gini(D)</div>
-          <div><h3 class="ac-title">决策树与集成学习</h3><p class="ac-desc">ID3 信息增益、C4.5 增益率、CART 基尼指数，以及 RF、AdaBoost、GBDT、XGBoost、LightGBM。</p></div>
+          <div><h3 class="ac-title">决策树与集成学习</h3><p class="ac-desc">择偶标准试分与基尼「纯度电子秤」手算、ID3/C4.5/CART，以及 RF、AdaBoost、GBDT、XGBoost。</p></div>
         </a>
         <a class="atlas-card" href="./ml/" data-cursor="CH11-12">
           <div class="ac-top"><span>Ch.11 — 12</span><strong>83 Qs</strong></div>
@@ -498,9 +511,9 @@ footer { padding: 120px 26px 26px; border-top: 1px solid var(--line); position: 
       <a class="tool rv" href="./ml/" data-cursor="QUIZ"><div class="t-k"><span>01 / Core App</span><span>→</span></div><div><div class="t-n">进入刷题系统</div><div class="t-d">逐题 · 背题 · 50题模考 · 错题与简单题分桶</div></div></a>
       <a class="tool rv" href="./ml/knn.html" data-cursor="PLAY"><div class="t-k"><span>02 / Visualizer</span><span>→</span></div><div><div class="t-n">KD 树几何演示</div><div class="t-d">点击画布自定义查询点 Q 与样本点集</div></div></a>
       <a class="tool rv" href="./ml/kd-handcalc.html" data-cursor="NOTE"><div class="t-k"><span>03 / Study Note</span><span>→</span></div><div><div class="t-n">r² 纯代数手算</div><div class="t-d">问答笔记：免画坐标系三步法与防错口诀</div></div></a>
-      <a class="tool rv" href="https://github.com/fengdu78/WZU-machine-learning-course" target="_blank" rel="noopener" data-cursor="PPT"><div class="t-k"><span>04 / Courseware</span><span>↗</span></div><div><div class="t-n">课程教学 PPT</div><div class="t-d">fengdu78 · WZU Machine Learning Course</div></div></a>
-      <a class="tool rv" href="https://scikit-learn.org/stable/" target="_blank" rel="noopener" data-cursor="DOCS"><div class="t-k"><span>05 / Reference</span><span>↗</span></div><div><div class="t-n">scikit-learn</div><div class="t-d">KNeighbors · DecisionTree · SVC 官方文档</div></div></a>
-      <a class="tool rv" href="https://github.com/tsienbo/tsienbo.github.io" target="_blank" rel="noopener" data-cursor="CODE"><div class="t-k"><span>06 / Repository</span><span>↗</span></div><div><div class="t-n">GitHub 源码</div><div class="t-d">tsienbo / tsienbo.github.io</div></div></a>
+      <a class="tool rv" href="./ml/dt-split.html" data-cursor="NOTE"><div class="t-k"><span>04 / Study Note</span><span>→</span></div><div><div class="t-n">决策树纯度笔记</div><div class="t-d">择偶标准试分：用基尼系数手算谁当树根</div></div></a>
+      <a class="tool rv" href="./drive/" data-cursor="DRIVE"><div class="t-k"><span>05 / Cloud Drive</span><span>→</span></div><div><div class="t-n">OSCA 1TB 云盘</div><div class="t-d">PC ↔ iPhone 满速文件互传与跨端剪贴板</div></div></a>
+      <a class="tool rv" href="https://github.com/fengdu78/WZU-machine-learning-course" target="_blank" rel="noopener" data-cursor="PPT"><div class="t-k"><span>06 / Courseware</span><span>↗</span></div><div><div class="t-n">课程教学 PPT</div><div class="t-d">fengdu78 · WZU Machine Learning Course</div></div></a>
     </div>
   </section>
 </main>
@@ -512,7 +525,7 @@ footer { padding: 120px 26px 26px; border-top: 1px solid var(--line); position: 
     <a class="magnet" id="magnet" href="./ml/kd-handcalc.html" data-cursor="CALC">免画图<br>r² 手算模板</a>
   </div>
   <div class="foot-grid">
-    <div><h4>Applications</h4><a href="./drive/">OSCA 1TB 跨端私有云盘</a><a href="./ml/">《机器学习》全书刷题题库</a><a href="./ml/knn.html">KD 树几何回溯剪枝实验室</a><a href="./ml/kd-handcalc.html">KD 树纯代数 r² 手算三步法</a></div>
+    <div><h4>Applications</h4><a href="./drive/">OSCA 1TB 跨端私有云盘</a><a href="./ml/">《机器学习》全书刷题题库</a><a href="./ml/knn.html">KD 树几何回溯剪枝实验室</a><a href="./ml/kd-handcalc.html">KD 树纯代数 r² 手算三步法</a><a href="./ml/dt-split.html">决策树基尼纯度分拣笔记</a></div>
     <div><h4>Elsewhere</h4><a href="https://github.com/tsienbo" target="_blank" rel="noopener">GitHub @tsienbo ↗</a><a href="#top">Back to top ↑</a></div>
     <div><h4>Local time · GMT+8</h4><span id="footClock" style="font-family:var(--mono);font-size:22px;letter-spacing:-0.02em">00:00:00</span></div>
   </div>
