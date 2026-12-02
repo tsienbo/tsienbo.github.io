@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<title>[5分钟学算法] #03 决策树：小明毕业当行长 — 视频精粹总结 · TSIEN BO</title>
+<title>CART 决策树实例精解：小明当行长与 15 份贷款审批建树全推导 — TSIEN BO · Space Partition</title>
 <meta name="theme-color" content="#0c0c0b" />
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c0c0b'/%3E%3Cpolygon points='25,19 25,45 46,32' fill='%23d4ff3a'/%3E%3C/svg%3E" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c0c0b'/%3E%3Ccircle cx='32' cy='16' r='6' fill='%23d4ff3a'/%3E%3Cpath d='M32 22L18 42M32 22L46 42' stroke='%23d4ff3a' stroke-width='4' stroke-linecap='round'/%3E%3Crect x='11' y='42' width='14' height='10' rx='3' fill='%23d4ff3a'/%3E%3Crect x='39' y='42' width='14' height='10' rx='3' stroke='%23efeee8' stroke-width='3' fill='none'/%3E%3C/svg%3E" />
 <style>
 :root {
   --bg: #0c0c0b;
@@ -121,18 +121,17 @@ a { color: inherit; text-decoration: none; }
   font-family: var(--mono); font-size: 11.5px; color: var(--mut);
   text-transform: uppercase; letter-spacing: 0.1em;
 }
-.v-bubble {
+.q-bubble {
   display: inline-flex; align-items: center; gap: 10px;
-  padding: 8px 16px; border-radius: 999px;
+  padding: 9px 18px; border-radius: 999px;
   border: 1px solid var(--line-strong); background: var(--bg-2);
-  font-size: 13.5px; font-weight: 600; transition: border-color 0.25s;
+  font-size: 14px; font-weight: 600;
 }
-.v-bubble:hover { border-color: #d4ff3a; }
-.v-bubble::before {
-  content: "▶";
+.q-bubble::before {
+  content: "Q";
   width: 20px; height: 20px; flex-shrink: 0; border-radius: 50%;
   background: #d4ff3a; color: #0c0c0b;
-  font-size: 10px; font-weight: 800;
+  font-family: var(--mono); font-size: 11px; font-weight: 800;
   display: inline-grid; place-items: center;
 }
 .headline {
@@ -456,13 +455,13 @@ table.sub-tbl { width: 100%; border-collapse: collapse; font-size: 13.5px; text-
   <a href="../" class="logo" data-cursor="HOME">
     <span>TB<sup>®</sup></span>
     <span class="logo-sep">/</span>
-    <span class="logo-sub">Note 05 · CART Loan Tree Video Summary</span>
+    <span class="logo-sub">Note 05 · CART Loan Approval Decision Tree</span>
   </a>
   <div class="nav-right">
     <button class="pill-btn" id="btnPaper" type="button" data-cursor="MODE">Paper: Dark</button>
-    <a class="pill-btn" href="https://www.bilibili.com/video/BV1ar4y137GD/" target="_blank" rel="noopener" data-cursor="BILI">B站原视频 ↗</a>
     <a class="pill-btn" href="./dt-split.html" data-cursor="NOTE">← 择偶纯度问答</a>
     <a class="pill-btn" href="./" data-cursor="QUIZ">返回题库</a>
+    <a class="pill-btn" href="../" data-cursor="HOME">主页 ↗</a>
   </div>
 </header>
 
@@ -470,10 +469,8 @@ table.sub-tbl { width: 100%; border-collapse: collapse; font-size: 13.5px; text-
   <!-- MASTHEAD -->
   <header class="masthead" id="sec-0">
     <div class="q-prompt-row">
-      <span class="eyebrow">(05) — Video Summary · Bilibili BV1ar4y137GD (05:43)</span>
-      <a class="v-bubble" href="https://www.bilibili.com/video/BV1ar4y137GD/" target="_blank" rel="noopener" data-cursor="WATCH">
-        [5分钟学算法] #03 决策树 小明毕业当行长 · 风中摇曳的小萝卜 ↗
-      </a>
+      <span class="eyebrow">(05) — Study Monograph · Chapter 09 CART Case Study</span>
+      <span class="q-bubble">15 份银行贷款申请（工作 / 房子 / 信誉），CART 决策树是怎么一步步算出来的？</span>
     </div>
 
     <h1 class="headline">
@@ -499,11 +496,11 @@ table.sub-tbl { width: 100%; border-collapse: collapse; font-size: 13.5px; text-
     <aside class="side-rail">
       <ul class="toc" id="toc">
         <li><a href="#sec-0" class="active"><span>核心脉络速览</span><span class="idx">00</span></a></li>
-        <li><a href="#sec-1"><span>00:08 痛点：单标准为何失效</span><span class="idx">01</span></a></li>
-        <li><a href="#sec-2"><span>02:18 公式：基尼系数与抛物线</span><span class="idx">02</span></a></li>
-        <li><a href="#sec-3"><span>03:19 第一轮：全表 15 人争树根</span><span class="idx">03</span></a></li>
-        <li><a href="#sec-4"><span>04:16 第二轮：只看无房 9 人精算</span><span class="idx">04</span></a></li>
-        <li><a href="#sec-5"><span>04:45 考点：CART·二叉树·剪枝</span><span class="idx">05</span></a></li>
+        <li><a href="#sec-1"><span>痛点引入：单标准为何失效</span><span class="idx">01</span></a></li>
+        <li><a href="#sec-2"><span>核心标尺：基尼系数与抛物线</span><span class="idx">02</span></a></li>
+        <li><a href="#sec-3"><span>第一轮：全表 15 人争树根</span><span class="idx">03</span></a></li>
+        <li><a href="#sec-4"><span>第二轮：只看无房 9 人精算</span><span class="idx">04</span></a></li>
+        <li><a href="#sec-5"><span>延伸考点：CART·二叉树·剪枝</span><span class="idx">05</span></a></li>
       </ul>
 
       <div class="formula-card">
@@ -522,13 +519,13 @@ table.sub-tbl { width: 100%; border-collapse: collapse; font-size: 13.5px; text-
     <div>
       <!-- 01 痛点引入 -->
       <section class="content-sec" id="sec-1">
-        <div class="sec-kicker">(01) — 00:08 ~ 02:17 · Problem Setup</div>
+        <div class="sec-kicker">(01) — Problem Setup</div>
         <h2 class="sec-h">痛点引入：单看一个标准分不准，多标准又该先看谁？</h2>
         <p class="sec-p">小明整理了 15 位贷款申请人的 3 项基本信息（<strong>是否有工作、是否有固定资产/房子、信誉等级</strong>）及最终批复结果（<strong>9 人批准、6 人拒绝</strong>）：</p>
 
         <details class="data-box">
           <summary data-cursor="DATA">
-            <span>📋 展开查看视频原始 15 条贷款申请样本表（李航《统计学习方法》经典贷款数据集）</span>
+            <span>📋 展开查看全部 15 条贷款申请样本表（李航《统计学习方法》经典贷款数据集）</span>
             <span style="color:var(--mut)">15 ROWS ▾</span>
           </summary>
           <div class="tbl-scroll">
@@ -559,7 +556,7 @@ table.sub-tbl { width: 100%; border-collapse: collapse; font-size: 13.5px; text-
 
         <div class="trace-list">
           <div class="trace-row">
-            <div class="trace-num">00:39</div>
+            <div class="trace-num">01</div>
             <div>
               <div class="trace-head">
                 <span class="trace-title">尝试 1：只按「是否有工作」一刀切</span>
@@ -573,7 +570,7 @@ table.sub-tbl { width: 100%; border-collapse: collapse; font-size: 13.5px; text-
           </div>
 
           <div class="trace-row">
-            <div class="trace-num">00:59</div>
+            <div class="trace-num">02</div>
             <div>
               <div class="trace-head">
                 <span class="trace-title">尝试 2：只按「信誉等级」一刀切</span>
@@ -587,7 +584,7 @@ table.sub-tbl { width: 100%; border-collapse: collapse; font-size: 13.5px; text-
           </div>
 
           <div class="trace-row">
-            <div class="trace-num">01:21</div>
+            <div class="trace-num">03</div>
             <div>
               <div class="trace-head">
                 <span class="trace-title">尝试 3：串联两个标准（先看「工作」→ 无工作再看「信誉」）</span>
@@ -595,7 +592,7 @@ table.sub-tbl { width: 100%; border-collapse: collapse; font-size: 13.5px; text-
               </div>
               <ul class="trace-lines">
                 <li>有工作直接批准（<code class="ic">5:0</code>）；无工作的 10 人再按信誉分成：非常好（<code class="ic">3:0</code> 批准）、好（<code class="ic">1:2</code> 偏拒绝）、一般（<code class="ic">0:4</code> 拒绝）。</li>
-                <li><strong>小明的灵魂发问（02:06）</strong>：如果反过来<strong>先看信誉、再看工作</strong>行不行？如果把第三个特征<strong>「是否有房子」</strong>也加进来，<strong>多个标准的先后顺序到底该怎么科学决定？</strong></li>
+                <li><strong>小明的灵魂发问</strong>：如果反过来<strong>先看信誉、再看工作</strong>行不行？如果把第三个特征<strong>「是否有房子」</strong>也加进来，<strong>多个标准的先后顺序到底该怎么科学决定？</strong></li>
               </ul>
             </div>
           </div>
@@ -604,9 +601,9 @@ table.sub-tbl { width: 100%; border-collapse: collapse; font-size: 13.5px; text-
 
       <!-- 02 基尼系数与抛物线 -->
       <section class="content-sec" id="sec-2">
-        <div class="sec-kicker">(02) — 02:18 ~ 03:18 · Gini Impurity</div>
+        <div class="sec-kicker">(02) — Gini Impurity</div>
         <h2 class="sec-h">核心标尺：基尼系数（Gini Index）衡量“不确定程度”</h2>
-        <p class="sec-p">视频用 <strong>基尼系数</strong> 给每个分类标准的优劣打分——本质是<strong>1 减去所有类别概率的平方和</strong>：</p>
+        <p class="sec-p">CART 决策树用 <strong>基尼系数</strong> 给每个分类标准的优劣打分——本质是<strong>1 减去所有类别概率的平方和</strong>：</p>
 
         <div class="gini-panel">
           <div class="gini-box">
@@ -651,12 +648,12 @@ table.sub-tbl { width: 100%; border-collapse: collapse; font-size: 13.5px; text-
 
       <!-- 03 第一轮：全表 15 人竞选树根 -->
       <section class="content-sec" id="sec-3">
-        <div class="sec-kicker">(03) — 03:19 ~ 04:14 · Round 1 Root Selection (All 15 Customers)</div>
+        <div class="sec-kicker">(03) — Round 1 Root Selection (All 15 Customers)</div>
         <h2 class="sec-h">第一轮争树根：全表 15 人，分母都是 15，逐个算加权基尼</h2>
 
         <p class="sec-p">
-          <strong>第 0 步（初始全集基尼，03:21）</strong>：还没问任何问题前，15 个人混在一起（9 批 6 拒），整体混乱度高达
-          <span class="m"><i>Gini</i>(<i>D</i>) = 1 − (9/15)<sup>2</sup> − (6/15)<sup>2</sup> = 1 − 0.36 − 0.16 = <strong>0.48</strong></span>。接下来把三个特征分别代入全表 15 人试算（视频在 04:03 只展开了「工作」，这里把「房子」和「信誉」省略的算式也全部补齐）：
+          <strong>第 0 步（初始全集基尼）</strong>：还没问任何问题前，15 个人混在一起（9 批 6 拒），整体混乱度高达
+          <span class="m"><i>Gini</i>(<i>D</i>) = 1 − (9/15)<sup>2</sup> − (6/15)<sup>2</sup> = 1 − 0.36 − 0.16 = <strong>0.48</strong></span>。接下来把三个特征分别代入全表 15 人逐一试算：
         </p>
 
         <div class="calc-card">
@@ -726,9 +723,9 @@ table.sub-tbl { width: 100%; border-collapse: collapse; font-size: 13.5px; text-
 
       <!-- 04 初学者必懂细节：第二轮只看没有房子的 9 位客户 -->
       <section class="content-sec" id="sec-4">
-        <div class="sec-kicker">(04) — 04:16 ~ 04:44 · Beginner Deep Dive: Right Subtree (Only 9 No-House Customers)</div>
+        <div class="sec-kicker">(04) — Beginner Deep Dive: Right Subtree (Only 9 No-House Customers)</div>
         <h2 class="sec-h">初学者必懂细节：为什么第二轮「只看没房子的 9 个人」？<span class="m">0.44 / 0.00 / 0.22</span> 怎么算出来的？</h2>
-        <p class="sec-p">视频在 <code class="ic">04:21</code> 用三个红框圈出了 9 个人，并在 <code class="ic">04:29</code> 直接给出了 <code class="ic">Gini = 0.44</code>、<code class="ic">Gini(工作) = 0.00</code>、<code class="ic">Gini(信誉) = 0.22</code> 三个结果，跳过了中间步骤。把下面两点看明白，你就彻底搞懂决策树的递归本质了：</p>
+        <p class="sec-p">进入第二层右子树后，计算范围缩小为「没有房子的 9 名客户」，子集基准变为 <code class="ic">Gini = 0.44</code>，剩余两个候选特征得分变为 <code class="ic">Gini(工作) = 0.00</code>、<code class="ic">Gini(信誉) = 0.22</code>。把下面两个核心疑问与完整算式看明白，就彻底吃透决策树的递归本质了：</p>
 
         <div class="why-grid">
           <div class="why-card">
@@ -744,12 +741,12 @@ table.sub-tbl { width: 100%; border-collapse: collapse; font-size: 13.5px; text-
           </div>
         </div>
 
-        <!-- 复刻视频 04:21 红框筛选表 -->
+        <!-- 右分支 9 人子集筛选对照表 -->
         <div class="subset-wrap">
           <div class="subset-head">
-            <span>视频 04:21 红框还原 · 从 15 人筛出「有房子 = 否」的 9 人新样本集</span>
+            <span>右分支样本池筛选对照表 · 从 15 人筛出「有房子 = 否」的 9 人新样本集</span>
             <div class="subset-legend">
-              <span class="leg-keep">■ 红框保留：无房客户（共 9 人：3 批准 · 6 拒绝，新分母 = 9）</span>
+              <span class="leg-keep">■ 高亮保留：无房客户（共 9 人：3 批准 · 6 拒绝，新分母 = 9）</span>
               <span class="leg-out"><s>划掉剔除：有房客户（共 6 人，已在左分支全批）</s></span>
             </div>
           </div>
@@ -759,27 +756,27 @@ table.sub-tbl { width: 100%; border-collapse: collapse; font-size: 13.5px; text-
                 <tr><th>原序号</th><th>工作</th><th>房子</th><th>信誉</th><th>贷款结果</th><th>第二轮状态</th></tr>
               </thead>
               <tbody>
-                <tr class="r-keep"><td>#01 (无房①)</td><td>否</td><td>否</td><td>一般</td><td class="tag-no">拒绝</td><td><span class="sub-status-keep">红框1 · 保留进右分支</span></td></tr>
-                <tr class="r-keep"><td>#02 (无房②)</td><td>否</td><td>否</td><td>好</td><td class="tag-no">拒绝</td><td><span class="sub-status-keep">红框1 · 保留进右分支</span></td></tr>
-                <tr class="r-keep"><td>#03 (无房③)</td><td><strong>是</strong></td><td>否</td><td>好</td><td class="tag-yes">批准</td><td><span class="sub-status-keep">红框1 · 保留进右分支</span></td></tr>
+                <tr class="r-keep"><td>#01 (无房①)</td><td>否</td><td>否</td><td>一般</td><td class="tag-no">拒绝</td><td><span class="sub-status-keep">保留进右分支 (1/9)</span></td></tr>
+                <tr class="r-keep"><td>#02 (无房②)</td><td>否</td><td>否</td><td>好</td><td class="tag-no">拒绝</td><td><span class="sub-status-keep">保留进右分支 (2/9)</span></td></tr>
+                <tr class="r-keep"><td>#03 (无房③)</td><td><strong>是</strong></td><td>否</td><td>好</td><td class="tag-yes">批准</td><td><span class="sub-status-keep">保留进右分支 (3/9)</span></td></tr>
                 <tr class="r-out"><td>#04</td><td>是</td><td>是</td><td>一般</td><td>批准</td><td><span class="sub-status-out">左分支已批准 · 剔除</span></td></tr>
-                <tr class="r-keep"><td>#05 (无房④)</td><td>否</td><td>否</td><td>一般</td><td class="tag-no">拒绝</td><td><span class="sub-status-keep">红框2 · 保留进右分支</span></td></tr>
-                <tr class="r-keep"><td>#06 (无房⑤)</td><td>否</td><td>否</td><td>一般</td><td class="tag-no">拒绝</td><td><span class="sub-status-keep">红框2 · 保留进右分支</span></td></tr>
-                <tr class="r-keep"><td>#07 (无房⑥)</td><td>否</td><td>否</td><td>好</td><td class="tag-no">拒绝</td><td><span class="sub-status-keep">红框2 · 保留进右分支</span></td></tr>
+                <tr class="r-keep"><td>#05 (无房④)</td><td>否</td><td>否</td><td>一般</td><td class="tag-no">拒绝</td><td><span class="sub-status-keep">保留进右分支 (4/9)</span></td></tr>
+                <tr class="r-keep"><td>#06 (无房⑤)</td><td>否</td><td>否</td><td>一般</td><td class="tag-no">拒绝</td><td><span class="sub-status-keep">保留进右分支 (5/9)</span></td></tr>
+                <tr class="r-keep"><td>#07 (无房⑥)</td><td>否</td><td>否</td><td>好</td><td class="tag-no">拒绝</td><td><span class="sub-status-keep">保留进右分支 (6/9)</span></td></tr>
                 <tr class="r-out"><td>#08</td><td>是</td><td>是</td><td>好</td><td>批准</td><td><span class="sub-status-out">左分支已批准 · 剔除</span></td></tr>
                 <tr class="r-out"><td>#09</td><td>否</td><td>是</td><td>非常好</td><td>批准</td><td><span class="sub-status-out">左分支已批准 · 剔除</span></td></tr>
                 <tr class="r-out"><td>#10</td><td>否</td><td>是</td><td>非常好</td><td>批准</td><td><span class="sub-status-out">左分支已批准 · 剔除</span></td></tr>
                 <tr class="r-out"><td>#11</td><td>否</td><td>是</td><td>非常好</td><td>批准</td><td><span class="sub-status-out">左分支已批准 · 剔除</span></td></tr>
                 <tr class="r-out"><td>#12</td><td>否</td><td>是</td><td>好</td><td>批准</td><td><span class="sub-status-out">左分支已批准 · 剔除</span></td></tr>
-                <tr class="r-keep"><td>#13 (无房⑦)</td><td><strong>是</strong></td><td>否</td><td>好</td><td class="tag-yes">批准</td><td><span class="sub-status-keep">红框3 · 保留进右分支</span></td></tr>
-                <tr class="r-keep"><td>#14 (无房⑧)</td><td><strong>是</strong></td><td>否</td><td>非常好</td><td class="tag-yes">批准</td><td><span class="sub-status-keep">红框3 · 保留进右分支</span></td></tr>
-                <tr class="r-keep"><td>#15 (无房⑨)</td><td>否</td><td>否</td><td>一般</td><td class="tag-no">拒绝</td><td><span class="sub-status-keep">红框3 · 保留进右分支</span></td></tr>
+                <tr class="r-keep"><td>#13 (无房⑦)</td><td><strong>是</strong></td><td>否</td><td>好</td><td class="tag-yes">批准</td><td><span class="sub-status-keep">保留进右分支 (7/9)</span></td></tr>
+                <tr class="r-keep"><td>#14 (无房⑧)</td><td><strong>是</strong></td><td>否</td><td>非常好</td><td class="tag-yes">批准</td><td><span class="sub-status-keep">保留进右分支 (8/9)</span></td></tr>
+                <tr class="r-keep"><td>#15 (无房⑨)</td><td>否</td><td>否</td><td>一般</td><td class="tag-no">拒绝</td><td><span class="sub-status-keep">保留进右分支 (9/9)</span></td></tr>
               </tbody>
             </table>
           </div>
         </div>
 
-        <h3 style="margin:24px 0 12px;font-size:19.5px;font-weight:800;">把视频 <code class="ic">04:29</code> 省略的三道算式一步不落地算出来（只看上面红框里的 9 行！）：</h3>
+        <h3 style="margin:24px 0 12px;font-size:19.5px;font-weight:800;">右分支三道核心算式一步不落手算（只看上面高亮保留的 9 行！）：</h3>
 
         <!-- Step A -->
         <div class="calc-card">
@@ -787,7 +784,7 @@ table.sub-tbl { width: 100%; border-collapse: collapse; font-size: 13.5px; text-
             <h4>Step A · 先算这 9 名无房客户当前的初始基尼系数（为什么是 0.44？）</h4>
             <span class="badge">右分支基准 · Gini = 0.44</span>
           </div>
-          <p class="sec-p" style="margin-bottom:8px;">数一下红框里的 9 个人：共 <strong>3 人批准</strong>（<code class="ic">#03, #13, #14</code>），<strong>6 人拒绝</strong>（<code class="ic">#01, #02, #05, #06, #07, #15</code>），注意分母是 <strong>9</strong>：</p>
+          <p class="sec-p" style="margin-bottom:8px;">数一下高亮保留的 9 个人：共 <strong>3 人批准</strong>（<code class="ic">#03, #13, #14</code>），<strong>6 人拒绝</strong>（<code class="ic">#01, #02, #05, #06, #07, #15</code>），注意分母是 <strong>9</strong>：</p>
           <div class="calc-eq-block">
             <span class="m"><i>Gini</i>(无房9人) = 1 − (3/9)<sup>2</sup> − (6/9)<sup>2</sup> = 1 − 1/9 − 4/9 = 4/9 ≈ <strong>0.44</strong></span>
           </div>
@@ -813,10 +810,10 @@ table.sub-tbl { width: 100%; border-collapse: collapse; font-size: 13.5px; text-
         <!-- Step C -->
         <div class="calc-card">
           <div class="calc-top">
-            <h4>Step C · 在这 9 名无房客户里算 <span class="m"><i>Gini</i>(信誉) = 0.22</span>（视频省略的中间过程）</h4>
+            <h4>Step C · 在这 9 名无房客户里算 <span class="m"><i>Gini</i>(信誉) = 0.22</span>（完整拆解过程）</h4>
             <span class="badge">Gini(信誉) = 0.22 · 落选</span>
           </div>
-          <p class="sec-p" style="margin-bottom:8px;">同样<strong>只把红框里的 9 个人</strong>按「信誉」拆成三堆，逐堆数人数算基尼：</p>
+          <p class="sec-p" style="margin-bottom:8px;">同样<strong>只把保留的 9 个无房客户</strong>按「信誉」拆成三堆，逐堆数人数算基尼：</p>
           <ul class="trace-lines">
             <li><strong>无房 且 信誉 = 非常好（共 1 人：仅 #14）</strong>：<strong>1 批准，0 拒绝</strong><br>
               ⟹ <span class="m"><i>Gini</i>(非常好) = 1 − (1/1)<sup>2</sup> − (0/1)<sup>2</sup> = <strong>0</strong></span></li>
@@ -836,7 +833,7 @@ table.sub-tbl { width: 100%; border-collapse: collapse; font-size: 13.5px; text-
 
         <div class="final-tree-wrap">
           <div class="ft-head">
-            <span>Final CART Decision Tree · 最终生成的零误差决策树（04:42）</span>
+            <span>Final CART Decision Tree · 最终生成的零误差决策树</span>
             <span>Depth = 2 · Accuracy = 15 / 15 (100%)</span>
           </div>
           <svg class="ft-svg" viewBox="0 0 620 250" aria-label="最终生成的两层贷款审批决策树">
@@ -878,10 +875,10 @@ table.sub-tbl { width: 100%; border-collapse: collapse; font-size: 13.5px; text-
         </div>
       </section>
 
-      <!-- 05 视频片尾四大考点总结 -->
+      <!-- 05 四大核心考点总结 -->
       <section class="content-sec" id="sec-5">
-        <div class="sec-kicker">(05) — 04:45 ~ 05:42 · Exam Takeaways</div>
-        <h2 class="sec-h">视频片尾四大核心知识考点总结</h2>
+        <div class="sec-kicker">(05) — Exam Takeaways</div>
+        <h2 class="sec-h">延伸总结：CART 决策树四大核心考点</h2>
 
         <div class="takeaway-grid">
           <div class="tk-card">
@@ -913,9 +910,8 @@ table.sub-tbl { width: 100%; border-collapse: collapse; font-size: 13.5px; text-
   </div>
 
   <footer class="foot-nav">
-    <span>TSIEN BO ® SPACE PARTITION — VIDEO SUMMARY MONOGRAPH 05</span>
+    <span>TSIEN BO ® SPACE PARTITION — STUDY MONOGRAPH 05</span>
     <div class="foot-links">
-      <a class="pill-btn" href="https://www.bilibili.com/video/BV1ar4y137GD/" target="_blank" rel="noopener" data-cursor="BILI">观看 B 站原视频 ↗</a>
       <a class="pill-btn" href="./dt-split.html" data-cursor="PREV">← 择偶标准纯度问答</a>
       <a class="pill-btn" href="./" data-cursor="QUIZ">返回《机器学习》全书题库</a>
       <a class="pill-btn" href="../" data-cursor="HOME">返回个人主页 ↗</a>
