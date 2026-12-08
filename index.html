@@ -101,8 +101,10 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
   clip-path: circle(0% at calc(100% - 40px) 32px); transition: clip-path 0.8s var(--ease);
 }
 .mobile-menu.open { clip-path: circle(150% at calc(100% - 40px) 32px); }
-.mobile-menu a { font-size: 12vw; font-weight: 800; letter-spacing: -0.05em; line-height: 1.08; }
-.mobile-menu a em { font-size: 0.8em; }
+.mobile-menu a { font-size: clamp(32px, 10.5vw, 56px); font-weight: 800; letter-spacing: -0.05em; line-height: 1.15; display: flex; align-items: baseline; justify-content: space-between; border-bottom: 1px solid rgba(12, 12, 11, 0.14); padding: 6px 0; }
+.mobile-menu a:last-of-type { border-bottom: 0; }
+.mobile-menu a em { font-size: 0.72em; margin-left: 8px; }
+.mobile-menu a .mm-ar { width: 0.62em; height: 0.62em; flex-shrink: 0; stroke: currentColor; stroke-width: 2.2; fill: none; margin-left: auto; }
 .mobile-menu .close { position: absolute; top: 18px; right: 26px; background: none; border: 0; font: 600 12px var(--mono); letter-spacing: 0.08em; color: inherit; }
 
 /* ---------- Hero ---------- */
@@ -331,13 +333,14 @@ footer { padding: 120px 26px 26px; border-top: 1px solid var(--line); position: 
 
 <div class="mobile-menu" id="mobileMenu">
   <button class="close" id="menuClose" type="button">Close ✕</button>
-  <a href="./drive/" data-close>Drive <em>云盘↗</em></a>
-  <a href="./ml/" data-close>Quiz <em>题库↗</em></a>
-  <a href="./ml/knn.html" data-close>KD-Lab <em>演示↗</em></a>
-  <a href="./ml/kd-handcalc.html" data-close>r² Calc <em>手算↗</em></a>
-  <a href="./ml/dt-split.html" data-close>DT-Note <em>纯度↗</em></a>
-  <a href="./ml/dt-loan.html" data-close>DT-Case <em>贷款树↗</em></a>
-  <a href="#atlas" data-close>Atlas <em>图谱</em></a>
+  <a href="./drive/" data-close><span>Drive <em>云盘</em></span><svg class="mm-ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke-linecap="square"/></svg></a>
+  <a href="./ml/" data-close><span>Quiz <em>题库</em></span><svg class="mm-ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke-linecap="square"/></svg></a>
+  <a href="./ml/knn.html" data-close><span>KD-Lab <em>演示</em></span><svg class="mm-ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke-linecap="square"/></svg></a>
+  <a href="./ml/kd-handcalc.html" data-close><span>r² Calc <em>手算</em></span><svg class="mm-ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke-linecap="square"/></svg></a>
+  <a href="./ml/dt-split.html" data-close><span>DT-Note <em>纯度</em></span><svg class="mm-ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke-linecap="square"/></svg></a>
+  <a href="./ml/dt-loan.html" data-close><span>DT-Case <em>贷款树</em></span><svg class="mm-ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke-linecap="square"/></svg></a>
+  <a href="./canteen/" data-close><span>Canteen <em>食谱</em></span><svg class="mm-ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke-linecap="square"/></svg></a>
+  <a href="#atlas" data-close><span>Atlas <em>图谱</em></span><svg class="mm-ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="square"/></svg></a>
 </div>
 
 <main id="top">
@@ -540,7 +543,7 @@ footer { padding: 120px 26px 26px; border-top: 1px solid var(--line); position: 
   </div>
   <div class="foot-grid">
     <div><h4>Applications</h4><a href="./drive/">OSCA 1TB 跨端私有云盘</a><a href="./ml/">《机器学习》全书刷题题库</a><a href="./ml/knn.html">KD 树几何回溯剪枝实验室</a><a href="./ml/kd-handcalc.html">KD 树纯代数 r² 手算三步法</a><a href="./ml/dt-split.html">决策树基尼纯度分拣笔记</a><a href="./ml/dt-loan.html">小明当行长 CART 建树精解</a><a href="./canteen/">食堂轻食称重全菜品图鉴</a></div>
-    <div><h4>Elsewhere</h4><a href="https://github.com/tsienbo" target="_blank" rel="noopener">GitHub @tsienbo ↗</a><a href="#top">Back to top ↑</a></div>
+    <div><h4>Elsewhere</h4><a href="https://github.com/tsienbo" target="_blank" rel="noopener">GitHub @tsienbo →</a><a href="#top">Back to top ↑</a></div>
     <div><h4>Local time · GMT+8</h4><span id="footClock" style="font-family:var(--mono);font-size:22px;letter-spacing:-0.02em">00:00:00</span></div>
   </div>
   <div class="foot-bottom"><span>© 2026 Tsien Bo · 钱博</span><span>Pure HTML / CSS / Canvas · Zero CDN</span><span>Space Partition v4.0</span></div>

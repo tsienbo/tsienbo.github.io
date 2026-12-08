@@ -1110,7 +1110,7 @@ a.btn {
     <div class="sync-section">
       <h4>方式一：GitHub Gist 自动云同步（推荐 · 配置一次永久自动同步）</h4>
       <div style="font-size:12px;color:var(--text-muted);line-height:1.55;">
-        1. 点击打开 <a href="https://github.com/settings/tokens/new?description=ML-Quiz-Sync&scopes=gist" target="_blank" rel="noopener" style="color:var(--primary);font-weight:600;">GitHub 生成 Token 页面 ↗</a>（仅需勾选 <code>gist</code> 权限，Expiration 选 No expiration），生成后复制以 <code>ghp_</code> 开头的 Token。<br>
+        1. 点击打开 <a href="https://github.com/settings/tokens/new?description=ML-Quiz-Sync&scopes=gist" target="_blank" rel="noopener" style="color:var(--primary);font-weight:600;">GitHub 生成 Token 页面 <svg viewBox="0 0 16 16" style="width:0.95em;height:0.95em;display:inline-block;vertical-align:-0.14em;stroke:currentColor;stroke-width:1.75;fill:none" aria-hidden="true"><path d="M4.5 11.5L11.5 4.5M6 4.5h5.5V10" stroke-linecap="square"/></svg></a>（仅需勾选 <code>gist</code> 权限，Expiration 选 No expiration），生成后复制以 <code>ghp_</code> 开头的 Token。<br>
         2. 在电脑和手机网页各粘贴一次该 Token 并点「保存并立即同步」——系统会自动创建/匹配你的私有 Gist（Token 仅保存在你当前浏览器本地，绝不上传公开仓库），做题与阅读位置将在两端自动实时同步！
       </div>
       <div class="sync-field">
@@ -3108,15 +3108,15 @@ function renderQuestionCard(q, posIdx, totalLen, isBrowse) {
     <div class="lab-banner">
       <span>🧭 <strong>第8章 KD 树专题</strong>：几何空间剪枝演示 + 考场免画图 <code>r²</code> 纯代数手算三步法</span>
       <span style="display:flex;gap:6px;flex-wrap:wrap;">
-        <a class="btn lab-btn" href="./knn.html" target="_blank" rel="noopener" style="padding:3px 9px;font-size:12px;">🧭 几何可视化 ↗</a>
-        <a class="btn lab-btn" href="./kd-handcalc.html" target="_blank" rel="noopener" style="padding:3px 9px;font-size:12px;">🧮 免画图·r²手算模板 ↗</a>
+        <a class="btn lab-btn" href="./knn.html" target="_blank" rel="noopener" style="padding:3px 9px;font-size:12px;">🧭 几何可视化 <svg viewBox="0 0 16 16" style="width:0.95em;height:0.95em;display:inline-block;vertical-align:-0.14em;stroke:currentColor;stroke-width:1.75;fill:none" aria-hidden="true"><path d="M4.5 11.5L11.5 4.5M6 4.5h5.5V10" stroke-linecap="square"/></svg></a>
+        <a class="btn lab-btn" href="./kd-handcalc.html" target="_blank" rel="noopener" style="padding:3px 9px;font-size:12px;">🧮 免画图·r²手算模板 <svg viewBox="0 0 16 16" style="width:0.95em;height:0.95em;display:inline-block;vertical-align:-0.14em;stroke:currentColor;stroke-width:1.75;fill:none" aria-hidden="true"><path d="M4.5 11.5L11.5 4.5M6 4.5h5.5V10" stroke-linecap="square"/></svg></a>
       </span>
     </div>` : (q.chapter === "ch9" ? `
     <div class="lab-banner">
       <span>🌳 <strong>第9章 决策树专题</strong>：小明当行长 15 份贷款 CART 建树全流程 + 择偶标准「纯度电子秤」基尼手算</span>
       <span style="display:flex;gap:6px;flex-wrap:wrap;">
-        <a class="btn lab-btn" href="./dt-loan.html" target="_blank" rel="noopener" style="padding:3px 9px;font-size:12px;">🏦 小明当行长·贷款建树精解 ↗</a>
-        <a class="btn lab-btn" href="./dt-split.html" target="_blank" rel="noopener" style="padding:3px 9px;font-size:12px;">🌳 择偶标准·基尼纯度笔记 ↗</a>
+        <a class="btn lab-btn" href="./dt-loan.html" target="_blank" rel="noopener" style="padding:3px 9px;font-size:12px;">🏦 小明当行长·贷款建树精解 <svg viewBox="0 0 16 16" style="width:0.95em;height:0.95em;display:inline-block;vertical-align:-0.14em;stroke:currentColor;stroke-width:1.75;fill:none" aria-hidden="true"><path d="M4.5 11.5L11.5 4.5M6 4.5h5.5V10" stroke-linecap="square"/></svg></a>
+        <a class="btn lab-btn" href="./dt-split.html" target="_blank" rel="noopener" style="padding:3px 9px;font-size:12px;">🌳 择偶标准·基尼纯度笔记 <svg viewBox="0 0 16 16" style="width:0.95em;height:0.95em;display:inline-block;vertical-align:-0.14em;stroke:currentColor;stroke-width:1.75;fill:none" aria-hidden="true"><path d="M4.5 11.5L11.5 4.5M6 4.5h5.5V10" stroke-linecap="square"/></svg></a>
       </span>
     </div>` : "")) : "";
 
@@ -3187,8 +3187,8 @@ function renderAll() {
     const ch8BrowseBanner = state.chapter === "ch8" ? `<div class="lab-banner" style="margin-bottom:12px;">
       <span>🧭 <strong>第8章 KD 树专题</strong>：几何空间剪枝演示 + 考场免画图 <code>r²</code> 纯代数手算三步法</span>
       <span style="display:flex;gap:6px;flex-wrap:wrap;">
-        <a class="btn lab-btn" href="./knn.html" target="_blank" rel="noopener" style="padding:3px 9px;font-size:12px;">🧭 几何可视化 ↗</a>
-        <a class="btn lab-btn" href="./kd-handcalc.html" target="_blank" rel="noopener" style="padding:3px 9px;font-size:12px;">🧮 免画图·r²手算模板 ↗</a>
+        <a class="btn lab-btn" href="./knn.html" target="_blank" rel="noopener" style="padding:3px 9px;font-size:12px;">🧭 几何可视化 <svg viewBox="0 0 16 16" style="width:0.95em;height:0.95em;display:inline-block;vertical-align:-0.14em;stroke:currentColor;stroke-width:1.75;fill:none" aria-hidden="true"><path d="M4.5 11.5L11.5 4.5M6 4.5h5.5V10" stroke-linecap="square"/></svg></a>
+        <a class="btn lab-btn" href="./kd-handcalc.html" target="_blank" rel="noopener" style="padding:3px 9px;font-size:12px;">🧮 免画图·r²手算模板 <svg viewBox="0 0 16 16" style="width:0.95em;height:0.95em;display:inline-block;vertical-align:-0.14em;stroke:currentColor;stroke-width:1.75;fill:none" aria-hidden="true"><path d="M4.5 11.5L11.5 4.5M6 4.5h5.5V10" stroke-linecap="square"/></svg></a>
       </span>
     </div>` : "";
     mainArea.innerHTML = ch8BrowseBanner + `<div class="browse-list">` + list.map((q, i) => renderQuestionCard(q, i, list.length, true)).join("") + `</div>`;
