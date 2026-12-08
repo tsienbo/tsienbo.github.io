@@ -348,6 +348,8 @@ a { color: inherit; text-decoration: none; }
         <span class="storage-stat" id="folderStat"></span>
       </div>
       <div class="toolbar-right">
+        <button class="btn lime" id="btnBatchZip" type="button" style="display:none;padding:4px 10px;font-size:11.5px;" title="将勾选的文件在本地内存直接打包为一个 .zip 一键保存（免弹窗、iPhone/PC通用）">📦 打包下载 (<span id="selCountZip">0</span>)</button>
+        <button class="btn" id="btnBatchDownload" type="button" style="display:none;padding:4px 9px;font-size:11.5px;" title="逐个保存所有勾选的原文件">↓ 逐个下载</button>
         <button class="btn danger" id="btnBatchDelete" type="button" style="display:none;padding:4px 8px;font-size:11.5px;">🗑️ (<span id="selCount">0</span>)</button>
         <input type="text" class="search-inp" id="searchInput" placeholder="🔍 搜索..." />
       </div>
@@ -1126,9 +1128,239 @@ a { color: inherit; text-decoration: none; }
   function updateSelectionUI() {
     const cnt = selectedKeys.size;
     $("selCount").textContent = cnt;
+    $("selCountZip").textContent = cnt;
+    $("btnBatchZip").style.display = cnt > 0 ? "inline-flex" : "none";
+    $("btnBatchDownload").style.display = cnt > 1 ? "inline-flex" : "none";
     $("btnBatchDelete").style.display = cnt > 0 ? "inline-flex" : "none";
-    $("chkAll").checked = cnt > 0 && cnt === items.filter(x => x.type === "file").length;
+    const fileCount = items.filter(x => x.type === "file").length;
+    $("chkAll").checked = cnt > 0 && cnt === fileCount;
   }
+
+  /* =========================================================================
+   * Pure-JS Zero-CDN Streaming ZIP Builder (STORE mode, UTF-8, CRC32)
+   * Packs selected photos/files into a single .zip in memory for 1-click save!
+   * ========================================================================= */
+  const CRC32_TABLE = (() => {
+    const t = new Uint32Array(256);
+    for (let i = 0; i < 256; i++) {
+      let c = i;
+      for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+      t[i] = c >>> 0;
+    }
+    return t;
+  })();
+
+  function crc32Bytes(u8) {
+    let crc = 0xFFFFFFFF;
+    for (let i = 0; i < u8.length; i++) {
+      crc = CRC32_TABLE[(crc ^ u8[i]) & 0xFF] ^ (crc >>> 8);
+    }
+    return (crc ^ 0xFFFFFFFF) >>> 0;
+  }
+
+  function buildZipBlob(entries) {
+    // entries: [{ name: string, data: Uint8Array, date: Date }]
+    const localParts = [];
+    const centralParts = [];
+    let offset = 0;
+
+    for (const ent of entries) {
+      const nameBytes = enc.encode(ent.name);
+      const data = ent.data;
+      const crc = crc32Bytes(data);
+      const d = ent.date instanceof Date && !Number.isNaN(ent.date.getTime()) ? ent.date : new Date();
+      const dosTime = ((d.getHours() & 0x1F) << 11) | ((d.getMinutes() & 0x3F) << 5) | ((d.getSeconds() >> 1) & 0x1F);
+      const dosDate = (((Math.max(1980, d.getFullYear()) - 1980) & 0x7F) << 9) | (((d.getMonth() + 1) & 0x0F) << 5) | (d.getDate() & 0x1F);
+
+      // Local file header (30 bytes + name)
+      const lh = new ArrayBuffer(30 + nameBytes.length);
+      const lv = new DataView(lh);
+      lv.setUint32(0, 0x04034b50, true);
+      lv.setUint16(4, 20, true);      // version needed
+      lv.setUint16(6, 0x0800, true);  // UTF-8 flag (bit 11)
+      lv.setUint16(8, 0, true);       // compression: 0 = STORE (instant, lossless, zero CPU lag for JPEGs/MP4s/ZIPs)
+      lv.setUint16(10, dosTime, true);
+      lv.setUint16(12, dosDate, true);
+      lv.setUint32(14, crc, true);
+      lv.setUint32(18, data.byteLength, true);
+      lv.setUint32(22, data.byteLength, true);
+      lv.setUint16(26, nameBytes.length, true);
+      lv.setUint16(28, 0, true);
+      new Uint8Array(lh, 30).set(nameBytes);
+
+      // Central directory header (46 bytes + name)
+      const ch = new ArrayBuffer(46 + nameBytes.length);
+      const cv = new DataView(ch);
+      cv.setUint32(0, 0x02014b50, true);
+      cv.setUint16(4, 20, true);
+      cv.setUint16(6, 20, true);
+      cv.setUint16(8, 0x0800, true);
+      cv.setUint16(10, 0, true);
+      cv.setUint16(12, dosTime, true);
+      cv.setUint16(14, dosDate, true);
+      cv.setUint32(16, crc, true);
+      cv.setUint32(20, data.byteLength, true);
+      cv.setUint32(24, data.byteLength, true);
+      cv.setUint16(28, nameBytes.length, true);
+      cv.setUint16(30, 0, true);
+      cv.setUint16(32, 0, true);
+      cv.setUint16(34, 0, true);
+      cv.setUint16(36, 0, true);
+      cv.setUint32(38, 0, true);
+      cv.setUint32(42, offset, true);
+      new Uint8Array(ch, 46).set(nameBytes);
+
+      localParts.push(lh, data);
+      centralParts.push(ch);
+      offset += lh.byteLength + data.byteLength;
+    }
+
+    const centralSize = centralParts.reduce((s, p) => s + p.byteLength, 0);
+    const eocd = new ArrayBuffer(22);
+    const ev = new DataView(eocd);
+    ev.setUint32(0, 0x06054b50, true);
+    ev.setUint16(4, 0, true);
+    ev.setUint16(6, 0, true);
+    ev.setUint16(8, entries.length, true);
+    ev.setUint16(10, entries.length, true);
+    ev.setUint32(12, centralSize, true);
+    ev.setUint32(16, offset, true);
+    ev.setUint16(20, 0, true);
+
+    return new Blob([...localParts, ...centralParts, eocd], { type: "application/zip" });
+  }
+
+  async function fetchObjectUint8(key, onChunkBytes) {
+    const signed = await signS3Request("GET", key);
+    const res = await fetch(signed.url, { method: "GET", headers: signed.headers });
+    if (!res.ok) {
+      const errTxt = await res.text().catch(() => "");
+      const m = errTxt.match(/<Message>([\s\S]*?)<\/Message>/);
+      throw new Error(m ? m[1] : `HTTP ${res.status}`);
+    }
+    if (res.body && res.body.getReader) {
+      const reader = res.body.getReader();
+      const chunks = [];
+      let len = 0;
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        chunks.push(value);
+        len += value.byteLength;
+        if (onChunkBytes) onChunkBytes(value.byteLength);
+      }
+      const out = new Uint8Array(len);
+      let pos = 0;
+      for (const c of chunks) { out.set(c, pos); pos += c.byteLength; }
+      return out;
+    }
+    const buf = await res.arrayBuffer();
+    if (onChunkBytes) onChunkBytes(buf.byteLength);
+    return new Uint8Array(buf);
+  }
+
+  $("btnBatchZip").onclick = async () => {
+    if (!selectedKeys.size) return;
+    const targets = items.filter(x => x.type === "file" && selectedKeys.has(x.key));
+    if (!targets.length) return;
+    if (targets.length === 1) {
+      await forceDownloadObject(targets[0].key, targets[0].name, $("btnBatchZip"));
+      return;
+    }
+
+    const totalBytes = targets.reduce((s, f) => s + (f.size || 0), 0);
+    if (totalBytes > 700 * 1024 * 1024) {
+      if (!confirm(`共勾选 ${targets.length} 个文件（${fmtSize(totalBytes)}），浏览器内存打包较大文件可能占较多内存，确定继续打包下载吗？（也可点旁边「↓ 逐个下载」）`)) return;
+    }
+
+    const btn = $("btnBatchZip");
+    const origHtml = btn.innerHTML;
+    btn.disabled = true;
+    $("btnBatchDownload").disabled = true;
+
+    let loadedBytes = 0;
+    let doneFiles = 0;
+    const updateZipBtn = () => {
+      const pct = totalBytes > 0 ? Math.min(99, Math.round((loadedBytes / totalBytes) * 100)) : Math.round((doneFiles / targets.length) * 100);
+      btn.textContent = `📦 拉取中 ${doneFiles}/${targets.length} (${pct}%)`;
+    };
+    updateZipBtn();
+    toast(`正在并发拉取 ${targets.length} 个文件并打包 ZIP...`, 4000);
+
+    try {
+      const results = new Array(targets.length);
+      const CONCURRENCY = 4;
+      let idx = 0;
+      const usedNames = new Set();
+
+      const workers = Array.from({ length: Math.min(CONCURRENCY, targets.length) }, async () => {
+        while (idx < targets.length) {
+          const myIdx = idx++;
+          const item = targets[myIdx];
+          const u8 = await fetchObjectUint8(item.key, delta => {
+            loadedBytes += delta;
+            updateZipBtn();
+          });
+          doneFiles++;
+          updateZipBtn();
+          let fname = item.name || item.key.split("/").pop() || `file_${myIdx + 1}`;
+          if (usedNames.has(fname)) {
+            const dot = fname.lastIndexOf(".");
+            fname = dot > 0 ? `${fname.slice(0, dot)}_${myIdx + 1}${fname.slice(dot)}` : `${fname}_${myIdx + 1}`;
+          }
+          usedNames.add(fname);
+          results[myIdx] = { name: fname, data: u8, date: item.date ? new Date(item.date) : new Date() };
+        }
+      });
+      await Promise.all(workers);
+
+      btn.textContent = "📦 正在封装 ZIP...";
+      const zipBlob = buildZipBlob(results);
+      const now = new Date();
+      const pad = n => String(n).padStart(2, "0");
+      const folderTag = (currentPrefix.replace(/\/+$/, "").split("/").pop() || cfg.bucket || "drive");
+      const zipName = `${folderTag}_${targets.length}files_${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}_${pad(now.getHours())}${pad(now.getMinutes())}.zip`;
+
+      const blobUrl = URL.createObjectURL(zipBlob);
+      const a = document.createElement("a");
+      a.style.display = "none";
+      a.href = blobUrl;
+      a.download = zipName;
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => { a.remove(); URL.revokeObjectURL(blobUrl); }, 20000);
+      toast(`✓ 已一键打包下载 ${targets.length} 个文件 (${fmtSize(zipBlob.size)})！`, 3600);
+    } catch (e) {
+      alert("批量打包下载失败：" + e.message);
+    } finally {
+      btn.disabled = false;
+      $("btnBatchDownload").disabled = false;
+      btn.innerHTML = origHtml;
+      updateSelectionUI();
+    }
+  };
+
+  $("btnBatchDownload").onclick = async () => {
+    if (!selectedKeys.size) return;
+    const targets = items.filter(x => x.type === "file" && selectedKeys.has(x.key));
+    if (!targets.length) return;
+    const btn = $("btnBatchDownload");
+    const orig = btn.textContent;
+    btn.disabled = true;
+    $("btnBatchZip").disabled = true;
+    try {
+      for (let i = 0; i < targets.length; i++) {
+        btn.textContent = `↓ (${i + 1}/${targets.length})`;
+        await forceDownloadObject(targets[i].key, targets[i].name);
+        await new Promise(r => setTimeout(r, 260));
+      }
+      toast(`✓ 已逐个保存全部 ${targets.length} 个文件！`);
+    } finally {
+      btn.disabled = false;
+      $("btnBatchZip").disabled = false;
+      btn.textContent = orig;
+    }
+  };
 
   $("chkAll").onchange = e => {
     selectedKeys.clear();
