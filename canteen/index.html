@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<title>食堂 1.67元/两 轻食称重全菜品图鉴与午餐测评 — TSIEN BO · Space Partition</title>
-<meta name="description" content="食堂 1.67 元/两称重轻食专窗 39 道单品 24MP 原图高清特写图鉴、称重性价比红黑榜与 21.5 元训练午餐营养解剖。" />
+<title>食堂 1.67元/两 轻食称重全菜品与酱料图鉴 (51品更新版) — TSIEN BO · Space Partition</title>
+<meta name="description" content="食堂 1.67 元/两称重轻食专窗 51 道单品与自助酱料高清特写图鉴、官方台牌热量核对、称重性价比红黑榜与训练午餐营养解剖。" />
 <meta name="theme-color" content="#0c0c0b" />
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c0c0b'/%3E%3Ccircle cx='32' cy='32' r='18' stroke='%23d4ff3a' stroke-width='4' fill='none'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%23d4ff3a'/%3E%3C/svg%3E" />
 <style>
@@ -25,7 +25,6 @@
   --warn-bg: #f59e0b;
   --warn-fg: #111110;
   --sans: "Helvetica Neue", "Inter", "Segoe UI", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
-  --serif: "Times New Roman", "Songti SC", "STSong", Georgia, serif;
   --mono: ui-monospace, "SFMono-Regular", "JetBrains Mono", Menlo, Consolas, monospace;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -87,7 +86,6 @@ a { color: inherit; text-decoration: none; }
 }
 .pill-btn:hover { background: #d4ff3a; border-color: #d4ff3a; color: #0c0c0b; }
 
-/* Container */
 .page { max-width: 1440px; margin: 0 auto; padding: 40px 28px 100px; }
 
 /* Masthead */
@@ -103,6 +101,10 @@ a { color: inherit; text-decoration: none; }
 .tag-price {
   background: #15803d; color: #ffffff;
   font-weight: 800; font-size: 15px; padding: 6px 14px; border-radius: 999px; letter-spacing: 0.02em;
+}
+.tag-new {
+  background: #7c3aed; color: #ffffff;
+  font-weight: 800; font-size: 14px; padding: 5px 12px; border-radius: 999px;
 }
 .tag-meta { font-family: var(--mono); font-size: 14px; color: var(--mut); }
 .hero-title { margin: 0; font-size: clamp(26px, 3.2vw, 40px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.2; }
@@ -143,7 +145,66 @@ a { color: inherit; text-decoration: none; }
 .tab-panel { display: block; }
 .tab-panel.hidden { display: none; }
 
-/* Tab 1: Meal Audit */
+/* Tab 2: Filter & Search & Dish Cards */
+.filter-bar {
+  background: var(--bg-2); border: 1px solid var(--line);
+  border-radius: 18px; padding: 18px 22px;
+  display: flex; flex-direction: column; gap: 14px;
+  margin-bottom: 24px;
+}
+.filter-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
+.cat-group { display: flex; flex-wrap: wrap; gap: 9px; }
+.cat-btn {
+  border: 1px solid var(--line-strong); background: var(--bg-3); color: var(--fg);
+  font-family: var(--sans); font-size: 15.5px; font-weight: 700;
+  padding: 9px 16px; border-radius: 12px; cursor: pointer; transition: all 0.18s;
+}
+.cat-btn:hover { border-color: var(--fg); }
+.cat-btn.active { background: #2563eb; border-color: #2563eb; color: #ffffff; }
+
+.filter-bottom { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+.search-box {
+  padding: 9px 14px; border-radius: 10px; border: 1px solid var(--line-strong);
+  background: var(--bg-3); color: var(--fg); font-family: inherit; font-size: 15.5px; width: 280px; max-width: 100%;
+}
+.search-box:focus { outline: none; border-color: #2563eb; }
+
+.legend-group { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 15px; }
+.badge {
+  display: inline-flex; align-items: center;
+  padding: 5px 12px; border-radius: 8px;
+  font-size: 14.5px; font-weight: 800; letter-spacing: 0.01em; line-height: 1.25;
+}
+.badge-top { background: var(--top-bg); color: var(--top-fg); }
+.badge-good { background: var(--good-bg); color: var(--good-fg); }
+.badge-warn { background: var(--warn-bg); color: var(--warn-fg); }
+.badge-new {
+  background: #7c3aed; color: #ffffff;
+  padding: 3px 8px; border-radius: 6px; font-size: 12px; font-weight: 800; margin-left: 6px; vertical-align: middle;
+}
+
+.dish-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.dish-card {
+  background: var(--bg-2); border: 1px solid var(--line);
+  border-radius: 20px; overflow: hidden; display: flex; flex-direction: column;
+  transition: transform 0.2s, border-color 0.2s;
+}
+.dish-card:hover { transform: translateY(-3px); border-color: var(--line-strong); }
+.dish-top { display: flex; align-items: center; gap: 18px; padding: 20px; }
+.dish-thumb {
+  width: 132px; height: 132px; border-radius: 14px;
+  object-fit: cover; flex-shrink: 0; border: 1px solid var(--line-strong);
+  cursor: zoom-in;
+}
+.dish-meta { min-width: 0; flex: 1; }
+.dish-name { margin: 10px 0 4px; font-size: 21.5px; font-weight: 800; line-height: 1.28; color: var(--fg); }
+.dish-pos { font-family: var(--mono); font-size: 13.5px; color: var(--mut); }
+.dish-desc {
+  padding: 16px 20px 22px; border-top: 1px solid var(--line);
+  font-size: 17px; color: var(--mut); line-height: 1.68; flex: 1;
+}
+
+/* Tab 2: Meal Audit */
 .meal-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-bottom: 26px; }
 .meal-card {
   background: var(--bg-2); border: 1px solid var(--line);
@@ -180,66 +241,14 @@ a { color: inherit; text-decoration: none; }
 .tweak-desc { font-size: 16.5px; color: var(--mut); line-height: 1.65; }
 .tweak-desc strong { color: var(--fg); }
 
-/* Tab 2: Filter & Dish Cards */
-.filter-bar {
-  background: var(--bg-2); border: 1px solid var(--line);
-  border-radius: 18px; padding: 18px 22px;
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
-  margin-bottom: 24px;
-}
-.cat-group { display: flex; flex-wrap: wrap; gap: 10px; }
-.cat-btn {
-  border: 1px solid var(--line-strong); background: var(--bg-3); color: var(--fg);
-  font-family: var(--sans); font-size: 16px; font-weight: 700;
-  padding: 10px 18px; border-radius: 12px; cursor: pointer; transition: all 0.18s;
-}
-.cat-btn:hover { border-color: var(--fg); }
-.cat-btn.active { background: #2563eb; border-color: #2563eb; color: #ffffff; }
-
-.legend-group { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 15px; }
-.badge {
-  display: inline-flex; align-items: center;
-  padding: 6px 13px; border-radius: 9px;
-  font-size: 15px; font-weight: 800; letter-spacing: 0.01em; line-height: 1.2;
-}
-.badge-top { background: var(--top-bg); color: var(--top-fg); }
-.badge-good { background: var(--good-bg); color: var(--good-fg); }
-.badge-warn { background: var(--warn-bg); color: var(--warn-fg); }
-
-.dish-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
-.dish-card {
-  background: var(--bg-2); border: 1px solid var(--line);
-  border-radius: 20px; overflow: hidden; display: flex; flex-direction: column;
-  transition: transform 0.2s, border-color 0.2s;
-}
-.dish-card:hover { transform: translateY(-3px); border-color: var(--line-strong); }
-.dish-top { display: flex; align-items: center; gap: 18px; padding: 20px; }
-.dish-thumb {
-  width: 132px; height: 132px; border-radius: 14px;
-  object-fit: cover; flex-shrink: 0; border: 1px solid var(--line-strong);
-  cursor: zoom-in;
-}
-.dish-meta { min-width: 0; flex: 1; }
-.dish-name { margin: 10px 0 4px; font-size: 22px; font-weight: 800; line-height: 1.28; color: var(--fg); }
-.dish-pos { font-family: var(--mono); font-size: 14px; color: var(--mut); }
-.dish-desc {
-  padding: 16px 20px 22px; border-top: 1px solid var(--line);
-  font-size: 17px; color: var(--mut); line-height: 1.68; flex: 1;
-}
-
 /* Tab 3: Full Counter Photos */
 .bar-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
 .bar-card { background: var(--bg-2); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; }
 .bar-card img { width: 100%; height: 420px; object-fit: cover; display: block; border-bottom: 1px solid var(--line); cursor: zoom-in; }
 .bar-body { padding: 22px 24px; }
 .bar-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
-.bar-head h3 { margin: 0; font-size: 22px; font-weight: 800; }
-.orig-link {
-  font-family: var(--mono); font-size: 13px; font-weight: 700;
-  padding: 5px 12px; border-radius: 8px; border: 1px solid var(--line-strong);
-  background: var(--bg-3); color: var(--fg); transition: all 0.18s;
-}
-.orig-link:hover { background: #d4ff3a; border-color: #d4ff3a; color: #0c0c0b; }
+.bar-head h3 { margin: 0; font-size: 21px; font-weight: 800; }
+.bar-date { font-family: var(--mono); font-size: 12.5px; font-weight: 700; padding: 4px 10px; border-radius: 99px; background: var(--bg-3); border: 1px solid var(--line); color: var(--mut); }
 .bar-map {
   margin: 0; padding: 16px 18px; border-radius: 14px;
   background: var(--bg-3); border: 1px solid var(--line);
@@ -247,18 +256,14 @@ a { color: inherit; text-decoration: none; }
   white-space: pre-wrap; line-height: 1.75;
 }
 
-/* Lightbox modal for clicking any image to inspect 24MP / 1200px ultra-HD */
+/* Lightbox modal */
 .lightbox {
   position: fixed; inset: 0; z-index: 120; background: rgba(0, 0, 0, 0.90);
   display: none; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 24px; cursor: zoom-out;
 }
 .lightbox.open { display: flex; }
-.lightbox img { max-width: 94vw; max-height: 83vh; border-radius: 14px; box-shadow: 0 20px 60px rgba(0,0,0,0.65); }
-.lb-bar { display: flex; align-items: center; gap: 12px; color: #efeee8; font-family: var(--mono); font-size: 13px; }
-.lb-btn {
-  padding: 6px 14px; border-radius: 999px; background: #d4ff3a; color: #0c0c0b;
-  font-weight: 700; text-decoration: none;
-}
+.lightbox img { max-width: 94vw; max-height: 84vh; border-radius: 14px; box-shadow: 0 20px 60px rgba(0,0,0,0.65); }
+.lb-bar { display: flex; align-items: center; gap: 12px; color: #efeee8; font-family: var(--mono); font-size: 14px; }
 
 /* Footer */
 .foot-nav {
@@ -288,7 +293,7 @@ a { color: inherit; text-decoration: none; }
 <div class="read-bar"><i id="readProgress"></i></div>
 
 <header class="nav">
-  <a href="../" class="logo">TB<sup>®</sup> <span class="logo-sep">/</span> <span class="logo-sub">CANTEEN NUTRITION GUIDE · 24MP HD</span></a>
+  <a href="../" class="logo">TB<sup>®</sup> <span class="logo-sep">/</span> <span class="logo-sub">CANTEEN NUTRITION ATLAS · 51 ITEMS</span></a>
   <div class="nav-right">
     <button class="pill-btn" id="btnPaper" type="button">切换浅色 / 深色</button>
     <a class="pill-btn" href="../">← 返回主页</a>
@@ -300,82 +305,139 @@ a { color: inherit; text-decoration: none; }
     <div>
       <div class="hero-tags">
         <span class="tag-price">1.67 元 / 两 (50g) 称重轻食专窗</span>
-        <span class="tag-meta">已换装 5712×4284 (2400万像素) 原版无损画质 · 点击任意图片查看超清原图</span>
+        <span class="tag-new">12月9日新更：新增奥尔良鸡腿排、铁棍山药、烧椒酱及全部 6 款挤瓶酱料</span>
       </div>
-      <h1 class="hero-title">今日 21.5 元午餐解剖 &amp; 档口全菜品图文红黑榜</h1>
-      <p class="hero-sub">专为「每日 60 分钟 Plan A（引体向上突破 + 20min Zone 2 + 10min 高强度冲刺）」定制的高性价比夹菜攻略</p>
+      <h1 class="hero-title">食堂轻食档口 51 品超清图鉴 &amp; 称重红黑榜</h1>
+      <p class="hero-sub">已根据台沿官方热量牌核对正名（椒麻鸡丝、贡菜脆条、黑椒意面等） · 点击任意图片可全屏高清放大</p>
     </div>
     <div class="score-box">
-      <div class="score-label">今日午餐综合评分</div>
-      <div class="score-val">92 / 100</div>
+      <div class="score-label">已收录菜品与酱料</div>
+      <div class="score-val">51 品</div>
     </div>
   </section>
 
   <!-- Main Tabs -->
   <div class="tabs-bar">
-    <button type="button" data-tab="catalog" class="tab-btn active">1. 档口 39 道菜品超清图鉴（带称重红黑榜）</button>
-    <button type="button" data-tab="audit" class="tab-btn">2. 今日 21.5 元午餐实拍解剖与改进</button>
-    <button type="button" data-tab="fullbars" class="tab-btn">3. 6 张档口 24MP 原图位置对照</button>
+    <button type="button" data-tab="catalog" class="tab-btn active">1. 档口 51 品超清图鉴（含今日新菜 + 酱料区）</button>
+    <button type="button" data-tab="sauce_tip" class="tab-btn">2. 自助挤瓶酱料避坑指南（免费浇汁怎么选）</button>
+    <button type="button" data-tab="audit" class="tab-btn">3. 21.5 元训练午餐解剖与改进</button>
+    <button type="button" data-tab="fullbars" class="tab-btn">4. 15 张档口全景与微距对照图</button>
   </div>
 
   <!-- TAB 1: CATALOG -->
   <section id="panel-catalog" class="tab-panel">
     <div class="filter-bar">
-      <div class="cat-group" id="catFilters">
-        <button type="button" data-cat="all" class="cat-btn active">全部菜品 (39)</button>
-        <button type="button" data-cat="protein" class="cat-btn">🥩 肉蛋豆蛋白区 (10)</button>
-        <button type="button" data-cat="green" class="cat-btn">🥬 绿叶与十字花科 (9)</button>
-        <button type="button" data-cat="veg" class="cat-btn">🍄 菌藻与彩蔬区 (11)</button>
-        <button type="button" data-cat="carb" class="cat-btn">🍠 碳水主食与沙拉泥 (9)</button>
+      <div class="filter-top">
+        <div class="cat-group" id="catFilters">
+          <button type="button" data-cat="all" class="cat-btn active">全部收录 (51)</button>
+          <button type="button" data-cat="new1209" class="cat-btn">✨ 12.09 新上与正名 (15)</button>
+          <button type="button" data-cat="protein" class="cat-btn">🥩 肉蛋蛋白区 (11)</button>
+          <button type="button" data-cat="green" class="cat-btn">🥬 绿叶与十字花科 (9)</button>
+          <button type="button" data-cat="veg" class="cat-btn">🍄 菌藻与脆爽彩蔬 (12)</button>
+          <button type="button" data-cat="carb" class="cat-btn">🍠 粗粮主食与意面 (12)</button>
+          <button type="button" data-cat="sauce" class="cat-btn">🫙 自助酱料区 (7)</button>
+        </div>
       </div>
-      <div class="legend-group">
-        <span class="badge badge-top">★ 必夹王牌</span>
-        <span class="badge badge-good">● 推荐轮换</span>
-        <span class="badge badge-warn">▲ 少夹 / 压秤刺客</span>
+      <div class="filter-bottom">
+        <input type="text" id="dishSearch" class="search-box" placeholder="🔍 搜菜名 / 营养关键词（如：鸡腿、山药、油醋、维C）..." />
+        <div class="legend-group">
+          <span class="badge badge-top">★ 必夹王牌</span>
+          <span class="badge badge-good">● 推荐轮换</span>
+          <span class="badge badge-warn">▲ 少夹 / 热量刺客</span>
+        </div>
       </div>
     </div>
 
     <div id="dishGrid" class="dish-grid"></div>
   </section>
 
-  <!-- TAB 2: TODAY'S LUNCH AUDIT -->
+  <!-- TAB 2: SAUCE STRATEGY -->
+  <section id="panel-sauce_tip" class="tab-panel hidden">
+    <div class="audit-two">
+      <div class="panel-card">
+        <h2>为什么轻食酱料是最大的“隐形热量分水岭”？</h2>
+        <p class="note-p" style="margin-bottom:16px">
+          今天你拍的后三张酱料台太关键了！很多同学盘子里夹的都是水煮菜和鸡胸肉，结果最后拿起白色挤瓶往上一淋<strong>三圈沙拉酱（约 35–40g）</strong>，瞬间多吃进去 <strong>220–260 kcal 纯植物油</strong>（相当于白跑了 3.5 公里）！而且高油脂酱料会显著延缓胃排空，加重你<strong>餐后胃酸反流</strong>的感觉。
+        </p>
+        <div class="tweak-list">
+          <div class="tweak-item good">
+            <div class="tweak-title">★ 第一梯队（放心淋，清爽零负担）：0脂油醋汁 &amp; 鲜剁烧椒酱</div>
+            <div class="tweak-desc"><strong>0脂油醋汁</strong>（约 15–25 kcal/勺）浇在菠菜、生菜、紫甘蓝、木耳上极度清爽开胃；旁边铁格里的<strong>鲜剁青红烧椒酱</strong>（如果是称重后免费自取，或仅挑半勺提味）纯鲜椒无奶油，拌鸡胸肉和紫米饭简直神仙下饭！（注：若胃酸反流当天，辣椒适量别过猛）。</div>
+          </div>
+          <div class="tweak-item">
+            <div class="tweak-title">● 第二梯队（适度挤 1 小条提味极佳）：黑椒酱 &amp; 韩式拌饭酱</div>
+            <div class="tweak-desc">这两种都是<strong>水基淀粉勾芡酱（低脂肪！）</strong>，热量只有蛋黄沙拉酱的 <strong>1/4</strong>（约 100–130 kcal/100g）。吃原味鸡胸肉觉得柴时，挤一小条<strong>黑椒酱</strong>在肉上，美味又完全不破功！</div>
+          </div>
+          <div class="tweak-item warn">
+            <div class="tweak-title">▲ 第三梯队（高油乳化酱，只点缀几滴或绕行）：焙煎芝麻 / 青芥末 / 墨西哥沙拉酱</div>
+            <div class="tweak-desc">凡是名字带<strong>「××沙拉酱」</strong>且呈乳白/乳黄色浓稠状的（焙煎芝麻、青芥末风味、墨西哥风味），基底都是<strong>大豆油 + 蛋黄液乳化（每 100g 高达 500–650 kcal，脂肪占 55%+）</strong>！哪怕味道很香，最多只挤指甲盖大小蘸一下，千万别满碗画网格淋！</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <h2>台沿官方热量牌破案实录（12月9日微距核对）</h2>
+        <p class="note-p" style="margin-bottom:16px">从你今天拍的高清微距底部边缘，读出了食堂官方贴的每 100g 热量标签，昨天拿不准的几道菜全部真相大白：</p>
+        <div class="tweak-list">
+          <div class="tweak-item good">
+            <div class="tweak-title">1. 「椒麻鸡丝 160 kcal」 &amp; 「鸡肉丸 150 kcal」</div>
+            <div class="tweak-desc">胡萝卜鸡丝官方名叫<strong>椒麻鸡丝（160 kcal/100g）</strong>；昨天担心是肥猪肉炸丸子的深褐色丸子，台牌写明是<strong>鸡肉丸（150 kcal/100g）</strong>，热量比想象中干净得多，偶尔夹一颗换口味完全没问题！</div>
+          </div>
+          <div class="tweak-item good">
+            <div class="tweak-title">2. 「凉拌金针菇 45 kcal」 &amp; 「西生菜 16 kcal / 娃娃菜 18 kcal / 小柿子 25 kcal」</div>
+            <div class="tweak-desc">昨天以为掺了豆腐丝的那格，今天微距放大看清是纯<strong>脆爽金针菇（45 kcal/100g）</strong>；小番茄官方叫<strong>小柿子（25 kcal）</strong>。</div>
+          </div>
+          <div class="tweak-item">
+            <div class="tweak-title">3. 绿油油的长条脆菜 = 「爽脆贡菜（苔干/山蜇菜）」！</div>
+            <div class="tweak-desc">昨天远看像虎皮青椒条的那格，今天微距一看纹理（图 9 正中），原来是火锅/轻食界超火的<strong>脆贡菜条</strong>！咬起来嘎嘣脆、膳食纤维极高且几乎零热量，汤汁沥一下夹几根口感无敌！</div>
+          </div>
+          <div class="tweak-item warn">
+            <div class="tweak-title">4. 「黑椒意面 150 kcal / 番茄意面 150 kcal」 &amp; 「金枪鱼饭团 / 鳗鱼饭团 160 kcal」</div>
+            <div class="tweak-desc">昨天粗圆条那格确认为<strong>黑椒意面</strong>（今天还新上了<strong>黑椒通心粉</strong>与<strong>番茄通心粉</strong>），你有大碗紫米饭就不用重复夹意面啦。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: LUNCH AUDIT -->
   <section id="panel-audit" class="tab-panel hidden">
     <div class="meal-grid">
       <article class="meal-card">
-        <img src="./preview/meal_rice.jpg" data-hd="./orig/IMG_0730.jpeg" class="zoomable" alt="大碗紫米杂粮饭 (IMG_0730)" />
+        <img src="./preview/meal_rice.jpg" class="zoomable" alt="大碗紫米杂粮饭" />
         <div class="meal-body">
           <div class="meal-head">
             <h3>图1：大碗紫米杂粮饭</h3>
-            <a class="orig-link" href="./orig/IMG_0730.jpeg" target="_blank" rel="noopener">24MP 原图</a>
+            <span class="meal-pill">~280–300g 熟重</span>
           </div>
-          <p>掺有黑米/紫米与燕麦仁（熟重约 <strong>280–300g</strong>），提供约 <strong>85g 优质复合慢碳</strong>，下午操场跑 4'30"/km 冲刺的满格肌糖原全靠它支撑！</p>
+          <p>掺有黑米/紫米与燕麦仁，提供约 <strong>85g 优质复合慢碳</strong>，下午操场跑 4'30"/km 冲刺的满格肌糖原全靠它支撑！</p>
         </div>
       </article>
       <article class="meal-card">
-        <img src="./preview/meal_top.jpg" data-hd="./orig/IMG_0731.jpeg" class="zoomable" alt="顶层纯肉双拼与水煮蛋 (IMG_0731)" />
+        <img src="./preview/meal_top.jpg" class="zoomable" alt="顶层纯肉双拼与水煮蛋" />
         <div class="meal-body">
           <div class="meal-head">
             <h3>图2：顶层纯肉双拼 + 水煮蛋</h3>
-            <a class="orig-link" href="./orig/IMG_0731.jpeg" target="_blank" rel="noopener">24MP 原图</a>
+            <span class="meal-pill">~46g 动物蛋白</span>
           </div>
-          <p>左侧大块<strong>香煎黑椒鸡胸肉</strong>（约 110g）+ 右侧<strong>去骨卤鸡腿肉</strong>（约 55g）+ 1 颗水煮全蛋（50g），提供约 <strong>46g 动物蛋白</strong>，肉量给得非常扎实！</p>
+          <p>左侧大块<strong>香煎黑椒鸡胸肉</strong>（约 110g）+ 右侧<strong>去骨卤鸡腿肉</strong>（约 55g）+ 1 颗水煮全蛋（50g），肉量给得非常扎实！（中午可省去这颗蛋，换菠菜西兰花更均衡）。</p>
         </div>
       </article>
       <article class="meal-card">
-        <img src="./preview/meal_veg.jpg" data-hd="./orig/IMG_0732.jpeg" class="zoomable" alt="底层配菜解剖 (IMG_0732)" />
+        <img src="./preview/meal_veg.jpg" class="zoomable" alt="底层配菜解剖" />
         <div class="meal-body">
           <div class="meal-head">
             <h3>图3：底层 8 色配菜解剖</h3>
-            <a class="orig-link" href="./orig/IMG_0732.jpeg" target="_blank" rel="noopener">24MP 原图</a>
+            <span class="meal-pill">深绿叶菜偏少</span>
           </div>
-          <p>已识别：大片生番茄、圣女果、紫甘蓝丝、黑木耳、甜玉米粒、西兰花(2-3朵)、杏鲍菇片、海带丝、黄彩椒。种类丰富，但深绿叶菜偏少且藏着 2 个压秤刺客。</p>
+          <p>已识别：大片生番茄、小柿子(圣女果)、紫甘蓝丝、黑木耳、甜玉米粒、西兰花、杏鲍菇片、海带丝、黄彩椒。</p>
         </div>
       </article>
     </div>
 
     <div class="audit-two">
       <div class="panel-card">
-        <h2>今日 21.5 元午餐营养账本估算</h2>
+        <h2>21.5 元午餐营养账本估算</h2>
         <div class="macro-grid">
           <div class="macro-box">
             <div class="macro-k">总热量</div>
@@ -385,7 +447,7 @@ a { color: inherit; text-decoration: none; }
           <div class="macro-box">
             <div class="macro-k">蛋白质</div>
             <div class="macro-v green">~54 g</div>
-            <div class="macro-s">肉蛋46 + 米菜8</div>
+            <div class="macro-s">去蛋后约 48g</div>
           </div>
           <div class="macro-box">
             <div class="macro-k">碳水</div>
@@ -399,50 +461,47 @@ a { color: inherit; text-decoration: none; }
           </div>
         </div>
         <p class="note-p">
-          <strong>测评结论：</strong>你中午夹的纯肉量高达 160g+，光这一顿饭就摄入约 <strong>54g 蛋白质</strong>！配合早晚共 4 个鸡蛋（26g）+ 早晚两杯足量浓牛奶（20g）+ 红薯（8g），全天蛋白质稳稳达到 <strong>108g（约 1.65g/kg 体重）</strong>，完全满足引体向上突破与跑步恢复需求（目测估算误差约 ±15%）。
+          <strong>防胃酸反流吃法提醒：</strong>中午这顿固体容量很足（300g 紫米饭 + 350g 肉菜），<strong>吃饭期间和饭后 45 分钟内千万别猛灌大杯水</strong>，酱料优先选<strong>黑椒酱（挤在肉上）+ 0脂油醋汁（淋在菜上）</strong>，肠胃会无比舒服！
         </p>
       </div>
 
       <div class="panel-card">
-        <h2>3 个立竿见影的夹菜微调建议（不涨价，营养翻倍）</h2>
+        <h2>黄金 20 元夹菜公式（以后每天照着抓，闭眼满分）</h2>
         <div class="tweak-list">
-          <div class="tweak-item warn">
-            <div class="tweak-title">1. 避开头号“压秤水球刺客”：大片生番茄 &amp; 过多玉米粒</div>
-            <div class="tweak-desc">图 3 顶上那一大块半圆形生番茄片 95% 全是水，一片就重达 50–60g（直接花掉 1.8 元，营养却不如两颗圣女果）；另外你已有大碗紫米饭，玉米粒属于重复碳水，点缀半勺即可。</div>
+          <div class="tweak-item good">
+            <div class="tweak-title">🥩 肉类主菜（夹够 3 两 = 150g，约 5 元）：三选二双拼</div>
+            <div class="tweak-desc"><strong>香煎原味/黑椒鸡胸肉</strong> + <strong>奥尔良烤鸡腿排</strong>（今日新菜，嫩滑解馋！）或 <strong>去骨酱卤鸡腿肉</strong>。直接拿满 40g+ 纯动物蛋白，中午无需再夹水煮蛋！</div>
           </div>
           <div class="tweak-item good">
-            <div class="tweak-title">2. 把省下的重量全换成「焯水菠菜 + 西兰花 + 秋葵」</div>
-            <div class="tweak-desc">档口图 8/9 右上角有<strong>焯水菠菜</strong>和<strong>绿西兰花</strong>！菠菜沥水后很轻，富含<strong>铁（提升红细胞携氧量涨 VO₂Max）、镁（防抽筋提深睡）和叶酸</strong>，明天把大番茄片换成一筷子菠菜 + 4 朵西兰花！</div>
+            <div class="tweak-title">🥬 绿叶与护胃抗炎菜（夹够 4 两 = 200g，约 6.7 元）</div>
+            <div class="tweak-desc"><strong>焯水菠菜</strong>（一筷子补铁镁）+ <strong>白灼西兰花</strong>（4–5 朵）+ <strong>白灼整根秋葵</strong>（3 根，黏蛋白护胃防反酸！）+ <strong>红黄甜彩椒</strong>（3 块补满全天维C）。</div>
           </div>
           <div class="tweak-item">
-            <div class="tweak-title">3. 水煮蛋称重小账本</div>
-            <div class="tweak-desc">一颗去壳水煮蛋约 50–55g，按 1.67 元/两算约 <strong>1.7–1.8 元/颗</strong>。若早上买 1.5 元红薯的早餐窗口水煮蛋只要 1.0–1.2 元，早起顺手多买 1 颗中午吃，省下的称重额度多夹两片鸡胸肉更划算！</div>
+            <div class="tweak-title">🍄 轻盈爽口配菜（夹 1.5 两 = 75g，约 2.5 元）</div>
+            <div class="tweak-desc"><strong>泡发黑木耳 + 紫甘蓝丝 + 爽脆贡菜条 / 龙须海藻</strong>，最后淋一勺 <strong>0脂油醋汁</strong> + 肉上挤一点 <strong>黑椒酱</strong>，配大碗紫米饭，总价稳控在 18–20 元！</div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- TAB 3: FULL COUNTER PHOTOS -->
+  <!-- TAB 4: FULL COUNTER PHOTOS -->
   <section id="panel-fullbars" class="tab-panel hidden">
-    <p class="note-p" style="margin-bottom:20px">以下是你拍摄的 6 张 2400 万像素（5712×4284）档口全景图及菜名位置对照，点击图片或右上角「查看 24MP 原图」即可无损放大看清每一根菜丝：</p>
+    <p class="note-p" style="margin-bottom:20px">共收录 12月8日（6张全景）+ 12月9日（9张微距与酱料台）共 15 张高清实拍档口对照图，点击任意照片可全屏放大：</p>
     <div id="fullBarGrid" class="bar-grid"></div>
   </section>
 
   <footer class="foot-nav">
-    <span>TSIEN BO ® SPACE PARTITION — CANTEEN NUTRITION ATLAS (24MP ORIGINAL EDITION)</span>
+    <span>TSIEN BO ® SPACE PARTITION — CANTEEN NUTRITION ATLAS (51 ITEMS · UPDATED DEC 9)</span>
     <div style="display:flex;gap:10px;flex-wrap:wrap">
       <a class="pill-btn" href="../">返回个人主页 <svg viewBox="0 0 16 16" style="width:0.95em;height:0.95em;display:inline-block;vertical-align:-0.14em;stroke:currentColor;stroke-width:1.75;fill:none" aria-hidden="true"><path d="M4.5 11.5L11.5 4.5M6 4.5h5.5V10" stroke-linecap="square"/></svg></a>
     </div>
   </footer>
 </main>
 
-<div class="lightbox" id="lightbox" title="点击空白处关闭放大视图">
+<div class="lightbox" id="lightbox" title="点击关闭放大视图">
   <img id="lightboxImg" alt="高清预览" />
-  <div class="lb-bar" onclick="event.stopPropagation()">
-    <span id="lightboxCap"></span>
-    <a id="lightboxRaw" class="lb-btn" href="#" target="_blank" rel="noopener">新标签打开原始无损大图</a>
-  </div>
+  <div class="lb-bar"><span id="lightboxCap"></span></div>
 </div>
 
 <script>
@@ -469,62 +528,114 @@ a { color: inherit; text-decoration: none; }
   }, { passive: true });
 
   const DISHES = [
-    { id: 'chicken_breast', cat: 'protein', tier: 'top', badge: '★ 必夹王牌', name: '香煎黑椒鸡胸肉片', sub: '图4右上 / 图5中下', desc: '全档口蛋白质性价比之王！每两(50g)含高达 ~14g 纯蛋白质，脂肪极低且不带骨头汤水，按 1.67元/两买纯鸡胸简直血赚。' },
-    { id: 'braised_thigh', cat: 'protein', tier: 'top', badge: '★ 必夹王牌', name: '去骨照烧/酱卤鸡腿肉', sub: '图4左上 / 图5左下', desc: '带微皮去骨鸡腿排，口感比鸡胸嫩滑多汁，富含铁和锌。和你今天一样“鸡胸+鸡腿双拼”既不柴又能保证高蛋白！' },
-    { id: 'pork_steak', cat: 'protein', tier: 'good', badge: '● 推荐轮换', name: '黑椒烤猪里脊 / 瘦肉排条', sub: '图4中上', desc: '切成条状的黑椒瘦猪里脊肉，富含维生素 B1（专门加速跑步后的碳水糖原代谢、消除神经疲劳），吃腻鸡肉时换它极好！' },
-    { id: 'shredded_chicken', cat: 'protein', tier: 'good', badge: '● 推荐轮换', name: '胡萝卜手撕鸡胸丝', sub: '图5右下', desc: '水煮鸡胸肉撕丝拌胡萝卜丝，低脂清爽，夹的时候稍微抖掉底部汤汁不压秤。' },
-    { id: 'boiled_egg', cat: 'protein', tier: 'good', badge: '● 推荐轮换', name: '去壳水煮全蛋', sub: '图4中下', desc: '最干净的零添加优质蛋白，1颗约50g（~1.7元），省去自己剥壳。' },
-    { id: 'fried_egg', cat: 'protein', tier: 'warn', badge: '▲ 少夹吸油', name: '老式荷包煎蛋', sub: '图4左下', desc: '大锅油煎荷包蛋会吸不少植物油，你每天早晚已经有4个水煮蛋了，中午选旁边白水煮蛋比煎蛋更清爽。' },
-    { id: 'meatball', cat: 'protein', tier: 'warn', badge: '▲ 谨慎少夹', name: '油炸蔬菜肉丸 / 狮子头', sub: '图4右下偏左', desc: '外皮深褐经过油炸，内部通常掺有淀粉和肥肉糜，按重量卖单价一样但纯蛋白远不如真鸡胸肉片。' },
-    { id: 'enoki_tofu', cat: 'protein', tier: 'good', badge: '● 推荐轮换', name: '凉拌豆腐丝拼金针菇', sub: '图5正中', desc: '细切千张豆腐丝（高植物蛋白+高钙）混合金针菇，口感筋道且非常轻、不压秤！' },
-    { id: 'soba_tofu_noodle', cat: 'protein', tier: 'good', badge: '● 推荐轮换', name: '卤汁粗干豆腐丝 / 荞麦面', sub: '图5右中', desc: '圆粗条状（轻食档常为粗豆干丝或荞麦冷面），若为豆干丝则高蛋白，若为荞麦面则无需与紫米饭重复夹。' },
-    { id: 'egg_salad', cat: 'protein', tier: 'warn', badge: '▲ 酱多热量高', name: '美乃滋鸡蛋沙拉泥', sub: '图6右上(带挖球勺)', desc: '捣碎的鸡蛋拌入大量沙拉酱（蛋黄酱），虽然好吃但一半重量是高脂沙拉油，不如直接拿整颗水煮蛋。' },
+    /* ==================== PROTEIN (11) ==================== */
+    { id: 'chicken_breast', cat: 'protein', isNew: false, tier: 'top', badge: '★ 必夹王牌', name: '香煎原味鸡胸肉大片', sub: '12.09微距图11下 / 图4右上', desc: '全档口蛋白质性价比天花板！两面微焦锁汁，每两(50g)含高达 ~14g 纯蛋白质，极低脂且零骨头水分，按 1.67元/两买纯肉血赚。' },
+    { id: 'orleans_chicken', cat: 'protein', isNew: true, tier: 'top', badge: '★ 必夹新菜', name: '奥尔良烤去骨鸡腿排', sub: '12.09新上 · 微距图10中', desc: '今天刚拍到的王牌荤菜！去骨鸡腿肉刷薄薄一层奥尔良蜜汁烤制，肉质比鸡胸嫩滑十倍，看图今天被同学们抢得最快！和原味鸡胸双拼绝配（夹时避开盘底油汁即可）。' },
+    { id: 'pork_steak', cat: 'protein', isNew: true, tier: 'top', badge: '★ 必夹王牌', name: '黑椒嫩烤鸡柳 / 里脊条', sub: '12.09微距图10上 / 图4中上', desc: '今天微距看清了满满的现磨黑胡椒粒与白嫩肉质纹理！无油清爽、高蛋白低脂肪，单吃就已经很入味，无需额外淋高热量沙拉酱。' },
+    { id: 'braised_thigh', cat: 'protein', isNew: false, tier: 'top', badge: '★ 必夹王牌', name: '酱卤去骨鸡腿肉', sub: '图4左上 / 图5左下', desc: '五香酱卤风味去骨鸡腿肉，富含血红素铁与锌（促进睾酮合成与力量恢复），口感紧实不柴。' },
+    { id: 'shredded_chicken', cat: 'protein', isNew: true, tier: 'good', badge: '● 官方160kcal', name: '椒麻鸡丝（胡萝卜拌鸡丝）', sub: '台牌核对正名 · 图5右下', desc: '台沿官方热量牌揭晓：正式名称叫「椒麻鸡丝（160 kcal/100g）」！手撕鸡胸肉配胡萝卜丝微麻开胃，夹的时候抖掉底部红油汤汁就不压秤。' },
+    { id: 'tuna_corn_salad', cat: 'protein', isNew: true, tier: 'warn', badge: '▲ 酱多谨慎', name: '金枪鱼甜玉米沙拉泥', sub: '12.09新拍 · 图14左下', desc: '罐头金枪鱼肉碎拌甜玉米粒与大量蛋黄沙拉酱。虽然有鱼肉蛋白和 Omega-3，但沙拉酱占比高且非常压秤，最多舀一小勺尝鲜，别当主荤夹。' },
+    { id: 'boiled_egg', cat: 'protein', isNew: false, tier: 'good', badge: '● 推荐备选', name: '去壳水煮全蛋', sub: '图4中下', desc: '最干净的优质全蛋白（1颗约50g=1.7元）。不过你早晚各吃2颗蛋且中午鸡肉已够150g+，中午完全可以省掉这颗蛋换绿叶菜！' },
+    { id: 'meatball', cat: 'protein', isNew: true, tier: 'good', badge: '● 官方150kcal', name: '香烤/微炸蔬菜鸡肉丸', sub: '台牌核对正名 · 图4右下', desc: '台沿官方标牌破案：原来是「鸡肉丸（150 kcal/100g）」而不是肥猪肉狮子头！混有胡萝卜蔬菜碎，热量很友好，想换换口感时夹 1 颗完全OK！' },
+    { id: 'fried_egg', cat: 'protein', isNew: false, tier: 'warn', badge: '▲ 少夹吸油', name: '老式荷包煎蛋', sub: '图4左下', desc: '油煎荷包蛋表层吸油较多，你早晚已有4颗水煮蛋，中午无需再夹煎蛋。' },
+    { id: 'egg_salad', cat: 'protein', isNew: false, tier: 'warn', badge: '▲ 沙拉酱高脂', name: '美乃滋鸡蛋沙拉泥', sub: '图6右上 / 图8右上', desc: '水煮蛋切碎拌入大量蛋黄沙拉酱，一半重量是高脂油脂且压秤，果断绕行。' },
+    { id: 'enoki_tofu', cat: 'veg', isNew: true, tier: 'good', badge: '● 官方45kcal', name: '凉拌金针菇', sub: '台牌核对正名 · 图9右中', desc: '今日微距+官方台牌正名：「金针菇 45 kcal/100g」！脆嫩爽滑、热量极低、富含菌菇多糖促肠道蠕动，夹前稍微沥干底部汁水即可。' },
 
-    { id: 'spinach', cat: 'green', tier: 'top', badge: '★ 必夹王牌', name: '焯水菠菜（耐力跑神菜）', sub: '图8右上 / 图9右下', desc: '强烈推荐明天开始夹！富含叶酸、镁、钾和植物铁，且天然硝酸盐能扩张血管、提升跑步有氧经济性！夹时轻轻沥下水超划算。' },
-    { id: 'broccoli', cat: 'green', tier: 'top', badge: '★ 必夹王牌', name: '白灼西兰花', sub: '图9右上', desc: '健身抗炎蔬菜第一名！维 C 含量比橙子还高（100g含90mg维C），富含萝卜硫素帮肌肉排酸抗氧化，每次必夹 4–5 朵！' },
-    { id: 'bok_choy', cat: 'green', tier: 'top', badge: '★ 必夹王牌', name: '清焯上海青 / 小油菜', sub: '图8左上 / 图9左下', desc: '绿叶菜里的补钙冠军（每100g含钙超100mg），清脆无油，拿来补充深绿叶菜极佳。' },
-    { id: 'cauliflower', cat: 'green', tier: 'good', badge: '● 推荐轮换', name: '酱烧/干锅风味有机花菜', sub: '图6中上', desc: '十字花科好菜，裹了少许酱汁味道很香下饭，和绿西兰花轮换吃不腻。' },
-    { id: 'okra', cat: 'green', tier: 'top', badge: '★ 必夹王牌', name: '白灼整根秋葵', sub: '图8正中', desc: '看图8中间码得整整齐齐！秋葵果胶黏液护胃，高镁高膳食纤维，而且中空很轻不压秤，夹3根才一点点重！' },
-    { id: 'lettuce', cat: 'green', tier: 'good', badge: '● 推荐轮换', name: '鲜切西生菜（球生菜）', sub: '图9左上大格', desc: '生吃清脆爽口，叶片蓬松极轻（几乎不压秤！），缺点是营养密度不如深绿色的菠菜和西兰花高。' },
-    { id: 'napa_savoy', cat: 'green', tier: 'good', badge: '● 推荐轮换', name: '焯水乌塌菜 / 白菜叶', sub: '图8左中', desc: '绿叶白帮鲜嫩多汁，冬季应季菜，清甜解腻（夹的时候挑绿叶部分更轻更营养）。' },
-    { id: 'baby_cabbage', cat: 'green', tier: 'warn', badge: '▲ 含水略重', name: '白灼娃娃菜', sub: '图8中上 / 图9中下', desc: '口感清甜柔和，但白菜帮子吸水后偏沉一点，偶尔换口味吃即可。' },
-    { id: 'celery', cat: 'green', tier: 'good', badge: '● 推荐轮换', name: '波浪刀切西芹丁', sub: '图8右中', desc: '天然钾钠平衡与清口神菜，生脆无汤汁不压秤，嚼起来很爽口。' },
+    /* ==================== GREENS & CRUCIFEROUS (9) ==================== */
+    { id: 'spinach', cat: 'green', isNew: false, tier: 'top', badge: '★ 必夹王牌', name: '焯水菠菜（耐力跑神菜）', sub: '图8右上 / 图9右下', desc: '富含植物铁、镁（防抽筋提深睡）、叶酸与天然膳食硝酸盐（扩张血管、提升跑步有氧经济性与 VO₂Max）！沥水后很轻，每天必夹一筷子！' },
+    { id: 'broccoli', cat: 'green', isNew: false, tier: 'top', badge: '★ 必夹王牌', name: '白灼绿西兰花', sub: '图9右上', desc: '运动抗炎蔬菜头牌！维 C 含量（90mg/100g）比橙子还高，富含萝卜硫素帮高强度训练后的肌肉排酸抗氧化，每次必夹 4–5 朵！' },
+    { id: 'okra', cat: 'green', isNew: false, tier: 'top', badge: '★ 护胃王牌', name: '白灼整根秋葵（防反酸神器）', sub: '12.09微距图7中上', desc: '针对你餐后容易胃酸反流，秋葵是天然护胃王牌！内部果胶与黏蛋白能在胃壁形成保护膜，而且中空极轻不压秤，每天夹 3–4 根血赚！' },
+    { id: 'bok_choy', cat: 'green', isNew: false, tier: 'top', badge: '★ 必夹王牌', name: '清焯上海青 / 小油菜', sub: '12.09微距图7左下', desc: '绿叶菜里的补钙冠军（超 100mg/100g），清脆零油脂，补充深色绿叶菜主力。' },
+    { id: 'cauliflower', cat: 'green', isNew: false, tier: 'good', badge: '● 推荐轮换', name: '孜然干锅风味有机花菜', sub: '12.09微距图8中下', desc: '今天微距看清了表面烤出的焦香孜然辣椒粒！无汤水不压秤、味道极香，和绿西兰花轮换吃一点不寡淡。' },
+    { id: 'lettuce', cat: 'green', isNew: true, tier: 'good', badge: '● 官方16kcal', name: '鲜切西生菜（球生菜）', sub: '台牌16kcal · 图9左上', desc: '官方台牌全场最低热量（仅 16 kcal/100g）！蓬松极轻完全不压秤，淋一点 0脂油醋汁清脆爽口。' },
+    { id: 'napa_savoy', cat: 'green', isNew: false, tier: 'good', badge: '● 推荐轮换', name: '焯水乌塌菜 / 白菜绿叶', sub: '图8左中', desc: '冬季应季鲜嫩菜叶，挑深绿叶部分夹更轻、叶绿素更足。' },
+    { id: 'baby_cabbage', cat: 'green', isNew: true, tier: 'warn', badge: '▲ 官方18kcal但沉', name: '白灼娃娃菜', sub: '台牌18kcal · 图7左上', desc: '虽然官方热量极低（18 kcal/100g）且清甜养胃，但白菜帮吸水后偏重压秤，偶尔夹两片换口味即可。' },
+    { id: 'celery', cat: 'green', isNew: false, tier: 'good', badge: '● 推荐轮换', name: '波浪刀切西芹丁', sub: '图8右中', desc: '高钾清口脆菜，不挂水不压秤，帮助平衡运动流汗后的电解质。' },
 
-    { id: 'bell_pepper', cat: 'veg', tier: 'top', badge: '★ 必夹王牌', name: '红黄甜彩椒块（维C核弹）', sub: '图7正中', desc: '蔬菜界真正的维C之王（100g高达130mg维C，是苹果的25倍）！肉质脆且不吸水，每天夹3-4块直接省掉买维C水果的钱！' },
-    { id: 'wood_ear', cat: 'veg', tier: 'top', badge: '★ 必夹王牌', name: '泡发黑木耳', sub: '图5左中', desc: '你今天夹了！极轻不压秤，富含菌菇多糖、植物铁和可溶性膳食纤维，清理肠道一绝。' },
-    { id: 'purple_cabbage', cat: 'veg', tier: 'top', badge: '★ 必夹王牌', name: '生切紫甘蓝丝', sub: '图7左中', desc: '你今天也夹了！极轻蓬松完全不占重量，满满的花青素对抗高强度跑步产生的自由基。' },
-    { id: 'mushroom', cat: 'veg', tier: 'good', badge: '● 推荐轮换', name: '酱卤杏鲍菇块', sub: '图5中上 / 图6中下', desc: '口感像鲍鱼肉一样Q弹鲜美，菌菇多糖提升冬季免疫力（你图3里有一片长条的就是它）。' },
-    { id: 'kelp', cat: 'veg', tier: 'good', badge: '● 推荐轮换', name: '凉拌海带丝', sub: '图5左上 / 图6左下', desc: '补碘与矿物质好手，维持甲状腺正常基础代谢率（防冬天怕冷）。' },
-    { id: 'seaweed_wakame', cat: 'veg', tier: 'good', badge: '● 推荐轮换', name: '凉拌裙带菜 / 海藻丝', sub: '图7左上 / 图8左下', desc: '深绿色细密海藻，钙镁含量极高，注意沥干底部汁水再夹。' },
-    { id: 'bamboo_shoot', cat: 'veg', tier: 'good', badge: '● 推荐轮换', name: '红油脆笋尖 / 嫩竹笋条', sub: '图6正中', desc: '脆嫩开胃、极低热量高纤维，配鸡胸肉吃非常解寡淡。' },
-    { id: 'green_pepper', cat: 'veg', tier: 'warn', badge: '▲ 汤汁略多', name: '酱烧虎皮青椒条', sub: '图6左上', desc: '泡在浓郁芡汁里很下饭，但挂汁较重，夹一两根提味即可。' },
-    { id: 'cherry_tomato', cat: 'veg', tier: 'good', badge: '● 适量点缀', name: '小番茄（圣女果）', sub: '图7中上', desc: '富含番茄红素，比旁边的大番茄切片干净且不流汁，夹 2–3 颗点缀刚刚好。' },
-    { id: 'tomato_slice', cat: 'veg', tier: 'warn', badge: '▲ 压秤刺客', name: '大片生番茄（西红柿片）', sub: '图7中下', desc: '头号重量刺客！一片全是水重达一两多，按 1.67元/两买生西红柿太亏了，明天果断放弃它！' },
-    { id: 'carrot', cat: 'veg', tier: 'good', badge: '● 适量点缀', name: '波浪切胡萝卜条', sub: '图7右上', desc: '富含 β-胡萝卜素（转化维A，保护冬天跑步迎风吹的呼吸道和鼻腔黏膜），夹 3–4 根很科学。' },
+    /* ==================== MUSHROOMS, SEAWEED & COLORFUL VEG (11 + Enoki = 12) ==================== */
+    { id: 'green_pepper', cat: 'veg', isNew: true, tier: 'top', badge: '★ 正名必夹', name: '凉拌爽脆贡菜条（苔干）', sub: '12.09微距破案 · 图9正中', desc: '今日微距大破案！昨天远看像青椒条，放大一看竟是轻食界超贵的「脆贡菜（响菜）」！咬起来嘎嘣脆、高纤维零负担，沥一下汁夹几根巨爽！' },
+    { id: 'bell_pepper', cat: 'veg', isNew: false, tier: 'top', badge: '★ 维C之王', name: '红黄甜彩椒块', sub: '12.09微距图7右上', desc: '蔬菜界真正的维C核弹（130mg/100g，是苹果的 25 倍）！生脆不吸水、极轻不压秤，每天夹 3–4 块直接省下买水果补维 C 的钱！' },
+    { id: 'seaweed_wakame', cat: 'veg', isNew: true, tier: 'top', badge: '★ 高矿物质', name: '凉拌龙须菜 / 海发菜（海藻）', sub: '12.09微距破案 · 图7正中', desc: '今天微距彻底看清了分叉细丝结构——这是海洋红藻/褐藻类的「龙须菜」！天然碘、镁、钙含量极高且无油清爽，沥水后很轻，非常推荐！' },
+    { id: 'wood_ear', cat: 'veg', isNew: false, tier: 'top', badge: '★ 必夹王牌', name: '泡发黑木耳', sub: '12.09微距图12右上', desc: '轻若无物不压秤！富含铁、木耳多糖与可溶性膳食纤维，清肠道护血管一绝。' },
+    { id: 'purple_cabbage', cat: 'veg', isNew: false, tier: 'top', badge: '★ 必夹王牌', name: '生切紫甘蓝丝', sub: '12.09微距图8左下', desc: '蓬松轻盈完全不占称重额度，满满的花青素帮身体清除高强度冲刺跑产生的自由基。' },
+    { id: 'burned_chili', cat: 'veg', isNew: true, tier: 'top', badge: '★ 下饭神器', name: '鲜剁青红双椒 / 烧椒酱', sub: '12.09新拍 · 图14中下(酱台前)', desc: '摆在酱料台正前方的鲜剁青红辣椒碎！几乎零淀粉高维C，夹半小勺拌在原味鸡胸肉或紫米饭里鲜辣过瘾（注意：如果胃反酸当天少放辣椒）。' },
+    { id: 'mushroom', cat: 'veg', isNew: false, tier: 'good', badge: '● 推荐轮换', name: '酱卤香菇拼杏鲍菇片', sub: '12.09微距图8右中', desc: '今天微距看清是厚实的香菇片+杏鲍菇双拼！富含菌菇多糖提升冬季抗寒免疫力，Q弹多汁。' },
+    { id: 'kelp', cat: 'veg', isNew: false, tier: 'good', badge: '● 推荐轮换', name: '凉拌厚海带丝', sub: '12.09微距图12中上', desc: '补碘与膳食纤维好手，维持甲状腺代谢活力。' },
+    { id: 'bamboo_shoot', cat: 'veg', isNew: false, tier: 'good', badge: '● 推荐轮换', name: '红油嫩竹笋条', sub: '12.09微距图8右下', desc: '脆嫩低热量高纤维，解腻开胃。' },
+    { id: 'cherry_tomato', cat: 'veg', isNew: true, tier: 'good', badge: '● 官方25kcal', name: '小柿子（圣女果小番茄）', sub: '台牌25kcal · 图7右下', desc: '官方台牌名「小柿子 25 kcal/100g」，富含番茄红素抗氧化，点缀 2 颗即可（别夹太多免得压秤）。' },
+    { id: 'carrot', cat: 'veg', isNew: false, tier: 'good', badge: '● 适量点缀', name: '波浪切胡萝卜条', sub: '图7右上', desc: '富含 β-胡萝卜素转化维 A，专门保护冬天 5°C 晨跑迎风吹的鼻腔与呼吸道黏膜，夹 3 根刚刚好。' },
+    { id: 'tomato_slice', cat: 'veg', isNew: false, tier: 'warn', badge: '▲ 压秤刺客', name: '大片生西红柿', sub: '12.09微距图8左中', desc: '头号水分重量刺客！两片就重达二两（3块多钱买水），果断用两颗小柿子或彩椒替代！' },
 
-    { id: 'corn', cat: 'carb', tier: 'good', badge: '● 主食型配菜', name: '甜玉米粒', sub: '图7右中', desc: '富含叶黄素护眼，但它本质是粗粮碳水。既然你配了一大碗紫米饭，玉米粒少舀半勺调味就行。' },
-    { id: 'pumpkin', cat: 'carb', tier: 'warn', badge: '▲ 极重压秤', name: '蒸带皮贝贝南瓜角', sub: '图7左下', desc: '非常好的慢碳主食，但死沉死沉（两块就二两半=4块钱）！你已经有紫米饭+早晚红薯了，完全不用在称重盘里买它。' },
-    { id: 'purple_cube', cat: 'carb', tier: 'warn', badge: '▲ 重复主食', name: '蒸紫薯丁', sub: '图6左中', desc: '优质花青素粗粮，但和你早餐1.5元大红薯+中午紫米饭功能重叠，称重买不如早餐1.5元买整根划算。' },
-    { id: 'roasted_potato', cat: 'carb', tier: 'warn', badge: '▲ 压秤碳水', name: '孜然黑椒烤小土豆块', sub: '图6左下', desc: '味道很香的烤土豆块，属于主食碳水且压秤，哪天不点紫米饭时才能拿它当主食。' },
-    { id: 'lotus_root', cat: 'carb', tier: 'good', badge: '● 高淀粉脆菜', name: '五香卤藕片', sub: '图6中下偏上', desc: '莲藕淀粉含量堪比土豆（属于半主食），清脆好吃，夹一两片解馋即可。' },
-    { id: 'purple_mash', cat: 'carb', tier: 'warn', badge: '▲ 压秤泥类', name: '紫薯泥球', sub: '图6右中(带挖球勺)', desc: '绵密紫薯泥，密度极大非常压秤，有紫米饭就别舀它。' },
-    { id: 'mashed_potato', cat: 'carb', tier: 'warn', badge: '▲ 沙拉酱刺客', name: '沙拉土豆泥', sub: '图7右下(带挖球勺)', desc: '土豆泥拌沙拉酱，一铁勺下去二两重（3块多钱）全是淀粉+油脂，果断绕行！' },
-    { id: 'spaghetti', cat: 'carb', tier: 'warn', badge: '▲ 重复主食', name: '番茄酱意大利面', sub: '图5右上 / 图6右下', desc: '给不买米饭的同学准备的主食意面，你有紫米饭，直接无视它。' },
-    { id: 'panini', cat: 'carb', tier: 'warn', badge: '▲ 重复主食', name: '压烤玉米馅饼 / 帕尼尼角', sub: '图4右下最边上', desc: '面饼夹玉米馅，重且贵的主食饼，同样直接跳过！' }
+    /* ==================== CARBS & STARCHES (12) ==================== */
+    { id: 'iron_yam', cat: 'carb', isNew: true, tier: 'good', badge: '● 养胃新粗粮', name: '蒸带皮铁棍山药段', sub: '12.09新上 · 微距图12正中', desc: '今天新上的中医级养胃健脾粗粮！富含山药黏液蛋白，对缓解你的胃酸反流极有帮助！但因为它是实心淀粉块较重，若夹两段山药可让阿姨紫米饭少盛两口。' },
+    { id: 'lotus_root', cat: 'carb', isNew: false, tier: 'good', badge: '● 高淀粉脆菜', name: '五香卤藕片', sub: '12.09微距图8正中', desc: '清脆入味，淀粉含量较高（半主食属性），夹 2 片解馋即可。' },
+    { id: 'corn', cat: 'carb', isNew: false, tier: 'good', badge: '● 粗粮点缀', name: '甜玉米粒', sub: '12.09微距图8左上', desc: '富含叶黄素护眼，已有大碗紫米饭的前提下少舀半勺配色即可。' },
+    { id: 'pumpkin', cat: 'carb', isNew: false, tier: 'warn', badge: '▲ 极重压秤', name: '蒸带皮贝贝南瓜角', sub: '12.09微距图9中下', desc: '优质胡萝卜素慢碳，但极其压秤（两块就 4 块钱），你有紫米饭+早晚红薯，无需在称重盘买它。' },
+    { id: 'purple_cube', cat: 'carb', isNew: false, tier: 'warn', badge: '▲ 重复主食', name: '蒸紫薯块', sub: '12.09微距图12左下', desc: '和你早晚 1.5 元一个的大红薯及中午紫米饭完全重叠，早餐窗口买整根比按两称划算一倍。' },
+    { id: 'roasted_potato', cat: 'carb', isNew: false, tier: 'warn', badge: '▲ 压秤主食', name: '孜然辣椒烤小土豆块', sub: '12.09微距图12右下', desc: '外焦里糯很诱人，但属于重磅碳水，仅在不吃紫米饭的日子才拿它当主食。' },
+    { id: 'purple_mash', cat: 'carb', isNew: false, tier: 'warn', badge: '▲ 压秤泥类', name: '绵密紫薯泥', sub: '12.09微距图9中上', desc: '高密度淀粉泥，一勺下去巨沉无比，有紫米饭直接跳过。' },
+    { id: 'mashed_potato', cat: 'carb', isNew: false, tier: 'warn', badge: '▲ 沙拉酱刺客', name: '奶香沙拉土豆泥', sub: '12.09微距图8中上', desc: '土豆泥混沙拉酱，重且高脂高碳水，果断绕行。' },
+    { id: 'soba_tofu_noodle', cat: 'carb', isNew: true, tier: 'warn', badge: '▲ 官方150kcal', name: '黑椒意大利面', sub: '台牌核对正名 · 图9右上', desc: '台牌破案：昨天那格褐色圆面条官方名叫「黑椒意面 150 kcal/100g」！你有无敌紫米杂粮饭，不用夹意面。' },
+    { id: 'spaghetti', cat: 'carb', isNew: false, tier: 'warn', badge: '▲ 官方150kcal', name: '番茄意大利面', sub: '台牌150kcal · 图6右下', desc: '官方标牌「番茄意面 150 kcal/100g」，同样无需与紫米饭重复。' },
+    { id: 'tomato_penne', cat: 'carb', isNew: true, tier: 'warn', badge: '▲ 12.09新主食', name: '番茄斜管通心粉', sub: '12.09新上 · 图14右上', desc: '今天新上的酸甜番茄酱拌斜管意面（Penne），属于精制小麦主食，有紫米饭不夹。' },
+    { id: 'pepper_penne', cat: 'carb', isNew: true, tier: 'warn', badge: '▲ 12.09新主食', name: '黑椒斜管通心粉', sub: '12.09新上 · 图14右下 / 图15右', desc: '今天新上的黑椒汁拌斜管通心粉，同样给不买米饭的同学当主食用。' },
+    { id: 'panini', cat: 'carb', isNew: false, tier: 'warn', badge: '▲ 重复主食', name: '压烤玉米馅饼 / 帕尼尼角', sub: '图4右下最边上', desc: '重且占额度的面饼主食，直接跳过。' },
+
+    /* ==================== SELF-SERVICE SAUCES (6 bottles + burned_chili = 7) ==================== */
+    { id: 'sauce_vinaigrette', cat: 'sauce', isNew: true, tier: 'top', badge: '★ 0脂首选神汁', name: '0脂油醋汁（红盖黑汁瓶）', sub: '12.09酱料台 · 图13黄标 / 图14左1', desc: '全场蔬菜最佳拍档！0脂肪、极低热量（约 20 kcal/100g），酸爽开胃且不增加胃排空负担，浇在菠菜、木耳、生菜、紫甘蓝上清爽绝配！' },
+    { id: 'sauce_blackpepper', cat: 'sauce', isNew: true, tier: 'top', badge: '★ 配肉王牌酱', name: '黑椒酱（高大红字贴标瓶）', sub: '12.09酱料台 · 图13左1 / 图15左', desc: '低脂水基咸鲜酱（热量仅约沙拉酱的 1/5）！吃原味香煎鸡胸肉觉得干柴时，挤一小条黑椒酱在肉片上，瞬间变身西餐厅牛排馆风味！' },
+    { id: 'sauce_korean', cat: 'sauce', isNew: true, tier: 'good', badge: '● 低脂甜辣酱', name: '韩式拌饭酱（白盖深红瓶）', sub: '12.09酱料台 · 图15右瓶', desc: '发酵辣椒酱基底（基本无油脂，主要是麦芽糖浆碳水与辣酱，约 180 kcal/100g）。拌紫米饭和鸡胸肉超级香，挤半勺提味完全不胖！' },
+    { id: 'sauce_sesame', cat: 'sauce', isNew: true, tier: 'warn', badge: '▲ 高油约520kcal', name: '焙煎芝麻沙拉酱', sub: '12.09酱料台 · 图13左2 / 图14右1', desc: '味道最香醇的日式芝麻酱，但基底是植物油+蛋黄液+芝麻油脂（每100g高达 ~520 kcal）！嘴馋时只挤几滴在西兰花上点缀，千万别满碗狂淋！' },
+    { id: 'sauce_wasabi', cat: 'sauce', isNew: true, tier: 'warn', badge: '▲ 蛋黄酱基底', name: '青芥末风味沙拉酱（白瓶）', sub: '12.09酱料台 · 图14左2白瓶', desc: '微呛通鼻的青芥末风味（冬天鼻子不通流鼻涕时蘸一点挺通气😂），但白色乳状基底依然是高油蛋黄沙拉酱，少挤一点蘸肉即可。' },
+    { id: 'sauce_mexican', cat: 'sauce', isNew: true, tier: 'warn', badge: '▲ 蛋黄酱基底', name: '墨西哥风味沙拉酱（橙黄瓶）', sub: '12.09酱料台 · 图13右2橙黄瓶', desc: '微辣香料风味乳化沙拉酱，油脂含量同样在 45% 以上，浅尝辄止别多淋。' }
   ];
 
+  /* Update category counts dynamically */
+  const counts = {
+    all: DISHES.length,
+    new1209: DISHES.filter(d => d.isNew).length,
+    protein: DISHES.filter(d => d.cat === 'protein').length,
+    green: DISHES.filter(d => d.cat === 'green').length,
+    veg: DISHES.filter(d => d.cat === 'veg').length,
+    carb: DISHES.filter(d => d.cat === 'carb').length,
+    sauce: DISHES.filter(d => d.cat === 'sauce' || d.id === 'burned_chili').length
+  };
+  const catLabels = {
+    all: `全部收录 (${counts.all})`,
+    new1209: `✨ 12.09 新上与正名 (${counts.new1209})`,
+    protein: `🥩 肉蛋蛋白区 (${counts.protein})`,
+    green: `🥬 绿叶与十字花科 (${counts.green})`,
+    veg: `🍄 菌藻与脆爽彩蔬 (${counts.veg})`,
+    carb: `🍠 粗粮主食与意面 (${counts.carb})`,
+    sauce: `🫙 自助酱料区 (${counts.sauce})`
+  };
+  document.querySelectorAll(".cat-btn").forEach(b => {
+    if (catLabels[b.dataset.cat]) b.textContent = catLabels[b.dataset.cat];
+  });
+
   let curCat = "all";
+  let kw = "";
   function renderDishes() {
     const grid = document.getElementById("dishGrid");
-    const list = curCat === "all" ? DISHES : DISHES.filter(d => d.cat === curCat);
+    let list = DISHES.filter(d => {
+      if (curCat === "all") return true;
+      if (curCat === "new1209") return d.isNew;
+      if (curCat === "sauce") return d.cat === "sauce" || d.id === "burned_chili";
+      return d.cat === curCat;
+    });
+    if (kw) {
+      const q = kw.toLowerCase();
+      list = list.filter(d => d.name.toLowerCase().includes(q) || d.desc.toLowerCase().includes(q) || d.sub.toLowerCase().includes(q));
+    }
     grid.innerHTML = list.map(d => {
       const bCls = d.tier === "top" ? "badge-top" : d.tier === "good" ? "badge-good" : "badge-warn";
+      const newTag = d.isNew ? `<span class="badge-new">12.09 新更</span>` : "";
       return `
         <article class="dish-card">
           <div class="dish-top">
             <img src="./crops/${d.id}.jpg" data-hd="./crops/${d.id}_hd.jpg" class="dish-thumb zoomable" loading="lazy" alt="${d.name}" />
             <div class="dish-meta">
-              <span class="badge ${bCls}">${d.badge}</span>
+              <div><span class="badge ${bCls}">${d.badge}</span>${newTag}</div>
               <h3 class="dish-name">${d.name}</h3>
               <div class="dish-pos">${d.sub}</div>
             </div>
@@ -543,24 +654,35 @@ a { color: inherit; text-decoration: none; }
       renderDishes();
     });
   });
+  document.getElementById("dishSearch").addEventListener("input", e => {
+    kw = e.target.value.trim();
+    renderDishes();
+  });
 
   const FULL_BARS = [
-    { key: 'bar_1', orig: 'IMG_0724.jpeg', title: '档口图 4（核心肉蛋主荤区）', map: '【上排左→右】去骨酱卤鸡腿肉 ｜ 黑椒烤猪里脊条 ｜ 香煎鸡胸肉片\n【下排左→右】老式煎荷包蛋 ｜ 去壳白水煮蛋 ｜ 油炸蔬菜肉丸 ｜ 压烤玉米帕尼尼饼' },
-    { key: 'bar_2', orig: 'IMG_0725.jpeg', title: '档口图 5（菌藻豆制品与鸡肉区）', map: '【第一排】凉拌海带丝 ｜ 酱卤杏鲍菇块 ｜ 番茄意面\n【第二排】泡发黑木耳 ｜ 豆腐丝拌金针菇 ｜ 卤汁粗干豆腐丝(或荞麦面)\n【第三排】去骨卤鸡腿肉 ｜ 香煎鸡胸肉 ｜ 胡萝卜手撕鸡丝' },
-    { key: 'bar_3', orig: 'IMG_0726.jpeg', title: '档口图 6（热菜根茎与沙拉泥区）', map: '【第一排】酱烧虎皮青椒 ｜ 干锅有机花菜 ｜ 美乃滋鸡蛋沙拉泥\n【第二排】蒸紫薯丁 ｜ 红油脆笋条 ｜ 紫薯泥\n【第三排】孜然烤小土豆 ｜ 五香卤藕片 ｜ 番茄意大利面' },
-    { key: 'bar_4', orig: 'IMG_0727.jpeg', title: '档口图 7（彩虹鲜蔬与粗粮区）', map: '【第一排】凉拌裙带菜(海藻) ｜ 圣女果小番茄 ｜ 波浪胡萝卜条\n【第二排】生紫甘蓝丝 ｜ 红黄甜彩椒块(维C王!) ｜ 甜玉米粒\n【第三排】蒸贝贝南瓜角 ｜ 大片生番茄(压秤刺客) ｜ 沙拉土豆泥' },
-    { key: 'bar_5', orig: 'IMG_0728.jpeg', title: '档口图 8（绿叶神菜核心区！）', map: '【第一排】焯水上海青(小油菜) ｜ 白灼娃娃菜 ｜ 焯水菠菜(必夹王牌!)\n【第二排】焯水乌塌菜/白菜叶 ｜ 白灼整根秋葵(护胃且轻!) ｜ 波浪西芹丁' },
-    { key: 'bar_6', orig: 'IMG_0729.jpeg', title: '档口图 9（鲜脆生菜与西兰花区）', map: '【上排左→右】鲜切西生菜(极轻不压秤) ｜ 白灼绿西兰花(必夹抗炎王!)\n【下排左→右】焯水上海青 ｜ 白灼娃娃菜 ｜ 焯水菠菜' }
+    { key: 'bar_10', date: '12.09 新拍微距', title: '微距图 10（三大主力纯肉区特写）', map: '【上排】黑椒嫩烤鸡柳/里脊条（左露一角：椒麻鸡丝）\n【中排】✨新上王牌：奥尔良烤去骨鸡腿排（嫩滑多汁！）\n【下排】香煎原味鸡胸肉大片（左下角：五香卤鸡腿肉）' },
+    { key: 'bar_11', date: '12.09 新拍微距', title: '微距图 11（鸡胸肉大片 + 台沿官方热量牌）', map: '【上排】奥尔良烤鸡腿排（已被抢空一半！）\n【下排】香煎原味鸡胸肉大片\n【底部官方台牌】鸡肉丸 150kcal ｜ 椒麻鸡丝 160kcal' },
+    { key: 'bar_7', date: '12.09 新拍微距', title: '微距图 7（秋葵 + 龙须海藻 + 官方热量牌）', map: '【上排】白灼娃娃菜(18kcal) ｜ 白灼整根秋葵(护胃王牌!) ｜ 红黄甜彩椒块\n【下排】清焯上海青 ｜ 凉拌龙须菜(高矿物质海藻) ｜ 小柿子(圣女果 25kcal)\n【底部官方台牌】西生菜 16kcal · 金针菇 45kcal · 娃娃菜 18kcal · 小柿子 25kcal' },
+    { key: 'bar_8', date: '12.09 新拍微距', title: '微距图 8（藕片 + 干锅花菜 + 菌菇微距）', map: '【第一排】甜玉米粒 ｜ 奶香沙拉土豆泥 ｜ 美乃滋鸡蛋沙拉泥\n【第二排】大片生番茄(压秤刺客) ｜ 五香卤藕片 ｜ 酱卤香菇拼杏鲍菇\n【第三排】生紫甘蓝丝 ｜ 孜然干锅风味有机花菜 ｜ 红油嫩竹笋条' },
+    { key: 'bar_9', date: '12.09 新拍微距', title: '微距图 9（爽脆贡菜条 & 金针菇正名特写）', map: '【第一排】美乃滋鸡蛋沙拉 ｜ 绵密紫薯泥 ｜ 黑椒意大利面(150kcal)\n【第二排】酱卤香菇杏鲍菇 ｜ ✨爽脆贡菜条(嘎嘣脆零负担!) ｜ 凉拌金针菇(45kcal)\n【第三排】红油嫩竹笋条 ｜ 蒸带皮贝贝南瓜角 ｜ 蒸紫薯块' },
+    { key: 'bar_12', date: '12.09 新拍微距', title: '微距图 12（新上蒸铁棍山药段 + 台沿意面饭团牌）', map: '【上排】凉拌金针菇 ｜ 凉拌厚海带丝 ｜ 泡发黑木耳\n【下排】蒸紫薯块 ｜ ✨新上养胃粗粮：蒸铁棍山药段 ｜ 孜然辣椒烤小土豆\n【底部官方台牌】金枪鱼饭团 160kcal · 鳗鱼饭团 160kcal · 番茄/黑椒意面 150kcal' },
+    { key: 'bar_13', date: '12.09 酱料专区', title: '酱料台图 13（0脂油醋 / 黑椒 / 芝麻 / 墨西哥酱）', map: '【挤瓶左→右】黑椒酱(配肉首选!) ｜ 焙煎芝麻沙拉酱 ｜ 墨西哥风味沙拉酱 ｜ 青芥末沙拉酱\n【前方铁格】鲜剁青红双椒(烧椒酱)' },
+    { key: 'bar_14', date: '12.09 酱料专区', title: '酱料台图 14（0脂油醋汁 + 金枪鱼玉米泥 + 烧椒酱 + 通心粉）', map: '【挤瓶左→右】★0脂油醋汁(浇菜王牌!) ｜ 青芥末风味沙拉酱 ｜ 油醋/芝麻大瓶 ｜ 焙煎芝麻沙拉酱\n【下方两格】金枪鱼甜玉米沙拉泥 ｜ ★鲜剁青红烧椒酱(极下饭!)\n【右侧两格】番茄斜管通心粉 ｜ 黑椒斜管通心粉' },
+    { key: 'bar_15', date: '12.09 酱料专区', title: '酱料台图 15（黑椒酱 & 韩式拌饭酱特写）', map: '【左瓶】★黑椒酱（低脂咸鲜，挤在原味鸡胸肉上绝配）\n【右瓶】●韩式拌饭酱（低脂微甜辣，拌紫米饭神器）' },
+    { key: 'bar_1', date: '12.08 全景归档', title: '全景图 4（核心肉蛋主荤区）', map: '【上排】去骨酱卤鸡腿肉 ｜ 黑椒嫩烤鸡柳 ｜ 香煎鸡胸肉片\n【下排】老式煎荷包蛋 ｜ 去壳白水煮蛋 ｜ 蔬菜鸡肉丸(150kcal) ｜ 压烤玉米帕尼尼饼' },
+    { key: 'bar_2', date: '12.08 全景归档', title: '全景图 5（菌藻与鸡肉区）', map: '【第一排】凉拌海带丝 ｜ 酱卤香菇杏鲍菇 ｜ 番茄意面\n【第二排】泡发黑木耳 ｜ 凉拌金针菇 ｜ 黑椒意面\n【第三排】去骨卤鸡腿肉 ｜ 香煎鸡胸肉 ｜ 椒麻鸡丝(160kcal)' },
+    { key: 'bar_5', date: '12.08 全景归档', title: '全景图 8（绿叶神菜核心区）', map: '【第一排】焯水上海青 ｜ 白灼娃娃菜 ｜ ★焯水菠菜(必夹补铁镁!)\n【第二排】焯水乌塌菜/白菜叶 ｜ ★白灼整根秋葵 ｜ 波浪西芹丁' },
+    { key: 'bar_6', date: '12.08 全景归档', title: '全景图 9（鲜脆西生菜与绿西兰花区）', map: '【上排】鲜切西生菜(16kcal 极轻!) ｜ ★白灼绿西兰花(必夹抗炎王!)\n【下排】焯水上海青 ｜ 白灼娃娃菜 ｜ 焯水菠菜' }
   ];
 
   function renderFullBars() {
     document.getElementById("fullBarGrid").innerHTML = FULL_BARS.map(b => `
       <article class="bar-card">
-        <img src="./preview/${b.key}.jpg" data-hd="./orig/${b.orig}" class="zoomable" loading="lazy" alt="${b.title}" />
+        <img src="./preview/${b.key}.jpg" data-hd="./preview/${b.key}.jpg" class="zoomable" loading="lazy" alt="${b.title}" />
         <div class="bar-body">
           <div class="bar-head">
             <h3>${b.title}</h3>
-            <a class="orig-link" href="./orig/${b.orig}" target="_blank" rel="noopener">查看 24MP 原图 (${b.orig})</a>
+            <span class="bar-date">${b.date}</span>
           </div>
           <pre class="bar-map">${b.map}</pre>
         </div>
@@ -579,18 +701,16 @@ a { color: inherit; text-decoration: none; }
     });
   });
 
-  /* Lightbox Zoom -> loads 1200px HD dish crop or 24MP untouched original! */
+  /* Lightbox Zoom */
   const lb = document.getElementById("lightbox");
   const lbImg = document.getElementById("lightboxImg");
   const lbCap = document.getElementById("lightboxCap");
-  const lbRaw = document.getElementById("lightboxRaw");
   function bindZoom() {
     document.querySelectorAll(".zoomable").forEach(img => {
       img.onclick = () => {
         const hd = img.dataset.hd || img.src;
         lbImg.src = hd;
         lbCap.textContent = img.alt || "";
-        lbRaw.href = hd;
         lb.classList.add("open");
       };
     });
