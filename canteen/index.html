@@ -301,6 +301,28 @@ a { color: inherit; text-decoration: none; }
   font-family: var(--mono); font-size: 13px; color: var(--mut);
 }
 
+.calc-wrap { display: grid; grid-template-columns: 1fr 1.15fr; gap: 22px; align-items: start; }
+.calc-right { display: flex; flex-direction: column; gap: 22px; }
+.calc-presets { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.calc-check { display: block; font-size: 15px; color: var(--mut); margin: 6px 0 12px; }
+.calc-pick { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; max-height: 620px; overflow-y: auto; }
+.pick-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg-3); cursor: pointer; font-size: 15px; text-align: left; color: var(--fg); font-family: inherit; }
+.pick-item:hover { border-color: #2563eb; }
+.pick-item small { color: var(--dim); font-size: 13px; }
+.calc-row { display: grid; grid-template-columns: 1.6fr auto 0.8fr 0.8fr 0.9fr; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+.calc-row .mono { font-family: var(--mono); font-size: 14px; }
+.stepper { display: inline-flex; align-items: center; gap: 6px; }
+.stepper button { width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--bg-3); color: var(--fg); font-size: 17px; cursor: pointer; }
+.calc-total { display: flex; justify-content: space-between; font-weight: 800; font-size: 17px; padding-top: 10px; }
+.meter { margin-bottom: 12px; }
+.meter-top { display: flex; justify-content: space-between; font-size: 15px; margin-bottom: 4px; }
+.meter-bar { height: 10px; border-radius: 99px; background: var(--bg-3); overflow: hidden; border: 1px solid var(--line); }
+.meter-bar i { display: block; height: 100%; }
+.st-ok { color: #16a34a; font-weight: 800; } .st-low { color: #d97706; font-weight: 800; } .st-high { color: #dc2626; font-weight: 800; }
+.calc-alerts { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; font-size: 15px; }
+.calc-alerts div { padding: 8px 12px; border-radius: 10px; background: var(--bg-3); border-left: 4px solid #d97706; }
+.calc-alerts div.ok { border-left-color: #16a34a; }
+@media (max-width: 1120px) { .calc-wrap { grid-template-columns: 1fr; } }
 @media (max-width: 1120px) {
   .dish-grid, .quota-steps { grid-template-columns: repeat(2, 1fr); }
   .audit-two { grid-template-columns: 1fr; }
@@ -375,11 +397,40 @@ a { color: inherit; text-decoration: none; }
 
   <!-- Main Tabs -->
   <div class="tabs-bar">
+    <button type="button" data-tab="calc" class="tab-btn">🧮 0. 夹菜营养计算器</button>
     <button type="button" data-tab="catalog" class="tab-btn active">1. 55 品图文参数卡（克重 / 价格 / 卡路里 / 蛋白质 / 夹几片）</button>
     <button type="button" data-tab="param_table" class="tab-btn">2. 全 55 品参数总表（一表横评单价与热量密度）</button>
     <button type="button" data-tab="dash_guide" class="tab-btn">3. 15 秒夹菜铁律 &amp; 控盐防反流指南</button>
     <button type="button" data-tab="fullbars" class="tab-btn">4. 档口微距与官方台牌实拍图</button>
   </div>
+
+  <!-- TAB 0: CALCULATOR -->
+  <section id="panel-calc" class="tab-panel hidden">
+    <div class="calc-wrap">
+      <div class="calc-left panel-card">
+        <h2>① 点菜品加入餐盘</h2>
+        <div class="calc-presets">
+          <button type="button" class="pill-btn" data-preset="std">载入标准盘（7片鸡胸+8种零盐菜+半碗饭）</button>
+          <button type="button" class="pill-btn" data-preset="full">载入推荐盘（整碗饭）</button>
+          <button type="button" class="pill-btn" data-preset="clear">清空</button>
+        </div>
+        <label class="calc-check"><input type="checkbox" id="calcBase" checked /> 计入早晚固定餐（4 蛋 + 2 杯奶 + 3 根红薯 + 1 根香蕉 ≈ 1300 kcal / 57g 蛋白）</label>
+        <input type="text" id="calcSearch" class="search-box" placeholder="搜索菜名，如：鸡胸、菠菜、紫米" />
+        <div id="calcPick" class="calc-pick"></div>
+      </div>
+      <div class="calc-right">
+        <div class="panel-card">
+          <h2>② 我的餐盘</h2>
+          <div id="calcRows"></div>
+        </div>
+        <div class="panel-card">
+          <h2>③ 全天营养达标检查</h2>
+          <div id="calcSum"></div>
+          <p class="note-p" style="margin-top:12px;font-size:14px">目标按 65.3 kg、每日 60 分钟训练计算：热量 2400–2600 kcal、蛋白 105–115 g、碳水 ≥ 260 g（4 g/kg）、脂肪 50–80 g、午餐零盐蔬菜 ≥ 240 g。称重价按 1.67 元/两；紫米饭按整碗 ¥2 估算，酱料免费。数值为估算，误差约 ±15%。</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- TAB 1: CATALOG -->
   <section id="panel-catalog" class="tab-panel">
@@ -842,6 +893,15 @@ a { color: inherit; text-decoration: none; }
 
     /* ==================== ALL 13 CARBS: 100% SKIP IN WEIGHING BOWL ==================== */
     {
+      id: 'purple_rice', cat: 'carb', tier: 'top', badge: '★ 每日主食(单点不称重)', salt: 'zero', saltText: '💧 零盐粗粮',
+      name: '紫米燕麦杂粮饭', sub: '午餐实拍 · 单独窗口打饭',
+      unitW: '1/4碗 ≈ 75g', unitP: '整碗(≈300g) ≈ ¥2.0',
+      kcal100: '116 kcal / 100g', macro100: '碳水 25g · 蛋白 2.8g · 脂肪 0.6g · 纤维 1.8g',
+      quota: '★ 训练日吃满 1 整碗(300g)；最少 2/3 碗',
+      fn: '【核心功效】慢消化复合碳水 + 紫米花青素：补回 30 分钟力量 + 30 分钟跑步消耗的肌糖原，B 族维生素帮助能量代谢；零盐不升压。',
+      desc: '【量化结论】1/4～1/2 碗只有 22～44g 碳水、87～174 kcal，加上早晚餐全天约 1650～1750 kcal，比你每天 ≈2500 kcal 的消耗少 750 kcal 以上，碳水仅 ≈3 g/kg（训练日建议 4～5 g/kg）。吃满 1 碗只多花约 1 元，是全场性价比最高的热量来源。'
+    },
+    {
       id: 'iron_yam', cat: 'carb', tier: 'warn', badge: '▲ 压秤不值(秋葵平替)', salt: 'zero', saltText: '💧 零盐纯蒸',
       name: '蒸带皮铁棍山药段', sub: '微距图12正中',
       unitW: '2小段(带皮) ≈ 100g', unitP: '≈ ¥3.34 / 2段！',
@@ -1211,6 +1271,98 @@ a { color: inherit; text-decoration: none; }
     });
   }
   lb.onclick = () => { lb.classList.remove("open"); lbImg.src = ""; };
+
+
+  /* ===== Calculator ===== */
+  const BASE = { kcal: 1300, p: 57, c: 179, f: 43 };
+  const T = { kcal: [2400, 2600], p: [105, 115], c: [260, 340], f: [50, 80], veg: 240 };
+  function num(str, re) { const m = (str || "").match(re); return m ? parseFloat(m[1]) : null; }
+  function unitG(d) {
+    const m = d.unitW.match(/≈\s*(\d+)(?:[–-](\d+))?\s*g/);
+    if (!m) return 15;
+    return m[2] ? (parseFloat(m[1]) + parseFloat(m[2])) / 2 : parseFloat(m[1]);
+  }
+  function unitLabel(d) { return d.unitW.split("≈")[0].trim() || "份"; }
+  const isVeg = d => d.cat === "green" || d.cat === "veg";
+  const NUT = {};
+  DISHES.forEach(d => {
+    const kcal = num(d.kcal100, /(\d+)\s*kcal/) || 0;
+    let p = num(d.macro100, /蛋白\s*~?([\d.]+)/);
+    let c = num(d.macro100, /碳水\s*~?([\d.]+)/);
+    let f = num(d.macro100, /脂肪\s*~?([\d.]+)/);
+    if (p === null) p = isVeg(d) ? 1.8 : 0;
+    if (c === null) c = isVeg(d) ? Math.max(0, (kcal - p * 4) / 4 * 0.85) : 0;
+    if (f === null) f = isVeg(d) ? 0.3 : 0;
+    const g = unitG(d);
+    const price = d.cat === "sauce" ? 0 : d.id === "purple_rice" ? 0.5 : g * 0.0334;
+    NUT[d.id] = { d, g, kcal, p, c, f, price };
+  });
+  const cart = {};
+  const PRESETS = {
+    std: { chicken_breast: 7, spinach: 1, broccoli: 4, okra: 3, bok_choy: 2, bell_pepper: 3, carrot: 3, cherry_tomato: 2, purple_rice: 2 },
+    full: { chicken_breast: 7, spinach: 1, broccoli: 4, okra: 3, bok_choy: 2, bell_pepper: 3, carrot: 3, cherry_tomato: 2, purple_rice: 4 }
+  };
+  function renderPick() {
+    const q = document.getElementById("calcSearch").value.trim().toLowerCase();
+    const order = { top: 0, good: 1, warn: 2 };
+    const list = DISHES.filter(d => !q || d.name.toLowerCase().includes(q)).sort((a, b) => order[a.tier] - order[b.tier]);
+    document.getElementById("calcPick").innerHTML = list.map(d => {
+      const n = NUT[d.id];
+      const priceTxt = d.cat === "sauce" ? "免费" : "¥" + n.price.toFixed(2);
+      return `<button type="button" class="pick-item" data-add="${d.id}"><span><strong>＋ ${d.name}</strong><br><small>${unitLabel(d)} ≈ ${Math.round(n.g)}g · ${priceTxt} · ${Math.round(n.kcal * n.g / 100)} kcal · 蛋白 ${(n.p * n.g / 100).toFixed(1)}g</small></span><span class="badge ${d.tier === "top" ? "badge-top" : d.tier === "good" ? "badge-good" : "badge-warn"}">${d.tier === "top" ? "必夹" : d.tier === "good" ? "可选" : "少碰"}</span></button>`;
+    }).join("");
+  }
+  function meter(label, val, lo, hi, unit) {
+    let st, cls, color;
+    if (val < lo) { st = "不足 " + Math.round(lo - val) + unit; cls = "st-low"; color = "#d97706"; }
+    else if (val > hi) { st = "超出 " + Math.round(val - hi) + unit; cls = "st-high"; color = "#dc2626"; }
+    else { st = "达标"; cls = "st-ok"; color = "#16a34a"; }
+    const pct = Math.min(100, val / hi * 100);
+    return `<div class="meter"><div class="meter-top"><span>${label}：<strong>${Math.round(val)}</strong> / ${lo}–${hi} ${unit}</span><span class="${cls}">${st}</span></div><div class="meter-bar"><i style="width:${pct}%;background:${color}"></i></div></div>`;
+  }
+  function renderCalc() {
+    const ids = Object.keys(cart).filter(k => cart[k] > 0);
+    let tg = 0, tp = 0, tk = 0, tpr = 0, tc = 0, tf = 0, veg = 0, highSalt = [], midG = 0;
+    const rows = ids.map(id => {
+      const n = NUT[id], cnt = cart[id], g = n.g * cnt;
+      const k = n.kcal * g / 100, pr = n.p * g / 100, price = n.price * cnt;
+      tg += g; tk += k; tpr += pr; tc += n.c * g / 100; tf += n.f * g / 100; tp += price;
+      if (isVeg(n.d) && n.d.salt !== "high") veg += g;
+      if (n.d.salt === "high") highSalt.push(n.d.name);
+      if (n.d.salt === "mid") midG += g;
+      return `<div class="calc-row"><span>${n.d.name}<br><small style="color:var(--dim)">${unitLabel(n.d)} × ${cnt}</small></span><span class="stepper"><button type="button" data-dec="${id}">−</button><b>${cnt}</b><button type="button" data-add="${id}">＋</button></span><span class="mono">${Math.round(g)}g</span><span class="mono">¥${price.toFixed(2)}</span><span class="mono">蛋白 ${pr.toFixed(1)}g</span></div>`;
+    }).join("");
+    document.getElementById("calcRows").innerHTML = (rows || '<p class="note-p">还没加菜。点左侧菜品或载入标准盘。</p>') +
+      `<div class="calc-total"><span>午餐合计 ${Math.round(tg)} g · ${Math.round(tk)} kcal</span><span>¥${tp.toFixed(2)}</span></div>`;
+    const b = document.getElementById("calcBase").checked ? BASE : { kcal: 0, p: 0, c: 0, f: 0 };
+    const K = tk + b.kcal, P = tpr + b.p, C = tc + b.c, F = tf + b.f;
+    const alerts = [];
+    if (P < T.p[0]) { const need = (T.p[0] - P) / 0.285; alerts.push(`蛋白还差 ${Math.round(T.p[0] - P)} g：再夹约 ${Math.ceil(need / 20)} 片原味鸡胸（≈${Math.round(need)} g / ¥${(need * 0.0334).toFixed(2)}）。`); }
+    if (C < T.c[0]) { const bowls = (T.c[0] - C) / 75; alerts.push(`碳水还差 ${Math.round(T.c[0] - C)} g：多打约 ${Math.ceil(bowls * 4) / 4} 碗紫米饭最划算（整碗只要 ¥2）。`); }
+    if (K < T.kcal[0]) alerts.push(`全天热量缺口 ≈ ${Math.round(T.kcal[0] - K)} kcal。长期这样会掉肌肉、恢复变慢，优先加紫米饭。`);
+    if (veg < T.veg) alerts.push(`零盐蔬菜 ${Math.round(veg)} g，还差 ${Math.round(T.veg - veg)} g：优先加菠菜、西兰花、上海青。`);
+    if (highSalt.length) alerts.push(`含重盐/高油品：${highSalt.join("、")}。有高血压史，建议换掉。`);
+    if (midG > 60) alerts.push(`已调味菜/肉共 ${Math.round(midG)} g，超过 60 g 借味上限，注意控盐。`);
+    if (!alerts.length && ids.length) alerts.push("全部达标，这一盘可以直接去称重。");
+    document.getElementById("calcSum").innerHTML =
+      meter("热量", K, T.kcal[0], T.kcal[1], " kcal") + meter("蛋白质", P, T.p[0], T.p[1], " g") +
+      meter("碳水", C, T.c[0], T.c[1], " g") + meter("脂肪", F, T.f[0], T.f[1], " g") +
+      meter("午餐零盐蔬菜", veg, T.veg, 400, " g") +
+      `<div class="calc-alerts">${alerts.map(a => `<div class="${a.startsWith("全部达标") ? "ok" : ""}">${a}</div>`).join("")}</div>`;
+  }
+  document.getElementById("panel-calc").addEventListener("click", e => {
+    const a = e.target.closest("[data-add]"), dcr = e.target.closest("[data-dec]"), pr = e.target.closest("[data-preset]");
+    if (a) cart[a.dataset.add] = (cart[a.dataset.add] || 0) + 1;
+    else if (dcr) cart[dcr.dataset.dec] = Math.max(0, (cart[dcr.dataset.dec] || 0) - 1);
+    else if (pr) { Object.keys(cart).forEach(k => delete cart[k]); if (PRESETS[pr.dataset.preset]) Object.assign(cart, PRESETS[pr.dataset.preset]); }
+    else return;
+    renderCalc();
+  });
+  document.getElementById("calcBase").addEventListener("change", renderCalc);
+  document.getElementById("calcSearch").addEventListener("input", renderPick);
+  Object.assign(cart, PRESETS.std);
+  renderPick();
+  renderCalc();
 
   renderDishes();
   renderParamTable();
