@@ -1155,7 +1155,7 @@ a { color: inherit; text-decoration: none; }
       return `
         <article class="dish-card tier-${d.tier}">
           <div class="dish-top">
-            <img src="./crops/${d.id}.jpg" data-hd="./crops/${d.id}_hd.jpg" class="dish-thumb zoomable" loading="lazy" alt="${d.name}" />
+            <img src="./crops/${d.id}.webp" data-hd="./crops/${d.id}_hd.webp" class="dish-thumb zoomable" loading="lazy" alt="${d.name}" />
             <div class="dish-meta">
               <div class="dish-badges">
                 <span class="badge ${bCls}">${d.badge}</span>
@@ -1240,7 +1240,7 @@ a { color: inherit; text-decoration: none; }
   function renderFullBars() {
     document.getElementById("fullBarGrid").innerHTML = FULL_BARS.map(b => `
       <article class="bar-card">
-        <img src="./preview/${b.key}.jpg" data-hd="./preview/${b.key}.jpg" class="zoomable" loading="lazy" alt="${b.title}" />
+        <img src="./preview/${b.key}.webp" data-hd="./preview/${b.key}.webp" class="zoomable" loading="lazy" alt="${b.title}" />
         <div class="bar-body">
           <div class="bar-head">
             <h3>${b.title}</h3>
