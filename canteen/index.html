@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<title>食堂 1.67元/两 轻食称重 51 品功效与低盐控压图鉴 — TSIEN BO · Space Partition</title>
-<meta name="description" content="专为高血压预防（DASH 高钾高镁低钠标准）、护胃防反酸与耐力力量训练定制的食堂 51 道单品生理功效、含盐量分级与夹菜指南。" />
+<title>食堂 1.67元/两 轻食称重 51 品量化参数与夹菜配额图鉴 — TSIEN BO · Space Partition</title>
+<meta name="description" content="食堂 51 道单品精确单件克重、1.67元/两折算价格、每100g热量/蛋白质参数表，以及65.3kg每日108g蛋白质夹肉片数精确配额。" />
 <meta name="theme-color" content="#0c0c0b" />
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c0c0b'/%3E%3Ccircle cx='32' cy='32' r='18' stroke='%23d4ff3a' stroke-width='4' fill='none'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%23d4ff3a'/%3E%3C/svg%3E" />
 <style>
@@ -47,7 +47,7 @@ body {
   color: var(--fg);
   font-family: var(--sans);
   font-size: 18px;
-  line-height: 1.68;
+  line-height: 1.66;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   transition: background 0.3s, color 0.3s;
@@ -86,59 +86,58 @@ a { color: inherit; text-decoration: none; }
 }
 .pill-btn:hover { background: #d4ff3a; border-color: #d4ff3a; color: #0c0c0b; }
 
-.page { max-width: 1440px; margin: 0 auto; padding: 36px 28px 100px; }
+.page { max-width: 1460px; margin: 0 auto; padding: 34px 28px 100px; }
 
 /* Masthead */
 .hero-card {
   background: var(--bg-2);
   border: 1px solid var(--line);
   border-radius: 22px;
-  padding: 30px 34px;
+  padding: 28px 32px;
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px;
-  margin-bottom: 24px;
+  margin-bottom: 22px;
 }
-.hero-tags { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
-.tag-price {
-  background: #15803d; color: #ffffff;
-  font-weight: 800; font-size: 14.5px; padding: 5px 13px; border-radius: 999px;
-}
-.tag-dash {
-  background: #0f766e; color: #ffffff;
-  font-weight: 800; font-size: 14.5px; padding: 5px 13px; border-radius: 999px;
-}
-.hero-title { margin: 0; font-size: clamp(25px, 3vw, 38px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.22; }
-.hero-sub { margin: 10px 0 0; font-size: 17px; color: var(--mut); line-height: 1.6; }
+.hero-tags { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+.tag-price { background: #15803d; color: #ffffff; font-weight: 800; font-size: 14.5px; padding: 5px 13px; border-radius: 999px; }
+.tag-dash { background: #0f766e; color: #ffffff; font-weight: 800; font-size: 14.5px; padding: 5px 13px; border-radius: 999px; }
+.hero-title { margin: 0; font-size: clamp(24px, 2.9vw, 36px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.22; }
+.hero-sub { margin: 8px 0 0; font-size: 16.5px; color: var(--mut); line-height: 1.6; }
 .score-box {
   background: var(--bg-3); border: 1px solid var(--line-strong);
-  border-radius: 18px; padding: 16px 24px; text-align: right; min-width: 210px;
+  border-radius: 18px; padding: 16px 22px; text-align: right; min-width: 230px;
 }
 .score-label { font-size: 13.5px; color: var(--mut); font-weight: 700; }
-.score-val { font-family: var(--mono); font-size: 32px; font-weight: 800; color: #22c55e; line-height: 1.2; margin-top: 4px; }
+.score-val { font-family: var(--mono); font-size: 28px; font-weight: 800; color: #22c55e; line-height: 1.25; margin-top: 4px; }
 [data-paper="light"] .score-val { color: #15803d; }
 
-/* Priority Rule Banner */
-.rule-banner {
+/* Daily Protein & Plate Quota Calculator Box */
+.quota-card {
   background: var(--bg-2); border: 2px solid #15803d;
-  border-radius: 18px; padding: 20px 24px; margin-bottom: 26px;
-  display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;
+  border-radius: 20px; padding: 22px 26px; margin-bottom: 26px;
 }
-.rule-col { display: flex; flex-direction: column; gap: 6px; }
-.rule-col h4 { margin: 0; font-size: 17px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
-.rule-col p { margin: 0; font-size: 15.5px; color: var(--mut); line-height: 1.58; }
-.rule-col strong { color: var(--fg); }
+.quota-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.quota-head h2 { margin: 0; font-size: 20.5px; font-weight: 800; color: var(--fg); }
+.quota-head span { font-family: var(--mono); font-size: 14px; color: #16a34a; font-weight: 700; }
+[data-paper="light"] .quota-head span { color: #15803d; }
+.quota-steps { display: grid; grid-template-columns: 1.15fr 1.15fr 1fr; gap: 16px; }
+.q-box { background: var(--bg-3); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; font-size: 15.5px; line-height: 1.62; color: var(--mut); }
+.q-box strong { color: var(--fg); }
+.q-title { font-size: 16.5px; font-weight: 800; color: var(--fg); margin-bottom: 6px; display: flex; align-items: center; justify-content: space-between; }
+.q-highlight { font-family: var(--mono); font-weight: 800; color: #16a34a; background: rgba(22,163,74,0.13); padding: 2px 8px; border-radius: 6px; font-size: 14px; }
+[data-paper="light"] .q-highlight { color: #15803d; background: #dcfce7; }
 
 /* Main Tabs */
 .tabs-bar {
   display: flex; flex-wrap: wrap; gap: 12px;
   border-bottom: 1px solid var(--line);
-  padding-bottom: 18px; margin-bottom: 26px;
+  padding-bottom: 18px; margin-bottom: 24px;
 }
 .tab-btn {
   border: 1px solid var(--line-strong);
   background: var(--bg-2);
   color: var(--mut);
   font-family: var(--sans);
-  font-size: 17px;
+  font-size: 16.5px;
   font-weight: 700;
   padding: 12px 20px;
   border-radius: 14px;
@@ -155,7 +154,7 @@ a { color: inherit; text-decoration: none; }
 .tab-panel { display: block; }
 .tab-panel.hidden { display: none; }
 
-/* Filter & Search & Dish Cards */
+/* Filter & Search */
 .filter-bar {
   background: var(--bg-2); border: 1px solid var(--line);
   border-radius: 18px; padding: 18px 22px;
@@ -166,7 +165,7 @@ a { color: inherit; text-decoration: none; }
 .cat-group { display: flex; flex-wrap: wrap; gap: 9px; }
 .cat-btn {
   border: 1px solid var(--line-strong); background: var(--bg-3); color: var(--fg);
-  font-family: var(--sans); font-size: 15.5px; font-weight: 700;
+  font-family: var(--sans); font-size: 15px; font-weight: 700;
   padding: 9px 15px; border-radius: 12px; cursor: pointer; transition: all 0.18s;
 }
 .cat-btn:hover { border-color: var(--fg); }
@@ -175,15 +174,15 @@ a { color: inherit; text-decoration: none; }
 .filter-bottom { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
 .search-box {
   padding: 9px 14px; border-radius: 10px; border: 1px solid var(--line-strong);
-  background: var(--bg-3); color: var(--fg); font-family: inherit; font-size: 15.5px; width: 320px; max-width: 100%;
+  background: var(--bg-3); color: var(--fg); font-family: inherit; font-size: 15.5px; width: 330px; max-width: 100%;
 }
 .search-box:focus { outline: none; border-color: #2563eb; }
 
-.legend-group { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 14.5px; }
+.legend-group { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 14px; }
 .badge {
   display: inline-flex; align-items: center;
   padding: 5px 11px; border-radius: 8px;
-  font-size: 14px; font-weight: 800; letter-spacing: 0.01em; line-height: 1.25;
+  font-size: 13.5px; font-weight: 800; letter-spacing: 0.01em; line-height: 1.25;
 }
 .badge-top { background: var(--top-bg); color: var(--top-fg); }
 .badge-good { background: var(--good-bg); color: var(--good-fg); }
@@ -191,8 +190,8 @@ a { color: inherit; text-decoration: none; }
 
 .salt-tag {
   display: inline-flex; align-items: center;
-  padding: 3px 9px; border-radius: 6px;
-  font-size: 13px; font-weight: 700; margin-left: 6px;
+  padding: 3px 8px; border-radius: 6px;
+  font-size: 12.5px; font-weight: 700;
   border: 1px solid var(--line-strong);
 }
 .salt-zero { background: rgba(22, 163, 74, 0.14); color: #16a34a; border-color: rgba(22, 163, 74, 0.35); }
@@ -202,6 +201,7 @@ a { color: inherit; text-decoration: none; }
 .salt-high { background: rgba(245, 158, 11, 0.18); color: #fbbf24; border-color: rgba(245, 158, 11, 0.45); }
 [data-paper="light"] .salt-high { color: #b45309; background: #fef3c7; }
 
+/* Dish Cards with Quantitative Spec Grid! */
 .dish-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
 .dish-card {
   background: var(--bg-2); border: 1px solid var(--line);
@@ -209,51 +209,70 @@ a { color: inherit; text-decoration: none; }
   transition: transform 0.2s, border-color 0.2s;
 }
 .dish-card:hover { transform: translateY(-3px); border-color: var(--line-strong); }
-.dish-top { display: flex; align-items: center; gap: 16px; padding: 18px 20px; }
+.dish-top { display: flex; align-items: center; gap: 16px; padding: 18px 20px 14px; }
 .dish-thumb {
-  width: 126px; height: 126px; border-radius: 14px;
+  width: 122px; height: 122px; border-radius: 14px;
   object-fit: cover; flex-shrink: 0; border: 1px solid var(--line-strong);
   cursor: zoom-in;
 }
 .dish-meta { min-width: 0; flex: 1; }
-.dish-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
-.dish-name { margin: 9px 0 4px; font-size: 21px; font-weight: 800; line-height: 1.28; color: var(--fg); }
-.dish-pos { font-family: var(--mono); font-size: 13px; color: var(--mut); }
+.dish-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.dish-name { margin: 8px 0 3px; font-size: 20.5px; font-weight: 800; line-height: 1.28; color: var(--fg); }
+.dish-pos { font-family: var(--mono); font-size: 12.5px; color: var(--mut); }
+
+/* 4-Cell Quantitative Parameter Strip inside every card */
+.spec-strip {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px;
+  padding: 0 20px 14px;
+}
+.spec-cell {
+  background: var(--bg-3); border: 1px solid var(--line);
+  border-radius: 9px; padding: 7px 10px;
+  display: flex; flex-direction: column; gap: 1px;
+}
+.spec-k { font-size: 11.5px; color: var(--dim); font-weight: 700; letter-spacing: 0.02em; }
+.spec-v { font-family: var(--mono); font-size: 14px; font-weight: 800; color: var(--fg); line-height: 1.3; }
+.spec-v.hi-green { color: #16a34a; }
+[data-paper="light"] .spec-v.hi-green { color: #15803d; }
+.spec-v.hi-blue { color: #3b82f6; }
+[data-paper="light"] .spec-v.hi-blue { color: #1d4ed8; }
+.spec-v.hi-warn { color: #f59e0b; }
+[data-paper="light"] .spec-v.hi-warn { color: #b45309; }
+
 .dish-body {
   padding: 14px 20px 20px; border-top: 1px solid var(--line);
-  font-size: 16.5px; color: var(--mut); line-height: 1.66; flex: 1;
+  font-size: 16px; color: var(--mut); line-height: 1.65; flex: 1;
   display: flex; flex-direction: column; gap: 8px;
 }
-.fn-line { color: var(--fg); font-size: 16px; background: var(--bg-3); padding: 8px 12px; border-radius: 10px; border-left: 3px solid #15803d; }
+.fn-line { color: var(--fg); font-size: 15.5px; background: var(--bg-3); padding: 8px 12px; border-radius: 10px; border-left: 3px solid #15803d; }
 .dish-card.tier-good .fn-line { border-left-color: #2563eb; }
 .dish-card.tier-warn .fn-line { border-left-color: #f59e0b; }
 
-/* Panels & Layouts */
-.meal-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-bottom: 26px; }
-.meal-card { background: var(--bg-2); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; }
-.meal-card img { width: 100%; height: 320px; object-fit: cover; display: block; border-bottom: 1px solid var(--line); cursor: zoom-in; }
-.meal-body { padding: 22px 24px; flex: 1; }
-.meal-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
-.meal-head h3 { margin: 0; font-size: 20.5px; font-weight: 800; }
-.meal-pill { font-family: var(--mono); font-size: 13.5px; font-weight: 700; padding: 4px 10px; border-radius: 8px; background: var(--bg-3); color: var(--fg); border: 1px solid var(--line); }
-.meal-body p { margin: 0; font-size: 16.5px; color: var(--mut); line-height: 1.65; }
-.meal-body strong { color: var(--fg); }
+/* Full Table Tab */
+.table-wrap { background: var(--bg-2); border: 1px solid var(--line); border-radius: 18px; overflow-x: auto; }
+.param-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 15px; }
+.param-table th {
+  padding: 13px 14px; background: var(--bg-3); border-bottom: 1px solid var(--line-strong);
+  font-family: var(--mono); font-size: 13px; color: var(--mut); white-space: nowrap;
+}
+.param-table td { padding: 11px 14px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.param-table tr:hover td { background: var(--bg-3); }
+.mono-td { font-family: var(--mono); font-size: 14px; white-space: nowrap; }
 
+/* Panels & Layouts */
 .audit-two { display: grid; grid-template-columns: 1fr 1.1fr; gap: 22px; }
 .panel-card { background: var(--bg-2); border: 1px solid var(--line); border-radius: 20px; padding: 26px 28px; }
 .panel-card h2 { margin: 0 0 16px; font-size: 22px; font-weight: 800; }
-.note-p { font-size: 16.8px; color: var(--mut); line-height: 1.7; margin: 0; }
+.note-p { font-size: 16.5px; color: var(--mut); line-height: 1.7; margin: 0; }
 .note-p strong { color: var(--fg); }
-
 .tweak-list { display: flex; flex-direction: column; gap: 14px; }
 .tweak-item { background: var(--bg-3); border-radius: 14px; padding: 16px 18px; border-left: 5px solid #2563eb; }
 .tweak-item.warn { border-left-color: #f59e0b; }
 .tweak-item.good { border-left-color: #16a34a; }
 .tweak-title { font-size: 17.5px; font-weight: 800; margin-bottom: 6px; color: var(--fg); }
-.tweak-desc { font-size: 16px; color: var(--mut); line-height: 1.65; }
+.tweak-desc { font-size: 15.8px; color: var(--mut); line-height: 1.65; }
 .tweak-desc strong { color: var(--fg); }
 
-/* Full Counter Photos */
 .bar-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
 .bar-card { background: var(--bg-2); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; }
 .bar-card img { width: 100%; height: 400px; object-fit: cover; display: block; border-bottom: 1px solid var(--line); cursor: zoom-in; }
@@ -283,16 +302,16 @@ a { color: inherit; text-decoration: none; }
 }
 
 @media (max-width: 1120px) {
-  .dish-grid, .rule-banner { grid-template-columns: repeat(2, 1fr); }
-  .meal-grid, .audit-two { grid-template-columns: 1fr; }
+  .dish-grid, .quota-steps { grid-template-columns: repeat(2, 1fr); }
+  .audit-two { grid-template-columns: 1fr; }
 }
 @media (max-width: 740px) {
   body { font-size: 17px; }
   .nav { padding: 14px 18px; }
   .page { padding: 24px 16px 70px; }
   .hero-card { padding: 22px 20px; }
-  .dish-grid, .bar-grid, .rule-banner { grid-template-columns: 1fr; }
-  .dish-thumb { width: 108px; height: 108px; }
+  .dish-grid, .bar-grid, .quota-steps { grid-template-columns: 1fr; }
+  .dish-thumb { width: 106px; height: 106px; }
   .dish-name { font-size: 19.5px; }
 }
 </style>
@@ -302,7 +321,7 @@ a { color: inherit; text-decoration: none; }
 <div class="read-bar"><i id="readProgress"></i></div>
 
 <header class="nav">
-  <a href="../" class="logo">TB<sup>®</sup> <span class="logo-sep">/</span> <span class="logo-sub">DASH LOW-SODIUM &amp; TRAINING NUTRITION</span></a>
+  <a href="../" class="logo">TB<sup>®</sup> <span class="logo-sep">/</span> <span class="logo-sub">QUANTITATIVE CANTEEN SPECS · 1.67¥/50G</span></a>
   <div class="nav-right">
     <button class="pill-btn" id="btnPaper" type="button">切换浅色 / 深色</button>
     <a class="pill-btn" href="../">← 返回主页</a>
@@ -313,39 +332,53 @@ a { color: inherit; text-decoration: none; }
   <section class="hero-card">
     <div>
       <div class="hero-tags">
-        <span class="tag-price">1.67 元 / 两 (50g) 称重轻食专窗</span>
-        <span class="tag-dash">♥ DASH 低盐稳压 · 护胃防反酸定制版</span>
+        <span class="tag-price">统一称重单价：1.67 元 / 两 (50g) ＝ 0.0334 元 / 克</span>
+        <span class="tag-dash">♥ 全 51 品克重 · 折算单价 · 热量 · 蛋白质 · 夹取片数全量化</span>
       </div>
-      <h1 class="hero-title">食堂 51 品精确功效、含盐量分级与每日夹菜优先级</h1>
-      <p class="hero-sub">结合你的<strong>既往高血压史（严格控钠、高钾高镁排钠）</strong>、<strong>胃食管防反流</strong>与<strong>每日 60 分钟力量+跑步</strong>，每一道菜均标注【核心生理功效】与【盐度等级】</p>
+      <h1 class="hero-title">食堂 51 品量化参数字典 &amp; 每日夹肉片数精确配额</h1>
+      <p class="hero-sub">每张卡片均标明：<strong>① 单片/单朵估算克重与折算人民币价格</strong>、<strong>② 每 100g 热量(kcal)与宏量营养素</strong>、<strong>③ 你每天中午具体该夹几片/几朵</strong></p>
     </div>
     <div class="score-box">
-      <div class="score-label">每日 ★ 必夹清淡基底</div>
-      <div class="score-val">9 款零盐原味</div>
+      <div class="score-label">午餐原味鸡胸肉精确配额</div>
+      <div class="score-val">6–8 片 (≈140g)</div>
     </div>
   </section>
 
-  <!-- Clear 3-Tier Priority Definition Banner -->
-  <section class="rule-banner">
-    <div class="rule-col">
-      <h4><span class="badge badge-top">⚡ 档口 15 秒终极夹菜铁律</span></h4>
-      <p><strong>称重盘只买两样东西：</strong>① 上层抓<strong>原味鸡胸肉</strong>（最多搭2小块调味肉借味）；② 下层抓<strong>8款零盐白灼/生鲜菜</strong>（菠菜、西兰花、秋葵、上海青、西芹、彩椒、紫甘蓝、胡萝卜）。<strong>不拿鸡蛋、不舀玉米山药等任何碳水、不淋瓶装酱！</strong></p>
+  <!-- Exact Daily Protein & Lunch Plate Math Box -->
+  <section class="quota-card">
+    <div class="quota-head">
+      <h2>🎯 核心算账：只夹「香煎原味鸡胸肉」，中午到底夹几片就能满足全天蛋白质？</h2>
+      <span>体重 65.3 kg × 1.65 g/kg 黄金增肌恢复线 ＝ 每日总目标 105–108 g 蛋白质</span>
     </div>
-    <div class="rule-col">
-      <h4><span class="badge badge-good">💰 性价比降维打击原则</span></h4>
-      <p><strong>1.67元/两的额度绝不买碳水和鸡蛋！</strong>碳水全交给 <strong>1–2元大碗紫米燕麦饭 + 早晚1.5元整根红薯</strong>（单价仅称重碳水的1/4）；鸡蛋全交给<strong>早晚1元带壳水煮蛋</strong>（称重去壳蛋压秤合1.8元/颗，血亏）！</p>
-    </div>
-    <div class="rule-col">
-      <h4><span class="badge badge-warn">♥ 护眼 &amp; 控血压双闭环</span></h4>
-      <p>长时间盯电脑<strong>根本无需舀玉米</strong>——必夹<strong>菠菜的护眼叶黄素(12mg/100g)是玉米的15倍</strong>，配合<strong>早晚4颗蛋黄(3倍高吸收率叶黄素) + 胡萝卜维A</strong>已达顶配；全盘零盐高钾镁主动排钠稳血压！</p>
+    <div class="quota-steps">
+      <div class="q-box">
+        <div class="q-title"><span>1. 早晚餐 + 主食已保底</span><span class="q-highlight">已拿 66 g 蛋白</span></div>
+        • <strong>早晚共 4 颗 1元水煮蛋</strong>：4 × 6.5g ＝ <strong>26 g</strong><br>
+        • <strong>早晚共 2 杯浓牛奶(各40g粉)</strong>：2 × 10g ＝ <strong>20 g</strong><br>
+        • <strong>早2晚1共 3 根1.5元红薯 + 1根香蕉</strong>：≈ <strong>9 g</strong><br>
+        • <strong>中午 1大碗紫米燕麦饭(300g) + 220g绿菜</strong>：≈ <strong>11 g</strong>
+      </div>
+      <div class="q-box">
+        <div class="q-title"><span>2. 中午鸡胸肉只需补缺口</span><span class="q-highlight">缺口 40–42 g 蛋白</span></div>
+        • 香煎熟鸡胸肉每 100g 含 <strong>~28–29 g 纯蛋白</strong>（165 kcal）<br>
+        • 补齐 40g 蛋白所需熟肉重：40 ÷ 0.285 ≈ <strong>140 g（即 2.8 两）</strong><br>
+        • 按图11斜切大片（每片约 <strong>18–22 g</strong>）折算：<br>
+        👉 <strong>每天中午只需夹 6 ～ 8 大片原味鸡胸肉（约 4.68 元）！</strong>
+      </div>
+      <div class="q-box">
+        <div class="q-title"><span>3. 你的完美一盘称重总账</span><span class="q-highlight">总计 ~13.5 元 + 饭</span></div>
+        • <strong>上层纯肉 (140g / 4.7元)</strong>：6–8 片原味鸡胸（或 5片原味鸡胸 + 2小块烤鸡腿借味）<br>
+        • <strong>下层8种零盐菜 (240g / 8.0元)</strong>：菠菜50g + 西兰花4朵(60g) + 秋葵3根(35g) + 上海青40g + 西芹/彩椒/紫甘蓝/胡萝卜共55g
+      </div>
     </div>
   </section>
 
   <!-- Main Tabs -->
   <div class="tabs-bar">
-    <button type="button" data-tab="catalog" class="tab-btn active">1. 51 品生理功效 &amp; 盐度分级图鉴</button>
-    <button type="button" data-tab="dash_guide" class="tab-btn">2. 高血压史「控钠排钠」夹菜与酱料铁律</button>
-    <button type="button" data-tab="fullbars" class="tab-btn">3. 15 张档口全景与微距位置对照</button>
+    <button type="button" data-tab="catalog" class="tab-btn active">1. 51 品图文参数卡（克重 / 价格 / 卡路里 / 蛋白质 / 夹几片）</button>
+    <button type="button" data-tab="param_table" class="tab-btn">2. 全 51 品参数总表（一表横评单价与热量密度）</button>
+    <button type="button" data-tab="dash_guide" class="tab-btn">3. 15 秒夹菜铁律 &amp; 控盐防反流指南</button>
+    <button type="button" data-tab="fullbars" class="tab-btn">4. 档口微距与官方台牌实拍图</button>
   </div>
 
   <!-- TAB 1: CATALOG -->
@@ -354,20 +387,20 @@ a { color: inherit; text-decoration: none; }
       <div class="filter-top">
         <div class="cat-group" id="catFilters">
           <button type="button" data-cat="all" class="cat-btn active">全部 (51)</button>
-          <button type="button" data-cat="must" class="cat-btn">★ 只看每日必夹清淡基底 (9)</button>
-          <button type="button" data-cat="zerosalt" class="cat-btn">💧 零盐白灼/生鲜菜 (16)</button>
-          <button type="button" data-cat="protein" class="cat-btn">🥩 肉蛋蛋白区 (10)</button>
+          <button type="button" data-cat="must" class="cat-btn">★ 每日必夹清淡基底 (9)</button>
+          <button type="button" data-cat="zerosalt" class="cat-btn">💧 零盐白灼/生鲜 (16)</button>
+          <button type="button" data-cat="protein" class="cat-btn">🥩 肉蛋蛋白 (10)</button>
           <button type="button" data-cat="green" class="cat-btn">🥬 绿叶与十字花科 (9)</button>
-          <button type="button" data-cat="veg" class="cat-btn">🍄 菌藻与彩蔬区 (13)</button>
-          <button type="button" data-cat="carb" class="cat-btn">🍠 粗粮主食与意面 (13)</button>
-          <button type="button" data-cat="sauce" class="cat-btn">🫙 酱料含钠红黑榜 (6)</button>
+          <button type="button" data-cat="veg" class="cat-btn">🍄 菌藻与彩蔬 (13)</button>
+          <button type="button" data-cat="carb" class="cat-btn">🍠 粗粮与主食 (13)</button>
+          <button type="button" data-cat="sauce" class="cat-btn">🫙 酱料热量含钠榜 (6)</button>
         </div>
       </div>
       <div class="filter-bottom">
-        <input type="text" id="dishSearch" class="search-box" placeholder="🔍 搜菜名 / 功效（如：降压、排钠、护胃、铁、钾、无盐）..." />
+        <input type="text" id="dishSearch" class="search-box" placeholder="🔍 搜菜名 / 参数 / 功效（如：鸡胸、kcal、叶黄素、降压）..." />
         <div class="legend-group">
           <span class="salt-tag salt-zero">💧 零盐原味/白灼</span>
-          <span class="salt-tag salt-mid">🧂 已加盐调味(限1款)</span>
+          <span class="salt-tag salt-mid">🧂 已加盐调味(限小撮)</span>
           <span class="salt-tag salt-high">⚠️ 重盐高钠/高油</span>
         </div>
       </div>
@@ -376,61 +409,82 @@ a { color: inherit; text-decoration: none; }
     <div id="dishGrid" class="dish-grid"></div>
   </section>
 
-  <!-- TAB 2: DASH & LOW-SODIUM GUIDE -->
+  <!-- TAB 2: FULL QUANTITATIVE COMPARISON TABLE -->
+  <section id="panel-param_table" class="tab-panel hidden">
+    <p class="note-p" style="margin-bottom:16px">注：台沿已贴标菜品采用<strong>食堂官方热量牌数值</strong>，其余菜品基于《中国食物成分表（第6版）》熟重实测均值计算；价格统一按 <strong>1.67 元 / 50g（0.0334 元/g）</strong> 精确折算（挤瓶酱料为称重后免费自取，计 0 元但计入热量与钠）：</p>
+    <div class="table-wrap">
+      <table class="param-table">
+        <thead>
+          <tr>
+            <th>评级</th>
+            <th>菜品名称</th>
+            <th>盐度</th>
+            <th>单件参考克重</th>
+            <th>折算单件价格</th>
+            <th>每100g热量</th>
+            <th>每100g宏量营养</th>
+            <th>每次建议夹取配额</th>
+          </tr>
+        </thead>
+        <tbody id="paramTbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- TAB 3: DASH & LOW-SODIUM GUIDE -->
   <section id="panel-dash_guide" class="tab-panel hidden">
     <div class="audit-two">
       <div class="panel-card">
-        <h2>为什么你有过高血压史，只夹「★ 必夹清淡基底」是最聪明的做法？</h2>
-        <p class="note-p" style="margin-bottom:16px">
-          临床医学降压金标准叫做 <strong>DASH 饮食（Dietary Approaches to Stop Hypertension）</strong>，核心就两条：<strong>① 严控隐形钠（盐、酱油、味精、调味汁）防止水钠潴留撑高血管壁压力；② 猛补钾、镁、钙和膳食硝酸盐，主动帮肾脏把钠排出去并软化舒张血管。</strong>
-        </p>
+        <h2>⚡ 档口 15 秒终极夹菜铁律（省钱 · 控压 · 护眼 · 满蛋白）</h2>
         <div class="tweak-list">
           <div class="tweak-item good">
-            <div class="tweak-title">1. 你观察得极准：档口里的凉拌菜和风味肉其实都是“隐形藏盐大户”！</div>
-            <div class="tweak-desc">像<strong>凉拌黑木耳、凉拌龙须海藻、海带丝、脆贡菜、干锅孜然花菜</strong>，食堂后厨为了入味，全部拌了<strong>食盐、生抽酱油、味精或红油辣子</strong>；肉类里的<strong>奥尔良烤鸡腿、酱卤鸡腿、椒麻鸡丝</strong>也经过腌制。如果把这几样全夹进一个碗里，一顿饭的钠就会突破 2000mg！</div>
+            <div class="tweak-title">1. 上层纯肉：抓 6–8 片「香煎原味鸡胸肉」（≈140g / 4.68元 / 40g蛋白）</div>
+            <div class="tweak-desc">这是全场唯一<strong>极清淡低钠</strong>的高纯度白肉。如果你觉得纯原味太淡，只需改成<strong>「5 片原味鸡胸(100g) + 2 小条奥尔良烤鸡腿或黑椒鸡柳(40g)」</strong>，蛋白质同样拿满 40g，且自带咸鲜味，全程不用淋一滴瓶装咸酱！</div>
           </div>
           <div class="tweak-item good">
-            <div class="tweak-title">2. 最稳压的「80% 零盐基底 + 20% 借味」黄金公式（无需淋任何瓶装酱！）</div>
+            <div class="tweak-title">2. 下层 8 款零盐菜：抓够 ~240g（约 8.0 元，钾 >750mg 强力排钠稳血压）</div>
             <div class="tweak-desc">
-              • <strong>上层纯肉（只买高纯度蛋白质）</strong>：以<strong>香煎原味鸡胸肉</strong>为主力！若怕寡淡，最多搭 <strong>2 小块烤鸡腿或黑椒鸡柳</strong>借味，全程不挤瓶装咸酱。<br>
-              • <strong>下层纯零盐非淀粉蔬菜（8款必夹）</strong>：<strong>清焯菠菜 + 白灼绿西兰花 + 白灼整根秋葵 + 清焯上海青 + 鲜切西芹丁 + 鲜切甜彩椒 + 生紫甘蓝丝 + 胡萝卜条</strong>（想借味最多点缀 3 朵凉拌黑木耳）。<br>
-              • <strong>三大不买铁律（省钱又高效）</strong>：<strong>① 不夹水煮蛋</strong>（压秤合 1.8 元/颗，远不如早晚 1 元鸡蛋划算，且中午鸡胸肉蛋白质已封顶）；<strong>② 不夹任何碳水粗粮</strong>（山药、玉米、南瓜、紫薯、土豆、意面——全交给单点的大碗紫米燕麦饭 + 早晚 1.5 元红薯，价格便宜 4 倍且已覆盖 4 种杂粮多样性）；<strong>③ 盯电脑护眼无需舀玉米</strong>（菠菜叶黄素是玉米的 15 倍，配早晚 4 颗蛋黄高吸收率叶黄素 + 胡萝卜维 A 已是护眼天花板）！
+              • <strong>清焯菠菜 1大筷(50g / 1.67元)</strong>：拿 6mg 护眼叶黄素（顶 750g 玉米！）+ 155mg 排钠钾 + 一氧化氮涨 VO₂Max；<br>
+              • <strong>白灼西兰花 4朵(60g / 2.0元)</strong>：拿 54mg 维C + 萝卜硫素护血管抗炎；<br>
+              • <strong>白灼整根秋葵 3根(35g / 1.17元)</strong>：果胶黏蛋白护胃防反酸，中空极轻；<br>
+              • <strong>上海青 2棵(40g) + 西芹丁 15g + 甜彩椒 3块(25g) + 紫甘蓝 1撮(15g) + 胡萝卜 3根(20g)</strong>：凑齐花青素、芹菜素、维A护黏膜。
+            </div>
+          </div>
+          <div class="tweak-item warn">
+            <div class="tweak-title">3. 三大绝不花冤枉钱铁律</div>
+            <div class="tweak-desc">
+              • <strong>绝不夹称重水煮蛋</strong>（55g = 1.84元/颗，早晚食堂 1 元带壳蛋便宜近一半）；<br>
+              • <strong>绝不夹任何称重碳水</strong>（山药、玉米、南瓜、紫薯、土豆、意面——全交给单点 1–2 元的 300g 大碗紫米燕麦饭 + 早晚 1.5 元整根红薯）；<br>
+              • <strong>绝不碰重盐干锅菜与乳化沙拉酱</strong>（干锅花菜、烧椒酱、芝麻/芥末沙拉酱直接绕行）。
             </div>
           </div>
         </div>
       </div>
 
       <div class="panel-card">
-        <h2>高血压控盐视角下的「酱料台」重新审视</h2>
-        <p class="note-p" style="margin-bottom:16px">
-          一旦加入“控盐护血压”维度，<strong>所有瓶装酱料（包括 0脂油醋汁和黑椒酱）其实都是高钠盐水！</strong>
-        </p>
+        <h2>防胃酸反流 &amp; 冲泡牛奶终极备忘</h2>
         <div class="tweak-list">
           <div class="tweak-item good">
-            <div class="tweak-title">★ 最高境界（最推荐你）：不挤任何瓶装酱！靠食材原味 + 1小撮调味肉/凉菜带味</div>
-            <div class="tweak-desc">你每天早晚的红薯、鸡蛋、纯牛奶本身就是极健康的零添加盐饮食；中午只要夹了香煎鸡胸 + 两块烤鸡腿，肉汁自带的咸鲜味配白灼西兰花、菠菜和甜脆彩椒，完全够味，<strong>全天钠摄入能控制在最理想的 1500mg 以内</strong>，血管弹性最佳！</div>
+            <div class="tweak-title">1. 干湿分离（彻底告别饭后食物酸水涌上喉头）</div>
+            <div class="tweak-desc">正餐吃红薯+鸡蛋或大碗紫米饭+轻食时，<strong>饭中饭后 45–60 分钟内不喝大杯水/奶</strong>（仅抿两小口润嗓），饭后 90 分钟内不做俯卧撑不弯腰压腹。早晚那两杯 300ml 浓牛奶放到<strong>练后洗完澡空腹先喝，或课间加餐单喝</strong>。</div>
           </div>
           <div class="tweak-item">
-            <div class="tweak-title">● 如果当天全夹了零盐白水菜 + 原味鸡胸，实在太淡想淋汁：</div>
-            <div class="tweak-desc"><strong>0脂油醋汁</strong>虽然 0 脂肪，但因为加了酿造酱油和盐，每勺(15g)约含 <strong>350–450mg 钠</strong>；<strong>黑椒酱 / 韩式拌饭酱</strong>每勺也含约 <strong>300–400mg 钠</strong>。准则：<strong>「夹了调味肉/凉拌木耳海藻就不淋酱；全夹白水原味菜才点缀半勺油醋汁或黑椒酱」</strong>，二者绝不叠加！</div>
-          </div>
-          <div class="tweak-item warn">
-            <div class="tweak-title">▲ 高血压绝对禁区：鲜剁烧椒酱（盐腌剁椒底）&amp; 全部乳化沙拉酱</div>
-            <div class="tweak-desc">食堂的<strong>鲜剁青红双椒酱</strong>为了常温防坏，通常加了大量重盐和豆豉红油腌制（高钠+伤胃黏膜诱发反酸）；而芝麻/芥末/墨西哥沙拉酱是<strong>高油+高钠双毒</strong>，直接拉黑不碰！</div>
+            <div class="tweak-title">2. 300ml 浓牛奶傻瓜刻度法（每杯 10g 蛋白 + 350mg 钙）</div>
+            <div class="tweak-desc">杯中先倒 <strong>270 ml 温水(45–55°C)</strong> → 倒入约 <strong>40g 全脂奶粉</strong>（浮在水面约 1.5cm 大拇指厚一层；400g/袋装奶粉刚好够泡 10 杯＝喝 5 天）→ 搅匀刚好到 <strong>300 ml</strong>！</div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- TAB 3: FULL COUNTER PHOTOS -->
+  <!-- TAB 4: FULL COUNTER PHOTOS -->
   <section id="panel-fullbars" class="tab-panel hidden">
-    <p class="note-p" style="margin-bottom:20px">共收录 12月8日 + 12月9日高清档口对照图，点击任意照片可全屏放大核对菜品原貌：</p>
+    <p class="note-p" style="margin-bottom:20px">共收录 12月8日 + 12月9日高清档口与官方热量台牌对照图，点击任意照片可全屏放大：</p>
     <div id="fullBarGrid" class="bar-grid"></div>
   </section>
 
   <footer class="foot-nav">
-    <span>TSIEN BO ® SPACE PARTITION — DASH LOW-SODIUM NUTRITION ATLAS (51 ITEMS)</span>
+    <span>TSIEN BO ® SPACE PARTITION — QUANTITATIVE CANTEEN NUTRITION ATLAS (51 ITEMS)</span>
     <div style="display:flex;gap:10px;flex-wrap:wrap">
       <a class="pill-btn" href="../">返回个人主页 <svg viewBox="0 0 16 16" style="width:0.95em;height:0.95em;display:inline-block;vertical-align:-0.14em;stroke:currentColor;stroke-width:1.75;fill:none" aria-hidden="true"><path d="M4.5 11.5L11.5 4.5M6 4.5h5.5V10" stroke-linecap="square"/></svg></a>
     </div>
@@ -466,327 +520,481 @@ a { color: inherit; text-decoration: none; }
   }, { passive: true });
 
   /*
-   * Every single dish now explicitly specifies:
-   * - tier: 'top' (★ 每日必夹清淡基底 - ONLY low/zero-sodium essentials!), 'good' (● 控盐调剂/清淡轮换), 'warn' (▲ 重盐高钠/高油/重复刺客)
-   * - salt: 'zero' (💧 零盐原味/白灼), 'mid' (🧂 已加盐调味), 'high' (⚠️ 重盐高钠/高油)
-   * - fn: Exact physiological & medical mechanism (BP / potassium-sodium pump / muscle / gut / VO2max)
-   * - desc: Practical weighing & eating advice
+   * Quantitative fields for ALL 51 items:
+   * - unitW: Piece/portion weight reference (e.g. "1大片 ≈ 20g")
+   * - unitP: Exact RMB price at 1.67¥/50g (0.0334¥/g) (e.g. "≈ ¥0.67 / 片")
+   * - kcal100: Calories per 100g (marked [官方牌] where shown on counter!)
+   * - macro100: Protein / Carb / Fat or key mineral per 100g
+   * - quota: Recommended daily pick amount & exact cost/protein yield
    */
   const DISHES = [
     /* ==================== 9 ★ DAILY MUST-PICK LOW-SODIUM STAPLES ==================== */
     {
       id: 'chicken_breast', cat: 'protein', tier: 'top', badge: '★ 每日必夹主荤', salt: 'zero', saltText: '💧 极清淡原味',
       name: '香煎原味鸡胸肉大片', sub: '图11下 / 图4右上',
+      unitW: '1大片 ≈ 18–22g', unitP: '≈ ¥0.67 / 片 (¥3.34/100g)',
+      kcal100: '165 kcal / 100g', macro100: '蛋白 28.5g · 脂肪 3.6g',
+      quota: '★ 夹 6–8 片 (≈140g / ¥4.68) → 拿满 40g 蛋白',
       fn: '【核心功效】提供高纯度支链氨基酸（亮氨酸）直接修复引体向上与跑步微撕裂肌纤维；不含饱和脂肪与重盐腌料，零血管升压负担。',
-      desc: '全场最清淡、含钠最低的纯肉！每两(50g)含 ~14g 纯蛋白质，你每天中午的肉类主力就认准它（夹够 2–2.5 两）！'
+      desc: '你全天 108g 蛋白质的中流砥柱！早晚4蛋+2杯奶+红薯紫米饭已提供 ~66g 蛋白，中午只需夹 6–8 大片原味鸡胸肉（约140g，花4.7元），全天蛋白质就100%达标！'
     },
     {
-      id: 'spinach', cat: 'green', tier: 'top', badge: '★ 每日必夹降压护眼王', salt: 'zero', saltText: '💧 零盐清焯',
+      id: 'spinach', cat: 'green', tier: 'top', badge: '★ 每日必夹降压护眼', salt: 'zero', saltText: '💧 零盐清焯',
       name: '清焯菠菜', sub: '图8右上 / 图9右下',
-      fn: '【核心功效】① 护眼叶黄素之王(11–12mg/100g，是甜玉米的 15 倍！)，过滤电脑屏幕蓝光、保护视网膜黄斑；② 超高钾(310mg)+高镁促肾脏排钠稳血压、助深睡；③ 膳食硝酸盐转化一氧化氮舒张血管、涨 VO₂Max；④ 铁与叶酸促红细胞携氧。',
-      desc: '纯白水焯熟零盐油！沥水后极轻不压秤，集「稳血压 + 盯屏幕护眼 + 涨有氧耐力」三冠王于一身，每天必夹一大筷子（有了它完全不用舀玉米粒）！'
+      unitW: '1大筷(沥水) ≈ 50g', unitP: '≈ ¥1.67 / 大筷',
+      kcal100: '28 kcal / 100g', macro100: '蛋白 2.6g · 钾 311mg · 叶黄素 12mg',
+      quota: '★ 必夹 1 大筷 (≈50g / ¥1.67)',
+      fn: '【核心功效】① 护眼叶黄素之王(12mg/100g，是玉米的15倍)，过滤电脑蓝光；② 超高钾+镁促肾脏排钠稳血压、助深睡；③ 膳食硝酸盐转化一氧化氮舒张血管、涨 VO₂Max。',
+      desc: '夹前在盘边轻轻压一下沥掉水分，50g 就有满满一团，仅花 1.67 元就把护眼、排钠降压、补铁全包了！'
     },
     {
       id: 'broccoli', cat: 'green', tier: 'top', badge: '★ 每日必夹抗炎护眼', salt: 'zero', saltText: '💧 零盐白灼',
       name: '白灼绿西兰花', sub: '图9右上',
-      fn: '【核心功效】① 富含萝卜硫素与超高维C(90mg/100g)：保护血管内皮弹性、清除冲刺跑后的肌肉自由基与关节微炎症；② 富含叶黄素与玉米黄质，协同菠菜强化屏幕蓝光防护。',
-      desc: '纯清水白灼零加盐！相比旁边重油重盐的干锅花菜，白灼绿西兰花保留了 100% 护血管活性且零钠负担，每天必夹 4–5 朵！'
+      unitW: '1朵 ≈ 14–16g', unitP: '≈ ¥0.50 / 朵',
+      kcal100: '34 kcal / 100g', macro100: '蛋白 3.5g · 维C 90mg · 钾 300mg',
+      quota: '★ 必夹 4 朵 (≈60g / ¥2.00)',
+      fn: '【核心功效】富含萝卜硫素与超高维C(90mg/100g)：激活血管内皮抗氧化通路、保护血管弹性，清除冲刺跑后的肌肉自由基与关节微炎症，并含叶黄素协同护眼。',
+      desc: '每朵约半块钱，每天夹 4 朵（约60g，2块钱）就能拿 54mg 维 C 和超过 2g 植物蛋白，零盐清爽！'
     },
     {
       id: 'okra', cat: 'green', tier: 'top', badge: '★ 每日必夹护胃王', salt: 'zero', saltText: '💧 零盐白灼',
       name: '白灼整根秋葵', sub: '微距图7中上 / 图8正中',
-      fn: '【核心功效】① 丰富果胶与黏液糖蛋白：在胃食管黏膜表面形成物理保护层，专门缓解你的餐后胃酸反流；② 高钾高镁低钠（钾 250mg/100g），协同舒张平滑肌稳血压。',
-      desc: '整根清水白灼，一粒盐未放，且内部中空极轻完全不压秤！每天夹 3–4 根既护胃防反酸又稳血压。'
+      unitW: '1整根 ≈ 10–12g', unitP: '≈ ¥0.37 / 根',
+      kcal100: '33 kcal / 100g', macro100: '蛋白 2.0g · 钾 250mg · 护胃黏蛋白',
+      quota: '★ 必夹 3–4 根 (≈38g / ¥1.27)',
+      fn: '【核心功效】① 丰富果胶与黏液糖蛋白：在胃食管黏膜表面形成物理保护层，专门缓解餐后胃酸反流（低价平替压秤山药！）；② 高钾高镁低钠舒张血管。',
+      desc: '内部中空有籽极轻！1 根才 3 毛 7 分钱，每天夹 3–4 根刚好好一两出头（1.2元），护胃防反酸性价比无敌。'
     },
     {
       id: 'bok_choy', cat: 'green', tier: 'top', badge: '★ 每日必夹补钙叶菜', salt: 'zero', saltText: '💧 零盐清焯',
       name: '清焯上海青（小油菜）', sub: '微距图7左下 / 图8左上',
-      fn: '【核心功效】DASH 降压饮食核心矿物质「植物钙+钾」双高冠军（钙 108mg/100g）：钙离子能调节血管平滑肌收缩张力、预防跑步胫骨骨膜炎，深绿叶绿素抗炎。',
-      desc: '纯水清焯无盐无油，清爽脆嫩，和菠菜搭配吃足每天的深绿色叶菜配额！'
+      unitW: '1小株/2片 ≈ 20g', unitP: '≈ ¥0.67 / 株',
+      kcal100: '18 kcal / 100g', macro100: '蛋白 1.5g · 钙 108mg · 钾 178mg',
+      quota: '★ 必夹 2 小株 (≈40g / ¥1.34)',
+      fn: '【核心功效】DASH 降压饮食核心矿物质「植物钙+钾」双高（钙 108mg/100g）：调节血管平滑肌收缩张力、预防长跑胫骨骨膜炎。',
+      desc: '纯水清焯零盐，沥掉菜帮水分后夹 2 小株（约 40g，1.3 元），和菠菜凑够足量深绿叶菜。'
     },
     {
       id: 'bell_pepper', cat: 'veg', tier: 'top', badge: '★ 每日必夹维C王', salt: 'zero', saltText: '💧 零盐鲜切',
       name: '鲜切红黄甜彩椒块', sub: '微距图7右上',
-      fn: '【核心功效】蔬菜界维C第一名（130mg/100g，是苹果的25倍）+ 辣椒素酯类黄酮：强化毛细血管壁韧性、促进单杠与跑步磨损的跟腱胶原蛋白合成，且完全不辣不刺激胃酸。',
-      desc: '生鲜净切零盐分，肉厚脆甜不挂水、不压秤，每天夹 3–4 块直接满足全天维 C 需求！'
+      unitW: '1片 ≈ 7–8g', unitP: '≈ ¥0.25 / 片',
+      kcal100: '28 kcal / 100g', macro100: '维C 130mg(苹果25倍) · 钾 210mg',
+      quota: '★ 必夹 3–4 片 (≈25g / ¥0.84)',
+      fn: '【核心功效】蔬菜界维C第一名（130mg/100g）+ 类黄酮：强化毛细血管壁韧性、促进单杠与跑步磨损的肌腱胶原蛋白合成，生甜不辣不催胃酸。',
+      desc: '生鲜净切不吸水！1 片才 2 毛 5 分钱，每天夹 3–4 片（不到 9 毛钱）直接补满全天维 C！'
     },
     {
       id: 'celery', cat: 'green', tier: 'top', badge: '★ 每日必夹稳压菜', salt: 'zero', saltText: '💧 零盐鲜切',
       name: '波浪鲜切西芹丁', sub: '图8右中',
-      fn: '【核心功效】富含芹菜素（Apigenin）与苯酞类活性物质：医学证实能舒张血管平滑肌、温和辅助降低血压，同时补充钾元素与粗纤维。',
-      desc: '因为你有过高血压史，特将这道零盐生脆、不挂水不压秤的西芹丁升格为 ★ 每日必夹！每次夹几块嚼着吃极度清口稳压。'
+      unitW: '1小段 ≈ 5g', unitP: '≈ ¥0.17 / 段',
+      kcal100: '16 kcal / 100g', macro100: '钾 260mg · 芹菜素 · 纤维 1.6g',
+      quota: '★ 必夹 3–4 段 (≈18g / ¥0.60)',
+      fn: '【核心功效】富含芹菜素（Apigenin）与苯酞类活性物质：医学证实能温和舒张血管平滑肌、辅助稳控血压，高钾排钠。',
+      desc: '表面干爽零挂水，夹 3–4 小段才 6 毛钱，清脆解腻护血压。'
     },
     {
       id: 'purple_cabbage', cat: 'veg', tier: 'top', badge: '★ 每日必夹花青素', salt: 'zero', saltText: '💧 零盐鲜切',
       name: '生切紫甘蓝丝', sub: '微距图8左下 / 图7左中',
-      fn: '【核心功效】富含高浓度花青素（Anthocyanins）与维生素 U：花青素能抑制血管内皮氧化硬化、改善微循环血压；维生素 U 专门修复胃黏膜、减轻胃酸刺激。',
-      desc: '纯生切无任何调味盐，蓬松轻若无物（夹一撮才几毛钱），护血管又护胃！'
+      unitW: '1小撮(蓬松) ≈ 15g', unitP: '≈ ¥0.50 / 撮',
+      kcal100: '25 kcal / 100g', macro100: '花青素极高 · 维C 57mg · 维U护胃',
+      quota: '★ 必夹 1 小撮 (≈15g / ¥0.50)',
+      fn: '【核心功效】高浓度花青素抑制血管内皮氧化硬化；天然维生素 U 促进胃黏膜修复、减轻胃酸刺激。',
+      desc: '全场最轻的蓬松菜丝！夹一大撮铺底才 15g（5 毛钱），花青素拉满。'
     },
     {
-      id: 'carrot', cat: 'veg', tier: 'top', badge: '★ 每日必夹护眼护黏膜', salt: 'zero', saltText: '💧 零盐白灼/鲜切',
+      id: 'carrot', cat: 'veg', tier: 'top', badge: '★ 每日必夹护眼黏膜', salt: 'zero', saltText: '💧 零盐鲜切/白灼',
       name: '波浪切胡萝卜条', sub: '图7右上',
-      fn: '【核心功效】富含高浓度 β-胡萝卜素（体内转化为维生素 A）：① 合成视网膜视紫红质，预防长时间盯电脑屏幕引起的干眼症与视疲劳；② 修复强健冬天 5°C 冷风跑步刺激的鼻腔与呼吸道黏膜。',
-      desc: '零盐无油不挂水，每天固定夹 3–4 根，和鸡胸肉同吃脂溶性维 A 吸收率翻倍！'
+      unitW: '1根条 ≈ 6g', unitP: '≈ ¥0.20 / 根',
+      kcal100: '39 kcal / 100g', macro100: '胡萝卜素 4130μg(维A) · 钾 190mg',
+      quota: '★ 必夹 3 根 (≈18g / ¥0.60)',
+      fn: '【核心功效】β-胡萝卜素在体内转化为维A：① 合成视网膜视紫红质，防盯电脑干眼症；② 修复冬天 5°C 晨跑冷风刺激的鼻腔与支气管黏膜。',
+      desc: '1 根才 2 毛钱，每天固定夹 3 根（6 毛钱）配鸡胸肉同嚼，护眼又防冷风流鼻涕！'
     },
 
-    /* ==================== PROTEIN: SEASONED / ROTATION ==================== */
+    /* ==================== PROTEIN: SEASONED / ROTATION / SKIP ==================== */
     {
-      id: 'pork_steak', cat: 'protein', tier: 'good', badge: '● 清淡肉类轮换', salt: 'mid', saltText: '🧂 轻度黑椒盐腌',
+      id: 'pork_steak', cat: 'protein', tier: 'good', badge: '● 借味肉(替2片鸡胸)', salt: 'mid', saltText: '🧂 轻度黑椒盐腌',
       name: '黑椒嫩烤鸡柳 / 里脊条', sub: '微距图10上 / 图4中上',
-      fn: '【核心功效】高纯度瘦肉蛋白 + 丰富维生素 B1（硫胺素）：加速紫米饭碳水转化为运动ATP能量、消除中枢神经疲劳；黑胡椒碱促代谢。',
-      desc: '比酱卤/奥尔良肉清淡，但腌制时已加有底盐和黑胡椒。建议和原味鸡胸双拼（占肉量 1/3），借它的咸味就不用淋酱了！'
+      unitW: '1条 ≈ 15g', unitP: '≈ ¥0.50 / 条',
+      kcal100: '155 kcal / 100g', macro100: '蛋白 26.0g · 脂肪 4.2g · 维B1高',
+      quota: '● 可夹 2 条(30g/¥1.0)替掉 1.5 片原味鸡胸',
+      fn: '【核心功效】高纯度瘦肉蛋白 + 丰富维生素 B1：加速紫米饭碳水转化为运动 ATP、消除神经疲劳。',
+      desc: '已有黑椒微盐底味！用 2 条它(30g) + 5 片原味鸡胸(110g) 凑满 140g 肉，整碗白水菜都有黑椒香，不用挤瓶装酱！'
     },
     {
-      id: 'orleans_chicken', cat: 'protein', tier: 'good', badge: '● 调味肉限夹2块', salt: 'mid', saltText: '🧂 奥尔良酱汁含钠',
+      id: 'orleans_chicken', cat: 'protein', tier: 'good', badge: '● 借味肉(限2小条)', salt: 'mid', saltText: '🧂 奥尔良酱腌含钠',
       name: '奥尔良烤去骨鸡腿排', sub: '12.09新上 · 微距图10中',
-      fn: '【核心功效】鸡腿红肉富含肌红蛋白、血红素铁与锌元素：提升血液携氧能力与夜间睾酮/生长激素修复效率。',
-      desc: '虽是优质去骨腿肉，但奥尔良腌料含钠和糖较高（已从必夹调为控盐调剂）！嘴馋时夹 2–3 小块给整碗白水菜提味即可，勿夹满碗，并避开盘底汤油。'
+      unitW: '1切条 ≈ 18–20g', unitP: '≈ ¥0.65 / 条',
+      kcal100: '195 kcal / 100g', macro100: '蛋白 21.5g · 脂肪 9.5g · 铁锌高',
+      quota: '● 解馋限夹 2 条(40g/¥1.34) + 5片原味鸡胸',
+      fn: '【核心功效】鸡腿红肉富含血红素铁与锌：提升血液携氧量与夜间睾酮/肌肉修复效率。',
+      desc: '每 100g 蛋白(21.5g)略低于鸡胸(28.5g)且带腌料盐糖。限夹 2 小条（避开盘底油汁）借味解馋，其余肉量仍由原味鸡胸挑大梁！'
     },
     {
-      id: 'braised_thigh', cat: 'protein', tier: 'good', badge: '● 调味肉限夹2块', salt: 'mid', saltText: '🧂 酱油卤制含钠',
+      id: 'braised_thigh', cat: 'protein', tier: 'good', badge: '● 借味肉(限2小块)', salt: 'mid', saltText: '🧂 酱油盐卤含钠',
       name: '五香酱卤去骨鸡腿肉', sub: '图4左上 / 图5左下',
-      fn: '【核心功效】补充优质完全蛋白、铁、锌及 B12，维持高强度训练期的红细胞造血与免疫功能。',
-      desc: '经过酱油盐卤入味，钠含量中等偏高。和奥尔良鸡腿二选一，每次只夹 2–3 块配原味鸡胸肉吃，切忌整碗全夹卤肉。'
+      unitW: '1块 ≈ 18g', unitP: '≈ ¥0.60 / 块',
+      kcal100: '185 kcal / 100g', macro100: '蛋白 22.0g · 脂肪 8.8g · 维B12',
+      quota: '● 与奥尔良二选一，限夹 2 块(36g/¥1.20)',
+      fn: '【核心功效】补充完全蛋白、血红素铁、锌及 B 族维生素。',
+      desc: '酱油卤制含钠，只夹 2 块当“咸味引子”配原味鸡胸吃最稳压。'
     },
     {
-      id: 'boiled_egg', cat: 'protein', tier: 'warn', badge: '▲ 压秤不值(早晚1元买)', salt: 'zero', saltText: '💧 零盐但实心压秤',
+      id: 'boiled_egg', cat: 'protein', tier: 'warn', badge: '▲ 压秤血亏(早晚1元买)', salt: 'zero', saltText: '💧 零盐但实心重',
       name: '去壳水煮全蛋', sub: '图4中下',
-      fn: '【核心功效】① 100% 生物价全蛋白；② 蛋黄富含卵磷脂溶解态「叶黄素+玉米黄质」（人体吸收率是植物玉米的 3 倍以上，盯电脑护眼主力！）及健脑胆碱。',
-      desc: '【性价比铁律：中午绝不夹！】实心鸡蛋极压秤（1颗去壳蛋约55g，按1.67元/两合 ~1.84元/颗），而早餐窗口带壳蛋仅 ~1元/颗！你早晚已吃4颗全蛋（护眼叶黄素与胆碱已拉满）且中午鸡胸肉蛋白已够40g+，把这55g称重额度留给鸡胸肉和菠菜血赚！'
+      unitW: '1整颗 ≈ 52–55g', unitP: '≈ ¥1.84 / 颗 (早餐窗仅¥1.0)',
+      kcal100: '144 kcal / 100g', macro100: '蛋白 13.3g · 脂肪 8.8g · 卵磷脂叶黄素',
+      quota: '▲ 中午夹 0 颗（早2颗+晚2颗已拿满26g蛋白）',
+      fn: '【核心功效】100% 生物价全蛋白 + 蛋黄脂溶态叶黄素（吸收率是玉米3倍，护眼主力）与健脑胆碱。',
+      desc: '【量化对比】55g 称重花 ¥1.84 只能拿 7g 蛋白；同样 ¥1.84 买原味鸡胸(55g)能拿 15.7g 蛋白（翻倍）！所以鸡蛋留给早晚 1 元带壳买，中午绝不夹！'
     },
     {
-      id: 'shredded_chicken', cat: 'protein', tier: 'warn', badge: '▲ 红油盐拌少夹', salt: 'high', saltText: '⚠️ 椒麻盐油拌制',
-      name: '椒麻鸡丝（官方160kcal）', sub: '图5右下',
-      fn: '【核心功效】鸡胸瘦肉丝提供蛋白质，胡萝卜丝补维 A。',
-      desc: '因拌有椒麻盐水与红油，含钠量明显高于原味大片鸡胸肉，有高血压史优先选原味煎鸡胸，少夹这道拌鸡丝。'
+      id: 'shredded_chicken', cat: 'protein', tier: 'warn', badge: '▲ 挂油盐汁少夹', salt: 'high', saltText: '⚠️ 椒麻盐油拌',
+      name: '椒麻鸡丝 [官方牌]', sub: '图5右下',
+      unitW: '1夹 ≈ 35g', unitP: '≈ ¥1.17 / 夹',
+      kcal100: '160 kcal / 100g [官方]', macro100: '蛋白 ~21g · 脂肪 ~7g (含红油)',
+      quota: '▲ 建议 0 夹（原味大片鸡胸更纯更低钠）',
+      fn: '【核心功效】鸡胸肉丝补蛋白，胡萝卜丝补少量维 A。',
+      desc: '细丝挂满椒麻盐水与红油，既增加钠摄入又多算汤汁钱，不如直接夹干爽的原味煎鸡胸大片。'
     },
     {
-      id: 'meatball', cat: 'protein', tier: 'warn', badge: '▲ 加工含盐少夹', salt: 'high', saltText: '⚠️ 肉糜调味加盐',
-      name: '香烤蔬菜鸡肉丸（150kcal）', sub: '图4右下偏左',
-      fn: '【核心功效】鸡肉糜与胡萝卜碎提供一定蛋白质。',
-      desc: '凡是丸子打浆成型必须加入较多食盐和磷酸盐才能起胶Q弹（隐形高钠），且表皮过油，控血压期间尽量不夹。'
+      id: 'meatball', cat: 'protein', tier: 'warn', badge: '▲ 加工高钠少夹', salt: 'high', saltText: '⚠️ 肉糜加盐淀粉',
+      name: '香烤蔬菜鸡肉丸 [官方牌]', sub: '图4右下偏左',
+      unitW: '1颗丸子 ≈ 32g', unitP: '≈ ¥1.07 / 颗',
+      kcal100: '150 kcal / 100g [官方]', macro100: '蛋白 ~14g · 碳水 ~9g · 脂肪 ~6g',
+      quota: '▲ 控血压期建议 0 颗',
+      fn: '【核心功效】鸡肉糜与胡萝卜碎提供混合蛋白。',
+      desc: '1 颗丸子1块多钱，蛋白质只有同重鸡胸肉的一半，且肉丸打浆必须加盐和磷酸盐，隐形钠高。'
     },
     {
-      id: 'tuna_corn_salad', cat: 'protein', tier: 'warn', badge: '▲ 高油高钠绕行', salt: 'high', saltText: '⚠️ 盐水罐头+沙拉酱',
-      name: '金枪鱼甜玉米沙拉泥', sub: '12.09新拍 · 图14左下',
-      fn: '【核心功效】金枪鱼含少量 EPA/DHA 鱼油，玉米含叶黄素。',
-      desc: '盐水金枪鱼罐头本身含盐，又拌入大量高脂高钠蛋黄沙拉酱，压秤且升脂升压，直接跳过。'
+      id: 'tuna_corn_salad', cat: 'protein', tier: 'warn', badge: '▲ 高油压秤刺客', salt: 'high', saltText: '⚠️ 罐头盐+沙拉酱',
+      name: '金枪鱼甜玉米沙拉泥', sub: '图14左下',
+      unitW: '1勺 ≈ 50g', unitP: '≈ ¥1.67 / 勺',
+      kcal100: '245 kcal / 100g', macro100: '蛋白 ~9g · 脂肪 ~18g · 碳水 ~11g',
+      quota: '▲ 0 勺（一半重量是沙拉油和玉米）',
+      fn: '【核心功效】金枪鱼碎含少量鱼油蛋白，但被大量蛋黄沙拉酱稀释。',
+      desc: '一勺下去 1.67 元只有 4.5g 蛋白却有 9g 油脂，既压秤又升压催反酸，跳过。'
     },
     {
-      id: 'fried_egg', cat: 'protein', tier: 'warn', badge: '▲ 吸油煎制不夹', salt: 'mid', saltText: '🧂 煎油略带盐',
+      id: 'fried_egg', cat: 'protein', tier: 'warn', badge: '▲ 吸油且贵不夹', salt: 'mid', saltText: '🧂 油煎微盐',
       name: '老式荷包煎蛋', sub: '图4左下',
-      fn: '【核心功效】同鸡蛋蛋白质与卵磷脂，但高温油煎产生氧化脂质。',
-      desc: '大量烹调油煎制，延缓胃排空易诱发胃反酸，不如旁边白水煮蛋健康。'
+      unitW: '1个 ≈ 58g', unitP: '≈ ¥1.94 / 个',
+      kcal100: '198 kcal / 100g', macro100: '蛋白 12.8g · 脂肪 15.2g(吸煎油)',
+      quota: '▲ 0 个',
+      fn: '【核心功效】同鸡蛋蛋白，但高温煎油增加氧化脂肪。',
+      desc: '吸油后比水煮蛋更沉（近2块钱一个）且油腻易引发胃反酸，不夹。'
     },
     {
-      id: 'egg_salad', cat: 'protein', tier: 'warn', badge: '▲ 高油沙拉酱刺客', salt: 'high', saltText: '⚠️ 大量沙拉酱含钠',
+      id: 'egg_salad', cat: 'protein', tier: 'warn', badge: '▲ 沙拉酱热量炸弹', salt: 'high', saltText: '⚠️ 重度蛋黄酱',
       name: '美乃滋鸡蛋沙拉泥', sub: '图6右上 / 图8右上',
-      fn: '【核心功效】提供鸡蛋蛋白，但被大量精炼植物油稀释。',
-      desc: '蛋黄沙拉酱高油高钠且极易引发烧心反流，果断不夹。'
+      unitW: '1球勺 ≈ 55g', unitP: '≈ ¥1.84 / 勺',
+      kcal100: '290 kcal / 100g', macro100: '蛋白 9.5g · 脂肪 26.0g',
+      quota: '▲ 0 勺',
+      fn: '【核心功效】鸡蛋蛋白混入大量精炼大豆油乳化酱。',
+      desc: '热量接近纯鸡胸肉的 2 倍，蛋白质却只有 1/3，果断绕行。'
     },
 
-    /* ==================== GREENS & VEG: ROTATION vs HIGH-SODIUM ==================== */
+    /* ==================== GREENS & VEG: ROTATION / SEASONED / SKIP ==================== */
     {
-      id: 'lettuce', cat: 'green', tier: 'good', badge: '● 零盐清脆轮换', salt: 'zero', saltText: '💧 零盐鲜切(16kcal)',
-      name: '鲜切西生菜（球生菜）', sub: '图9左上大格',
-      fn: '【核心功效】补充水分、膳食纤维与少量钾、维 K，增加餐盘饱腹体积而不增加胃酸负担。',
-      desc: '完全零盐且极轻不压秤！之所以排在「● 轮换」而非「★ 必夹」，是因为浅色球生菜的钾、镁、铁、叶酸密度只有深绿菠菜和西兰花的 1/4。'
+      id: 'lettuce', cat: 'green', tier: 'good', badge: '● 零盐极轻轮换', salt: 'zero', saltText: '💧 零盐鲜切',
+      name: '鲜切西生菜 [官方牌]', sub: '图9左上大格',
+      unitW: '1大夹(蓬松) ≈ 25g', unitP: '≈ ¥0.84 / 大夹',
+      kcal100: '16 kcal / 100g [官方]', macro100: '蛋白 1.0g · 钾 170mg · 含水95%',
+      quota: '● 绿叶菜不够时可抓 1 夹 (25g / ¥0.84)',
+      fn: '【核心功效】全场最低卡(16kcal)，补充清爽膳食纤维与水分，零钠零胃酸刺激。',
+      desc: '非常轻不压秤，但叶黄素与钾镁密度仅为深绿菠菜的 1/4，优先抓菠菜西兰花，它作替补。'
     },
     {
-      id: 'napa_savoy', cat: 'green', tier: 'good', badge: '● 零盐绿叶轮换', salt: 'zero', saltText: '💧 零盐清焯',
+      id: 'napa_savoy', cat: 'green', tier: 'good', badge: '● 零盐绿叶替补', salt: 'zero', saltText: '💧 零盐清焯',
       name: '清焯乌塌菜 / 白菜绿叶', sub: '图8左中',
-      fn: '【核心功效】十字花科冬季鲜叶，富含维生素 C、钙及膳食纤维，温和护胃通便。',
-      desc: '清水焯熟无盐！哪天菠菜或上海青被抢空了，直接用它平替，挑深绿叶部分夹更轻更营养。'
+      unitW: '1筷绿叶 ≈ 35g', unitP: '≈ ¥1.17 / 筷',
+      kcal100: '20 kcal / 100g', macro100: '蛋白 1.8g · 钙 95mg · 维C 45mg',
+      quota: '● 上海青/菠菜缺货时平替夹 40g',
+      fn: '【核心功效】冬季深绿叶十字花科菜，补钙补维C、温和护胃通便。',
+      desc: '挑深绿色叶片部分夹（避开沉重的白帮），营养和性价比极好。'
     },
     {
-      id: 'baby_cabbage', cat: 'green', tier: 'good', badge: '● 零盐养胃(略沉)', salt: 'zero', saltText: '💧 零盐白灼(18kcal)',
-      name: '白灼娃娃菜', sub: '微距图7左上 / 图8中上',
-      fn: '【核心功效】富含钾元素(约 180mg/100g)与温和软纤维，对胃黏膜极度友好、不刺激胃酸。',
-      desc: '纯白水煮零盐分！营养很适合你控压养胃，唯一小缺点是菜帮含水偏重一点，沥干水夹两片很舒服。'
+      id: 'baby_cabbage', cat: 'green', tier: 'good', badge: '● 零盐养胃(帮略沉)', salt: 'zero', saltText: '💧 零盐白灼',
+      name: '白灼娃娃菜 [官方牌]', sub: '微距图7左上 / 图8中上',
+      unitW: '2片带帮 ≈ 45g', unitP: '≈ ¥1.50 / 2片',
+      kcal100: '18 kcal / 100g [官方]', macro100: '蛋白 1.2g · 钾 182mg · 软纤维养胃',
+      quota: '● 胃不适时可沥水夹 2 片 (≈40g / ¥1.34)',
+      fn: '【核心功效】高钾零钠、纤维极软嫩，对胃食管反流黏膜零摩擦刺激。',
+      desc: '零盐清甜，唯独菜帮含水较沉，夹时控一下水即可。'
     },
     {
-      id: 'cherry_tomato', cat: 'veg', tier: 'good', badge: '● 零盐抗氧化点缀', salt: 'zero', saltText: '💧 零盐生鲜(25kcal)',
-      name: '小柿子（圣女果小番茄）', sub: '微距图7右下',
-      fn: '【核心功效】富含番茄红素（Lycopene）与钾离子：强效保护心血管内皮细胞免受氧化损伤，辅助维护正常血压。',
-      desc: '零盐干净，每天点缀 2 颗即可（别夹多免得压秤，且空腹吃太多酸果皮易反酸）。'
+      id: 'cherry_tomato', cat: 'veg', tier: 'good', badge: '● 零盐番茄红素', salt: 'zero', saltText: '💧 零盐生鲜',
+      name: '小柿子 / 圣女果 [官方牌]', sub: '微距图7右下',
+      unitW: '1颗 ≈ 10–12g', unitP: '≈ ¥0.37 / 颗',
+      kcal100: '25 kcal / 100g [官方]', macro100: '番茄红素高 · 维C 33mg · 钾 220mg',
+      quota: '● 点缀 2 颗即可 (≈22g / ¥0.73)',
+      fn: '【核心功效】番茄红素强效抗氧化、保护心血管内皮细胞免受自由基损伤。',
+      desc: '比大片切开西红柿干净不流汁！每次最多夹 2 颗（7毛钱）点缀即可，夹多了实心压秤。'
     },
     {
-      id: 'wood_ear', cat: 'veg', tier: 'good', badge: '● 已调味限夹小撮', salt: 'mid', saltText: '🧂 凉拌汁加盐调味',
+      id: 'wood_ear', cat: 'veg', tier: 'good', badge: '● 已拌盐(限3-4朵借味)', salt: 'mid', saltText: '🧂 凉拌加盐醋',
       name: '凉拌泡发黑木耳', sub: '微距图12右上 / 图5左中',
-      fn: '【核心功效】富含木耳多糖与水溶性胶质：降低血液黏稠度、吸附肠道多余胆固醇与脂质，植物铁含量高。',
-      desc: '【重要更正】正如你实测反馈，档口木耳已加盐醋拌味！因此从无限制必夹调整为「● 控盐调剂」：每次只夹 3–4 朵（极轻），借它的咸酸味配白灼青菜吃，健康又控钠！'
+      unitW: '3–4朵 ≈ 15g', unitP: '≈ ¥0.50 / 4朵',
+      kcal100: '27 kcal / 100g', macro100: '蛋白 1.5g · 膳食纤维 2.6g · 铁/多糖',
+      quota: '● 借味限夹 3–4 朵 (≈15g / ¥0.50)',
+      fn: '【核心功效】木耳多糖与水溶性胶质降低血液黏稠度、吸附肠道多余脂质，清肠护血管。',
+      desc: '极轻（4朵才5毛钱）！因后厨已加盐醋调味，每顿夹 3–4 朵混进零盐菠菜里当天然调味剂，好味又不超钠！'
     },
     {
-      id: 'seaweed_wakame', cat: 'veg', tier: 'good', badge: '● 已调味限夹小撮', salt: 'mid', saltText: '🧂 凉拌加盐+海藻本钠',
+      id: 'seaweed_wakame', cat: 'veg', tier: 'good', badge: '● 已拌盐(与木耳二选一)', salt: 'mid', saltText: '🧂 凉拌盐+海藻钠',
       name: '凉拌龙须菜 / 海发菜', sub: '微距图7正中',
-      fn: '【核心功效】海洋红藻富含褐藻多糖、镁、钙与有机碘：调节血脂与血管弹性，支持甲状腺基础产热代谢。',
-      desc: '【重要更正】海藻本身自带天然海盐钠，且后厨已加盐调味！和凉拌木耳、海带丝三选一，每顿只夹一小筷子提味即可，切勿三大格凉拌菜同时猛夹。'
+      unitW: '1小撮(沥汁) ≈ 20g', unitP: '≈ ¥0.67 / 小撮',
+      kcal100: '24 kcal / 100g', macro100: '碘/镁/钙极高 · 褐藻多糖 · 纤维 3.1g',
+      quota: '● 与木耳轮换，限夹 1 小撮 (≈20g / ¥0.67)',
+      fn: '【核心功效】海洋藻类富含镁、钙、有机碘与藻多糖：支持甲状腺产热抗寒代谢，软化血管。',
+      desc: '已加盐拌味且海藻本底含钠，沥干汁夹一小撮借味即可，勿大口猛夹。'
     },
     {
-      id: 'kelp', cat: 'veg', tier: 'good', badge: '● 已调味限夹小撮', salt: 'mid', saltText: '🧂 凉拌加盐调味',
+      id: 'kelp', cat: 'veg', tier: 'good', badge: '● 已拌盐(与木耳轮换)', salt: 'mid', saltText: '🧂 凉拌加盐调味',
       name: '凉拌厚海带丝', sub: '微距图12中上 / 图5左上',
-      fn: '【核心功效】富含海带昆布氨酸（天然辅助稳压氨基酸）、褐藻酸盐与碘、钾，促肠道排毒降脂。',
-      desc: '同样经过盐水凉拌调味，和木耳、龙须菜轮换着每次夹一小撮当“天然咸菜引子”最科学。'
+      unitW: '1小筷 ≈ 25g', unitP: '≈ ¥0.84 / 小筷',
+      kcal100: '21 kcal / 100g', macro100: '钾 246mg · 碘高 · 昆布氨酸稳压',
+      quota: '● 与木耳/龙须菜三选一，限 20–25g',
+      fn: '【核心功效】昆布氨酸与褐藻酸盐辅助稳压降脂、补碘促代谢。',
+      desc: '同属已加盐凉拌菌藻，三款里每顿只挑一款夹 5–8 毛钱的量借味最科学。'
     },
     {
-      id: 'green_pepper', cat: 'veg', tier: 'good', badge: '● 已调味脆菜点缀', salt: 'mid', saltText: '🧂 盐卤汁拌制',
+      id: 'green_pepper', cat: 'veg', tier: 'good', badge: '● 盐汁脆菜(限3根)', salt: 'mid', saltText: '🧂 咸鲜汁浸泡',
       name: '凉拌爽脆贡菜条（苔干）', sub: '微距图9正中',
-      fn: '【核心功效】脱水莴苣茎泡发，富含高密度不溶性膳食纤维与钾元素，强烈促进肠道蠕动。',
-      desc: '泡在咸鲜调味汁里（底部可见汤汁），沥干汁水夹 3–4 根享受嘎嘣脆口感即可，别连汤夹。'
+      unitW: '3–4根条 ≈ 15g', unitP: '≈ ¥0.50 / 4根',
+      kcal100: '30 kcal / 100g', macro100: '高粗纤维 2.8g · 钾 210mg',
+      quota: '● 想吃脆口时沥干夹 3–4 根 (¥0.50)',
+      fn: '【核心功效】脱水莴苣茎泡发，高密度粗纤维强烈促进肠道蠕动。',
+      desc: '泡在咸汁里，夹出时停一秒控干盐汁，3–4 根仅 5 毛钱，嘎嘣脆很解馋。'
     },
     {
-      id: 'enoki_tofu', cat: 'veg', tier: 'good', badge: '● 已调味菌菇点缀', salt: 'mid', saltText: '🧂 红油咸鲜汁拌',
-      name: '凉拌金针菇（官方45kcal）', sub: '微距图9右中',
-      fn: '【核心功效】富含真菌多糖与赖氨酸、锌，促进智力记忆与肠道菌群活力。',
-      desc: '看图9底部泡着咸鲜调味汤汁，且金针菇细丝最容易吸饱盐汤！若想吃只挑表层干爽处夹一小撮。'
+      id: 'enoki_tofu', cat: 'veg', tier: 'good', badge: '● 吸盐汤菌菇(少夹)', salt: 'mid', saltText: '🧂 咸红油汁拌',
+      name: '凉拌金针菇 [官方牌]', sub: '微距图9右中',
+      unitW: '1小撮 ≈ 25g', unitP: '≈ ¥0.84 / 小撮',
+      kcal100: '45 kcal / 100g [官方]', macro100: '蛋白 2.4g · 真菌多糖 · 赖氨酸',
+      quota: '● 挑表层干爽处限夹 20g (或跳过)',
+      fn: '【核心功效】真菌多糖与赖氨酸支持肠道菌群与免疫活力。',
+      desc: '细密菌丝容易吸饱盘底咸味汤汁（既带钠又压秤），只挑最上面干爽的夹一点或用白灼菜替代。'
     },
     {
-      id: 'mushroom', cat: 'veg', tier: 'warn', badge: '▲ 浓酱卤制高钠', salt: 'high', saltText: '⚠️ 酱油重盐卤煮',
+      id: 'cauliflower', cat: 'green', tier: 'warn', badge: '▲ 重盐干锅刺客(不夹)', salt: 'high', saltText: '⚠️ 干锅酱盐+辣油',
+      name: '孜然干锅酱烧有机花菜', sub: '微距图8中下',
+      unitW: '3朵 ≈ 50g', unitP: '≈ ¥1.67 / 3朵',
+      kcal100: '78 kcal / 100g (裹酱油)', macro100: '蛋白 2.1g · 维C 55mg · 钠极高',
+      quota: '▲ 0 朵（直接夹旁边零盐白灼绿西兰花！）',
+      fn: '【核心功效】十字花科硫代葡萄糖苷护肝抗氧化，但重油盐烹饪抵消了心血管益处。',
+      desc: '花蕾缝隙吸满干锅重盐酱油与油脂，热量是白灼绿西兰花的 2.3 倍且升血压，直接放弃。'
+    },
+    {
+      id: 'mushroom', cat: 'veg', tier: 'warn', badge: '▲ 吸酱油重钠少夹', salt: 'high', saltText: '⚠️ 浓酱油盐卤',
       name: '酱卤香菇拼杏鲍菇片', sub: '微距图8右中',
-      fn: '【核心功效】香菇多糖（Lentinan）能增强抗病毒免疫力、辅助调节血脂。',
-      desc: '虽然菌菇本身很好，但海绵状菌肉吸饱了浓酱油卤汁，含钠量偏高且吸汁压秤，有高血压史少夹（最多夹 1–2 片解馋）。'
+      unitW: '3厚片 ≈ 35g', unitP: '≈ ¥1.17 / 3片',
+      kcal100: '52 kcal / 100g', macro100: '蛋白 2.6g · 香菇多糖 · 吸卤汁重钠',
+      quota: '▲ 控盐期建议 0–2 片',
+      fn: '【核心功效】香菇多糖增强抗病毒免疫，但海绵菌肉极易吸饱高钠卤水。',
+      desc: '吸汁后沉重压秤且咸度高，有高血压史少碰浓卤菌菇。'
     },
     {
-      id: 'cauliflower', cat: 'green', tier: 'warn', badge: '▲ 重盐重味少碰！', salt: 'high', saltText: '⚠️ 干锅酱盐+孜然辣油',
-      name: '孜然干锅酱烧有机花菜', sub: '你的截图1 · 微距图8中下',
-      fn: '【花菜本身功效】同属十字花科，含维生素 C、维 K 与硫代葡萄糖苷（抗氧化、护肝脏解毒酶），但叶酸与胡萝卜素低于绿西兰花。',
-      desc: '【专门解答你的疑问】你看图极其敏锐！微距下花菜细密花蕾里裹满了干锅酱、重盐、味精和孜然辣椒油——这是全场蔬菜里藏钠最多的“重口味刺客”！有高血压史请直接放弃它，只吃旁边纯水白灼的绿西兰花！'
-    },
-    {
-      id: 'bamboo_shoot', cat: 'veg', tier: 'warn', badge: '▲ 盐渍红油少夹', salt: 'high', saltText: '⚠️ 盐水笋+红油调味',
+      id: 'bamboo_shoot', cat: 'veg', tier: 'warn', badge: '▲ 盐渍红油少夹', salt: 'high', saltText: '⚠️ 盐渍笋+红油',
       name: '红油脆竹笋条', sub: '微距图8右下',
-      fn: '【核心功效】极高粗纤维刮油通便、低热量。',
-      desc: '食堂笋条多由盐渍袋装笋泡发后再用红油盐水拌制，含钠高且粗硬纤维对反酸胃黏膜略刺激，建议少夹。'
+      unitW: '1小夹 ≈ 30g', unitP: '≈ ¥1.00 / 夹',
+      kcal100: '38 kcal / 100g', macro100: '粗纤维 2.8g · 含盐水红油钠',
+      quota: '▲ 0 夹',
+      fn: '【核心功效】粗纤维刮油通便。',
+      desc: '多为盐渍笋泡发再拌红油盐水，钠偏高且硬纤维刺激反酸胃壁。'
     },
     {
-      id: 'burned_chili', cat: 'veg', tier: 'warn', badge: '▲ 高钠伤胃禁区', salt: 'high', saltText: '⚠️ 盐腌剁椒高钠重辣',
+      id: 'burned_chili', cat: 'veg', tier: 'warn', badge: '▲ 重盐伤胃禁区', salt: 'high', saltText: '⚠️ 盐腌剁椒重辣',
       name: '鲜剁青红双椒 / 烧椒酱', sub: '图14酱台前铁格',
-      fn: '【核心功效】鲜椒含维C与辣椒素促产热代谢。',
-      desc: '【结合高血压+胃反流修正】食堂大盆剁椒酱为了防变质并提鲜，加了重盐和油腌制，且辛辣直接松弛食管括约肌加重胃酸倒流！对你来说弊大于利，果断拉黑不碰！'
+      unitW: '1小勺 ≈ 15g', unitP: '免费酱台 / 或¥0.50',
+      kcal100: '65 kcal / 100g', macro100: '钠 ~1800mg/100g · 辣椒素刺激贲门',
+      quota: '▲ 0 勺（高血压+胃反酸双禁区）',
+      fn: '【核心功效】开胃促产热，但重盐腌制且强烈刺激食管括约肌松弛反酸。',
+      desc: '同时踩中高钠升压与胃酸倒流两条红线，一勺别碰！'
     },
     {
-      id: 'tomato_slice', cat: 'veg', tier: 'warn', badge: '▲ 压秤水球刺客', salt: 'zero', saltText: '💧 零盐但极重',
+      id: 'tomato_slice', cat: 'veg', tier: 'warn', badge: '▲ 头号压秤水球(血亏)', salt: 'zero', saltText: '💧 零盐但巨沉',
       name: '大片生西红柿', sub: '微距图8左中',
-      fn: '【核心功效】含番茄红素、维 C 与有机酸。',
-      desc: '虽然零盐，但一片全是水重达一两多（花买鸡胸肉的钱买生番茄水），且大量生番茄汁易催胃酸，用两颗小柿子或彩椒替代。'
+      unitW: '1大片 ≈ 55–60g', unitP: '≈ ¥1.90 / 片！',
+      kcal100: '19 kcal / 100g', macro100: '95%是水 · 蛋白 0.9g · 维C 14mg',
+      quota: '▲ 0 片（1片番茄的钱能买3大片纯鸡胸肉！）',
+      fn: '【核心功效】补充少量番茄红素与水分。',
+      desc: '【最直观刺客账】夹 1 大片生西红柿就要花近 2 块钱（95%在买水，维C仅8mg），同样2块钱夹彩椒能拿 75mg 维C，夹鸡胸能拿 17g 蛋白！果断0片！'
     },
 
-    /* ==================== CARBS & STARCHES ==================== */
+    /* ==================== ALL 13 CARBS: 100% SKIP IN WEIGHING BOWL ==================== */
     {
-      id: 'iron_yam', cat: 'carb', tier: 'warn', badge: '▲ 压秤碳水(用秋葵平替)', salt: 'zero', saltText: '💧 零盐但实心压秤',
-      name: '蒸带皮铁棍山药段', sub: '12.09新上 · 微距图12正中',
-      fn: '【核心功效】含山药黏液蛋白（护胃防反酸）与高钾低钠淀粉（钾 213mg/100g）。',
-      desc: '【性价比铁律：不值得拿肉价买！】两小段带皮山药就重达100g（3.34元），剥皮后仅含1.6g蛋白+15g碳水，同样3.34元买鸡胸肉能拿28g纯蛋白！护胃黏蛋白直接靠中空极轻的「★白灼秋葵」平替，碳水全交给紫米饭+1.5元早餐红薯！'
+      id: 'iron_yam', cat: 'carb', tier: 'warn', badge: '▲ 压秤不值(秋葵平替)', salt: 'zero', saltText: '💧 零盐纯蒸',
+      name: '蒸带皮铁棍山药段', sub: '微距图12正中',
+      unitW: '2小段(带皮) ≈ 100g', unitP: '≈ ¥3.34 / 2段！',
+      kcal100: '72 kcal / 100g', macro100: '碳水 15.5g · 蛋白 1.9g · 钾 213mg',
+      quota: '▲ 0 段（¥3.34买鸡胸有28.5g蛋白，买山药仅1.9g！）',
+      fn: '【核心功效】黏液蛋白护胃、高钾低钠，但属实心淀粉块。',
+      desc: '拿 1.67元/两的肉价买带泥皮山药极亏！护胃黏蛋白直接靠中空极轻的「★白灼秋葵(¥0.37/根)」平替，碳水交给紫米饭！'
     },
     {
-      id: 'corn', cat: 'carb', tier: 'warn', badge: '▲ 无需购买(菠菜蛋黄碾压)', salt: 'zero', saltText: '💧 零盐但重复碳水',
+      id: 'corn', cat: 'carb', tier: 'warn', badge: '▲ 无需购买(菠菜碾压)', salt: 'zero', saltText: '💧 零盐清煮',
       name: '清煮甜玉米粒', sub: '微距图8左上',
-      fn: '【核心功效】含少量护眼叶黄素与玉米黄质（仅 ~0.8mg/100g）及粗粮淀粉碳水。',
-      desc: '【盯电脑护眼真相：一粒都不用舀！】清焯菠菜的叶黄素(12mg/100g)是玉米的 15 倍，且你早晚 4 颗蛋黄里的脂溶叶黄素吸收率是玉米的 3 倍！加上已有大碗紫米燕麦饭提供优质碳水，完全无需花 1.67元/两买压秤玉米粒。'
+      unitW: '1平勺 ≈ 45g', unitP: '≈ ¥1.50 / 勺',
+      kcal100: '106 kcal / 100g', macro100: '碳水 22.8g · 蛋白 4.0g · 叶黄素仅0.8mg',
+      quota: '▲ 0 勺（菠菜叶黄素是它15倍，蛋黄吸收率是它3倍）',
+      fn: '【核心功效】提供粗粮淀粉与少量叶黄素(0.8mg/100g)。',
+      desc: '盯电脑护眼靠「50g菠菜(6mg叶黄素)+早晚4颗蛋黄」早已封顶，且已有大碗紫米饭，完全不用花 1.5 元买一勺重复玉米碳水！'
     },
     {
-      id: 'lotus_root', cat: 'carb', tier: 'warn', badge: '▲ 酱卤含盐半主食', salt: 'high', saltText: '⚠️ 五香酱油盐卤',
-      name: '五香酱卤藕片', sub: '微距图8正中',
-      fn: '【核心功效】莲藕含丹宁酸、膳食纤维与钾，生津止渴。',
-      desc: '经过五香酱油盐水卤制入味（含隐形钠），且淀粉高重压秤，控盐期间少夹。'
-    },
-    {
-      id: 'pumpkin', cat: 'carb', tier: 'warn', badge: '▲ 零盐但极重重复', salt: 'zero', saltText: '💧 零盐清蒸(死沉)',
+      id: 'pumpkin', cat: 'carb', tier: 'warn', badge: '▲ 死沉压秤(早晚有红薯)', salt: 'zero', saltText: '💧 零盐清蒸',
       name: '蒸带皮贝贝南瓜角', sub: '微距图9中下',
-      fn: '【核心功效】富含 β-胡萝卜素、果胶（护胃黏膜）与钴元素（稳血糖）、高钾零钠。',
-      desc: '食材本身极健康零盐，但两块就重达二两半（4块多钱），和你早晚红薯+中午紫米饭功能完全重叠，无需在称重窗买。'
+      unitW: '1块角 ≈ 65–75g', unitP: '≈ ¥2.34 / 块（2块就近5元！）',
+      kcal100: '85 kcal / 100g', macro100: '碳水 19.5g · 蛋白 1.3g · 胡萝卜素',
+      quota: '▲ 0 块（早餐1.5元能买250g整根大红薯！）',
+      fn: '【核心功效】慢碳水与胡萝卜素、果胶护胃。',
+      desc: '全场最压秤重物之一！两块南瓜就要近 5 块钱，而早餐窗口 1.5 元就能买一整根大红薯（单价差4倍），绝不在称重盘买！'
     },
     {
-      id: 'purple_cube', cat: 'carb', tier: 'warn', badge: '▲ 零盐但重复主食', salt: 'zero', saltText: '💧 零盐清蒸',
+      id: 'purple_cube', cat: 'carb', tier: 'warn', badge: '▲ 比早餐红薯贵4倍', salt: 'zero', saltText: '💧 零盐清蒸',
       name: '清蒸紫薯块', sub: '微距图12左下',
-      fn: '【核心功效】富含花青素、硒元素与高钾慢碳，护血管抗氧化。',
-      desc: '同样零盐健康，但你在早餐窗口 1.5 元就能买一整根大红薯，按 1.67元/两称重买薯块性价比太低。'
+      unitW: '3小块 ≈ 75g', unitP: '≈ ¥2.50 / 3块',
+      kcal100: '102 kcal / 100g', macro100: '碳水 24.0g · 蛋白 1.8g · 花青素',
+      quota: '▲ 0 块（已被早餐1.5元红薯+紫米饭完美覆盖）',
+      fn: '【核心功效】提供薯类慢碳与花青素。',
+      desc: '75g 就要 2.5 元（合 16.7 元/斤），早餐食堂整根熟红薯才 1.5 元，称重买薯块纯属交学费。'
     },
     {
-      id: 'roasted_potato', cat: 'carb', tier: 'warn', badge: '▲ 重盐孜然碳水', salt: 'high', saltText: '⚠️ 撒盐+孜然辣粉烤',
+      id: 'lotus_root', cat: 'carb', tier: 'warn', badge: '▲ 含盐卤淀粉片', salt: 'high', saltText: '⚠️ 酱油五香盐卤',
+      name: '五香酱卤藕片', sub: '微距图8正中',
+      unitW: '3片 ≈ 45g', unitP: '≈ ¥1.50 / 3片',
+      kcal100: '74 kcal / 100g', macro100: '碳水 16.4g · 蛋白 1.9g · 含卤盐钠',
+      quota: '▲ 0 片',
+      fn: '【核心功效】提供淀粉碳水与膳食纤维。',
+      desc: '莲藕淀粉含量堪比土豆，且经盐卤含钠又压秤，不夹。'
+    },
+    {
+      id: 'roasted_potato', cat: 'carb', tier: 'warn', badge: '▲ 重盐压秤碳水', salt: 'high', saltText: '⚠️ 椒盐孜然烤',
       name: '孜然辣椒烤小土豆块', sub: '微距图12右下',
-      fn: '【核心功效】土豆本身是高钾之王（340mg/100g），但重盐烹饪会逆转钾钠比。',
-      desc: '表层撒了不少椒盐、孜然和辣椒粉，既咸又压秤，且已有紫米饭，直接跳过。'
+      unitW: '3块 ≈ 70g', unitP: '≈ ¥2.34 / 3块',
+      kcal100: '118 kcal / 100g', macro100: '碳水 21.0g · 脂肪 3.2g · 椒盐高钠',
+      quota: '▲ 0 块',
+      fn: '【核心功效】提供块茎淀粉供能。',
+      desc: '重盐孜然调味+实心压秤+重复主食，跳过。'
     },
     {
-      id: 'purple_mash', cat: 'carb', tier: 'warn', badge: '▲ 压秤重复主食', salt: 'zero', saltText: '💧 微甜无盐泥',
+      id: 'purple_mash', cat: 'carb', tier: 'warn', badge: '▲ 巨沉淀粉泥', salt: 'zero', saltText: '💧 高密度泥',
       name: '绵密紫薯泥', sub: '微距图9中上',
-      fn: '【核心功效】提供花青素与碳水糖原。',
-      desc: '密度极大巨压秤，且细腻薯泥比整粒紫米饭更容易在胃里产酸反流，跳过。'
+      unitW: '1挖球勺 ≈ 75g', unitP: '≈ ¥2.50 / 球',
+      kcal100: '115 kcal / 100g', macro100: '碳水 26.0g · 蛋白 1.6g',
+      quota: '▲ 0 球',
+      fn: '【核心功效】高密度薯泥碳水。',
+      desc: '无空隙实心泥极重，且细腻甜薯泥易在胃内催酸反流，不舀。'
     },
     {
-      id: 'mashed_potato', cat: 'carb', tier: 'warn', badge: '▲ 沙拉酱高油高钠', salt: 'high', saltText: '⚠️ 拌沙拉酱与盐',
+      id: 'mashed_potato', cat: 'carb', tier: 'warn', badge: '▲ 高脂高钠重泥', salt: 'high', saltText: '⚠️ 沙拉酱+盐',
       name: '奶香沙拉土豆泥', sub: '微距图8中上',
-      fn: '【核心功效】提供淀粉热量。',
-      desc: '拌入人造奶油/沙拉酱与盐，压秤、升压又延缓胃排空，果断绕行。'
+      unitW: '1挖球勺 ≈ 75g', unitP: '≈ ¥2.50 / 球',
+      kcal100: '165 kcal / 100g', macro100: '碳水 19g · 脂肪 8.5g · 蛋白 1.8g',
+      quota: '▲ 0 球',
+      fn: '【核心功效】淀粉与沙拉油脂混合热量。',
+      desc: '一球 2.5 元买到的全是土豆淀粉+沙拉油+盐，果断绕行。'
     },
     {
-      id: 'soba_tofu_noodle', cat: 'carb', tier: 'warn', badge: '▲ 含盐酱拌重复主食', salt: 'high', saltText: '⚠️ 黑椒咸酱拌面',
-      name: '黑椒意大利面（150kcal）', sub: '微距图9右上',
-      fn: '【核心功效】杜兰小麦提供运动碳水。',
-      desc: '已拌黑椒咸汁（高钠）且与你的无盐紫米杂粮饭重复，吃零盐紫米饭健康十倍！'
+      id: 'soba_tofu_noodle', cat: 'carb', tier: 'warn', badge: '▲ 含盐重复主食', salt: 'high', saltText: '⚠️ 黑椒咸汁拌',
+      name: '黑椒意大利面 [官方牌]', sub: '微距图9右上',
+      unitW: '1夹 ≈ 65g', unitP: '≈ ¥2.17 / 夹',
+      kcal100: '150 kcal / 100g [官方]', macro100: '碳水 27g · 蛋白 5.0g · 含酱钠',
+      quota: '▲ 0 夹（单点1-2元大碗紫米燕麦饭完胜！）',
+      fn: '【核心功效】精制杜兰小麦碳水。',
+      desc: '单点一大碗 300g 零盐高纤维紫米燕麦饭才 1–2 元，称重买含盐意面贵 4 倍！'
     },
     {
-      id: 'spaghetti', cat: 'carb', tier: 'warn', badge: '▲ 含盐酱拌重复主食', salt: 'high', saltText: '⚠️ 番茄咸酱拌面',
-      name: '番茄意大利面（150kcal）', sub: '图6右下',
-      fn: '【核心功效】提供精制小麦碳水。',
-      desc: '商业意面番茄酱含盐与糖均高，且番茄酸酱易诱发胃食管反流，不夹。'
+      id: 'spaghetti', cat: 'carb', tier: 'warn', badge: '▲ 含盐重复主食', salt: 'high', saltText: '⚠️ 番茄咸酱拌',
+      name: '番茄意大利面 [官方牌]', sub: '图6右下',
+      unitW: '1夹 ≈ 65g', unitP: '≈ ¥2.17 / 夹',
+      kcal100: '150 kcal / 100g [官方]', macro100: '碳水 28g · 蛋白 4.8g · 酸酱催胃酸',
+      quota: '▲ 0 夹',
+      fn: '【核心功效】精制小麦碳水。',
+      desc: '含盐糖番茄酱拌面，既贵又易诱发胃酸反流，跳过。'
     },
     {
-      id: 'tomato_penne', cat: 'carb', tier: 'warn', badge: '▲ 含盐酱拌重复主食', salt: 'high', saltText: '⚠️ 番茄酱拌通心粉',
+      id: 'tomato_penne', cat: 'carb', tier: 'warn', badge: '▲ 含盐重复主食', salt: 'high', saltText: '⚠️ 番茄酱拌面',
       name: '番茄斜管通心粉', sub: '图14右上',
-      fn: '【核心功效】精制小麦碳水供能。',
-      desc: '同上，有零盐高纤维紫米杂粮饭，无需碰任何加酱意面。'
+      unitW: '1勺 ≈ 60g', unitP: '≈ ¥2.00 / 勺',
+      kcal100: '150 kcal / 100g', macro100: '碳水 28g · 蛋白 4.8g',
+      quota: '▲ 0 勺',
+      fn: '【核心功效】精制小麦碳水。',
+      desc: '有紫米饭无需碰任何通心粉。'
     },
     {
-      id: 'pepper_penne', cat: 'carb', tier: 'warn', badge: '▲ 含盐酱拌重复主食', salt: 'high', saltText: '⚠️ 黑椒酱拌通心粉',
+      id: 'pepper_penne', cat: 'carb', tier: 'warn', badge: '▲ 含盐重复主食', salt: 'high', saltText: '⚠️ 黑椒酱拌面',
       name: '黑椒斜管通心粉', sub: '图14右下 / 图15右',
-      fn: '【核心功效】精制小麦碳水供能。',
-      desc: '含钠黑椒酱拌制，直接无视。'
+      unitW: '1勺 ≈ 60g', unitP: '≈ ¥2.00 / 勺',
+      kcal100: '150 kcal / 100g', macro100: '碳水 27g · 蛋白 5.0g',
+      quota: '▲ 0 勺',
+      fn: '【核心功效】精制小麦碳水。',
+      desc: '同上，直接跳过。'
     },
     {
-      id: 'panini', cat: 'carb', tier: 'warn', badge: '▲ 含盐芝士面饼', salt: 'high', saltText: '⚠️ 烘焙面饼+咸馅',
+      id: 'panini', cat: 'carb', tier: 'warn', badge: '▲ 压秤咸馅面饼', salt: 'high', saltText: '⚠️ 面饼+沙拉玉米馅',
       name: '压烤玉米馅饼 / 帕尼尼角', sub: '图4右下最边上',
-      fn: '【核心功效】提供精白面粉碳水与油脂热量。',
-      desc: '烘焙饼皮与沙拉玉米馅均含隐形钠和油脂，压秤不划算，跳过。'
+      unitW: '1三角块 ≈ 75g', unitP: '≈ ¥2.50 / 块',
+      kcal100: '235 kcal / 100g', macro100: '碳水 34g · 脂肪 8.5g · 蛋白 5.5g',
+      quota: '▲ 0 块',
+      fn: '【核心功效】精白面粉与油脂碳水。',
+      desc: '一块饼 2.5 元，高热量低蛋白含隐形盐，跳过。'
     },
 
-    /* ==================== SAUCES (LOW-SODIUM / HYPERTENSION PERSPECTIVE) ==================== */
+    /* ==================== 6 SELF-SERVICE SQUEEZE SAUCES ==================== */
     {
-      id: 'sauce_vinaigrette', cat: 'sauce', tier: 'good', badge: '● 0脂但含酱油钠(限半勺)', salt: 'mid', saltText: '🧂 0脂但每勺~380mg钠',
+      id: 'sauce_vinaigrette', cat: 'sauce', tier: 'good', badge: '● 0脂但含钠(限半勺)', salt: 'mid', saltText: '🧂 0脂 · 钠~2400mg/100g',
       name: '0脂油醋汁（红盖黑汁瓶）', sub: '图13黄标 / 图14左1',
-      fn: '【作用与控压提醒】食醋中的乙酸能延缓餐后血糖峰值、清爽解腻且 0 脂肪不堵血管；但油醋汁靠酿造酱油和盐提鲜，依然含钠！',
-      desc: '【控盐铁律】如果你盘里夹了2块烤鸡腿或一小撮凉拌木耳，靠它们借味即可，完全不用淋汁！只有全盘100%都是白水菜+原味鸡胸时，才轻轻点缀半小勺。'
+      unitW: '挤1小圈 ≈ 15g', unitP: '¥0.00 (称重后自取)',
+      kcal100: '22 kcal / 100g (1圈仅3kcal)', macro100: '脂肪 0g · 碳水 4.5g · 1圈含钠~360mg',
+      quota: '● 夹了借味肉/木耳则 0 圈；全白水菜限挤半圈(8g)',
+      fn: '【核心功效】食醋乙酸平稳餐后血糖且 0 脂肪不升血脂；但含酿造酱油与食盐。',
+      desc: '虽然免费且仅 3 大卡，但为控血压，盘里有烤鸡腿或木耳借味时一滴都不用淋！'
     },
     {
-      id: 'sauce_blackpepper', cat: 'sauce', tier: 'good', badge: '● 低脂但含钠(仅蘸几滴)', salt: 'mid', saltText: '🧂 低脂水基·每勺~350mg钠',
+      id: 'sauce_blackpepper', cat: 'sauce', tier: 'good', badge: '● 低脂含钠(限几滴)', salt: 'mid', saltText: '🧂 低脂 · 钠~2100mg/100g',
       name: '黑椒酱（高大红字贴标瓶）', sub: '图13左1 / 图15左瓶',
-      fn: '【作用与控压提醒】水基低脂酱（不升血脂、不压迫胃排空），黑胡椒素促循环；但咸鲜底味含有钠盐与谷氨酸钠（味精）。',
-      desc: '只允许在吃纯原味鸡胸肉觉得实在咽不下时，在肉面上挤绿豆大几滴提味，绝不与调味鸡腿叠加使用！'
+      unitW: '挤1短条 ≈ 12g', unitP: '¥0.00 (称重后自取)',
+      kcal100: '110 kcal / 100g (1条仅13kcal)', macro100: '脂肪 1.8g · 碳水 21g · 1条含钠~250mg',
+      quota: '● 仅纯吃原味鸡胸嫌淡时挤半条(6g)',
+      fn: '【核心功效】水基淀粉黑椒酱，几乎无脂肪不压迫胃排空，但含钠盐。',
+      desc: '热量比白色沙拉酱低 80%，偶尔在原味鸡胸上点缀几滴提味很安全。'
     },
     {
-      id: 'sauce_korean', cat: 'sauce', tier: 'warn', badge: '▲ 发酵高钠甜辣少碰', salt: 'high', saltText: '⚠️ 盐曲发酵酱高钠',
+      id: 'sauce_korean', cat: 'sauce', tier: 'warn', badge: '▲ 高钠甜辣少碰', salt: 'high', saltText: '⚠️ 钠~2300mg/100g',
       name: '韩式拌饭酱（白盖深红瓶）', sub: '图15右瓶',
-      fn: '【作用与控压提醒】虽然脂肪极低，但韩式辣酱属于传统高盐发酵酱（每100g含钠高达 ~2200mg），且甜辣刺激胃酸。',
-      desc: '从普通减脂角度它不胖，但从你有高血压史+胃酸反流角度，高盐甜辣酱应当少碰或直接不用。'
+      unitW: '挤1勺 ≈ 15g', unitP: '¥0.00 (称重后自取)',
+      kcal100: '185 kcal / 100g (1勺28kcal)', macro100: '碳水 41g(糖浆) · 脂肪 1g · 高盐辣',
+      quota: '▲ 控压防反酸建议 0 勺',
+      fn: '【风险提示】高盐发酵辣酱+麦芽糖浆，钠高且甜辣易刺激胃酸分泌。',
+      desc: '虽然免费无油，但高钠甜辣不契合你的高血压史与防反流目标。'
     },
     {
-      id: 'sauce_sesame', cat: 'sauce', tier: 'warn', badge: '▲ 高油高钠双刺客', salt: 'high', saltText: '⚠️ 520kcal高脂+高钠',
+      id: 'sauce_sesame', cat: 'sauce', tier: 'warn', badge: '▲ 热量炸弹(1圈160kcal)', salt: 'high', saltText: '⚠️ 530kcal · 高油钠',
       name: '焙煎芝麻沙拉酱', sub: '图13左2 / 图14右1',
-      fn: '【风险机制】50%+精炼植物油乳化液 + 酱油盐分：既增加血管外周血脂负担，又延缓胃排空诱发反酸。',
-      desc: '高血压与防反流双禁区，一滴不挤最清爽！'
+      unitW: '淋2圈 ≈ 30g', unitP: '¥0.00 (但倒进160kcal纯油!)',
+      kcal100: '530 kcal / 100g', macro100: '脂肪 52.0g · 碳水 12g · 钠~1400mg',
+      quota: '▲ 0 滴（淋30g等于白跑 2.5 公里！）',
+      fn: '【风险机制】大豆油+蛋黄乳化高脂液：加重血脂血管负担，且高油脂强烈延缓胃排空诱发反酸！',
+      desc: '免费但代价最贵！随手淋两圈 30g 就是 160 大卡纯油，直接拉黑。'
     },
     {
-      id: 'sauce_wasabi', cat: 'sauce', tier: 'warn', badge: '▲ 高油含钠蛋黄酱', salt: 'high', saltText: '⚠️ 蛋黄酱基底高油钠',
+      id: 'sauce_wasabi', cat: 'sauce', tier: 'warn', badge: '▲ 高油蛋黄酱底', salt: 'high', saltText: '⚠️ 560kcal · 高油钠',
       name: '青芥末风味沙拉酱', sub: '图14左2白瓶',
-      fn: '【风险机制】乳白色蛋黄沙拉酱基底，高热量高植物油且含盐。',
-      desc: '直接跳过，不挤任何白色乳状沙拉酱。'
+      unitW: '淋2圈 ≈ 30g', unitP: '¥0.00 (倒进168kcal纯油)',
+      kcal100: '560 kcal / 100g', macro100: '脂肪 58.0g · 钠~1200mg',
+      quota: '▲ 0 滴',
+      fn: '【风险机制】高脂蛋黄酱基底，升脂延缓胃排空。',
+      desc: '一滴不碰。'
     },
     {
-      id: 'sauce_mexican', cat: 'sauce', tier: 'warn', badge: '▲ 高油高钠香料酱', salt: 'high', saltText: '⚠️ 蛋黄酱+咸辣粉',
+      id: 'sauce_mexican', cat: 'sauce', tier: 'warn', badge: '▲ 高油咸辣酱底', salt: 'high', saltText: '⚠️ 510kcal · 高油钠辣',
       name: '墨西哥风味沙拉酱', sub: '图13右2橙黄瓶',
-      fn: '【风险机制】高油蛋黄酱混合咸辣调味粉，同时踩中高脂、高钠、催胃酸三条红线。',
-      desc: '直接拉黑绕行。'
+      unitW: '淋2圈 ≈ 30g', unitP: '¥0.00 (倒进153kcal纯油)',
+      kcal100: '510 kcal / 100g', macro100: '脂肪 50.0g · 钠~1500mg · 辛辣催酸',
+      quota: '▲ 0 滴',
+      fn: '【风险机制】高油+高钠+辛辣三重踩雷。',
+      desc: '直接无视。'
     }
   ];
 
@@ -809,7 +1017,7 @@ a { color: inherit; text-decoration: none; }
     green: `🥬 绿叶与十字花科 (${counts.green})`,
     veg: `🍄 菌藻与彩蔬 (${counts.veg})`,
     carb: `🍠 粗粮与主食 (${counts.carb})`,
-    sauce: `🫙 酱料含钠榜 (${counts.sauce})`
+    sauce: `🫙 酱料热量含钠榜 (${counts.sauce})`
   };
   document.querySelectorAll(".cat-btn").forEach(b => {
     if (catLabels[b.dataset.cat]) b.textContent = catLabels[b.dataset.cat];
@@ -831,12 +1039,15 @@ a { color: inherit; text-decoration: none; }
         d.name.toLowerCase().includes(q) ||
         d.fn.toLowerCase().includes(q) ||
         d.desc.toLowerCase().includes(q) ||
-        d.saltText.toLowerCase().includes(q)
+        d.macro100.toLowerCase().includes(q) ||
+        d.kcal100.toLowerCase().includes(q) ||
+        d.quota.toLowerCase().includes(q)
       );
     }
     grid.innerHTML = list.map(d => {
       const bCls = d.tier === "top" ? "badge-top" : d.tier === "good" ? "badge-good" : "badge-warn";
       const sCls = d.salt === "zero" ? "salt-zero" : d.salt === "mid" ? "salt-mid" : "salt-high";
+      const qColor = d.tier === "top" ? "hi-green" : d.tier === "good" ? "hi-blue" : "hi-warn";
       return `
         <article class="dish-card tier-${d.tier}">
           <div class="dish-top">
@@ -850,6 +1061,24 @@ a { color: inherit; text-decoration: none; }
               <div class="dish-pos">${d.sub}</div>
             </div>
           </div>
+          <div class="spec-strip">
+            <div class="spec-cell">
+              <span class="spec-k">单件克重 / 折算价</span>
+              <span class="spec-v">${d.unitW} · ${d.unitP}</span>
+            </div>
+            <div class="spec-cell">
+              <span class="spec-k">热量密度 (每100g)</span>
+              <span class="spec-v">${d.kcal100}</span>
+            </div>
+            <div class="spec-cell">
+              <span class="spec-k">营养参数 (每100g)</span>
+              <span class="spec-v">${d.macro100}</span>
+            </div>
+            <div class="spec-cell">
+              <span class="spec-k">每日午餐建议配额</span>
+              <span class="spec-v ${qColor}">${d.quota}</span>
+            </div>
+          </div>
           <div class="dish-body">
             <div class="fn-line">${d.fn}</div>
             <div>${d.desc}</div>
@@ -858,6 +1087,26 @@ a { color: inherit; text-decoration: none; }
       `;
     }).join("");
     bindZoom();
+  }
+
+  function renderParamTable() {
+    const tbody = document.getElementById("paramTbody");
+    tbody.innerHTML = DISHES.map(d => {
+      const bCls = d.tier === "top" ? "badge-top" : d.tier === "good" ? "badge-good" : "badge-warn";
+      const sCls = d.salt === "zero" ? "salt-zero" : d.salt === "mid" ? "salt-mid" : "salt-high";
+      return `
+        <tr>
+          <td><span class="badge ${bCls}">${d.badge}</span></td>
+          <td><strong>${d.name}</strong></td>
+          <td><span class="salt-tag ${sCls}">${d.saltText}</span></td>
+          <td class="mono-td">${d.unitW}</td>
+          <td class="mono-td">${d.unitP}</td>
+          <td class="mono-td">${d.kcal100}</td>
+          <td class="mono-td">${d.macro100}</td>
+          <td><strong>${d.quota}</strong></td>
+        </tr>
+      `;
+    }).join("");
   }
 
   document.querySelectorAll(".cat-btn").forEach(btn => {
@@ -873,14 +1122,13 @@ a { color: inherit; text-decoration: none; }
   });
 
   const FULL_BARS = [
-    { key: 'bar_10', date: '12.09 微距', title: '微距图 10（清淡原味鸡胸 vs 调味烤鸡腿对照）', map: '【上排】🧂黑椒嫩烤鸡柳（轻度盐腌）\n【中排】🧂奥尔良烤去骨鸡腿排（酱汁含钠，限夹2块提味）\n【下排】💧★香煎原味鸡胸肉大片（全场最清淡低钠主荤！）' },
-    { key: 'bar_7', date: '12.09 微距', title: '微距图 7（零盐白灼秋葵/上海青 vs 已拌味龙须海藻）', map: '【上排】💧娃娃菜 ｜ 💧★白灼整根秋葵(护胃稳压!) ｜ 💧★鲜切甜彩椒(维C王!)\n【下排】💧★清焯上海青 ｜ 🧂凉拌龙须海藻(已加盐调味，限夹一小撮) ｜ 💧小柿子' },
-    { key: 'bar_8', date: '12.09 微距', title: '微距图 8（重盐干锅花菜/卤菇刺客识别）', map: '【第一排】💧甜玉米粒 ｜ ⚠️沙拉土豆泥 ｜ ⚠️鸡蛋沙拉泥\n【第二排】💧大片生番茄(压秤) ｜ ⚠️五香盐卤藕片 ｜ ⚠️酱卤香菇杏鲍菇(吸饱酱油钠)\n【第三排】💧★生紫甘蓝丝(零盐花青素) ｜ ⚠️干锅孜然花菜(重盐重油绕行!) ｜ ⚠️红油盐笋条' },
-    { key: 'bar_9', date: '12.09 微距', title: '微距图 9（盐拌贡菜条与金针菇微距）', map: '【第一排】⚠️鸡蛋沙拉 ｜ 💧紫薯泥 ｜ ⚠️黑椒意面\n【第二排】⚠️酱卤菌菇 ｜ 🧂凉拌脆贡菜条(泡在咸汁里，沥干限夹几根) ｜ 🧂凉拌金针菇\n【第三排】⚠️红油竹笋 ｜ 💧蒸南瓜角 ｜ 💧蒸紫薯块' },
-    { key: 'bar_12', date: '12.09 微距', title: '微距图 12（零盐养胃铁棍山药 vs 调味凉拌三丝）', map: '【上排】🧂凉拌金针菇 ｜ 🧂凉拌海带丝 ｜ 🧂凉拌黑木耳（三款均已加盐，每餐最多三选一夹小撮）\n【下排】💧蒸紫薯块 ｜ 💧●清蒸铁棍山药段(零盐护胃高钾!) ｜ ⚠️孜然椒盐烤土豆' },
-    { key: 'bar_14', date: '12.09 酱料台', title: '酱料台图 14（高血压控钠视角下的酱料红黑榜）', map: '【挤瓶】🧂0脂油醋汁(0脂但含酱油钠，夹了调味菜就不淋!) ｜ ⚠️青芥末/焙煎芝麻沙拉酱(高油高钠禁区)\n【下方两格】⚠️金枪鱼沙拉泥 ｜ ⚠️盐腌鲜剁双椒酱(高钠刺激胃酸，跳过)' },
-    { key: 'bar_5', date: '12.08 全景', title: '全景图 8（零盐高钾降压绿叶菜黄金区！）', map: '【第一排】💧★清焯上海青 ｜ 💧白灼娃娃菜 ｜ 💧★清焯菠菜(高钾高镁硝酸盐降压第一名!)\n【第二排】💧清焯乌塌菜 ｜ 💧★白灼整根秋葵 ｜ 💧★鲜切西芹丁(芹菜素舒张血管!)' },
-    { key: 'bar_6', date: '12.08 全景', title: '全景图 9（零盐白灼绿西兰花与西生菜）', map: '【上排】💧鲜切西生菜(零盐极轻) ｜ 💧★白灼绿西兰花(零盐护血管内皮，替代重口干锅花菜!)' }
+    { key: 'bar_10', date: '12.09 微距', title: '微距图 10（清淡原味鸡胸 1片≈20g/¥0.67，夹6-8片拿满40g蛋白！）', map: '【上排】🧂黑椒嫩烤鸡柳（1条≈15g/¥0.50，155kcal）\n【中排】🧂奥尔良烤去骨鸡腿排（1条≈20g/¥0.65，195kcal，限夹2条借味）\n【下排】💧★香煎原味鸡胸肉大片（1大片≈20g/¥0.67，165kcal，蛋白28.5g/100g → 夹6-8片=140g=¥4.68！）' },
+    { key: 'bar_7', date: '12.09 微距', title: '微距图 7（秋葵 1根≈11g/¥0.37 · 彩椒 1片≈8g/¥0.25）', map: '【上排】💧娃娃菜(18kcal) ｜ 💧★白灼整根秋葵(3-4根≈38g/¥1.27) ｜ 💧★鲜切甜彩椒(3-4片≈25g/¥0.84)\n【下排】💧★清焯上海青(2小株≈40g/¥1.34) ｜ 🧂凉拌龙须海藻(1小撮≈20g/¥0.67) ｜ 💧小柿子(1颗≈11g/¥0.37)' },
+    { key: 'bar_8', date: '12.09 微距', title: '微距图 8（生番茄 1大片≈58g/¥1.90 水球刺客 vs 紫甘蓝 1撮仅¥0.50）', map: '【第一排】💧甜玉米粒(1勺¥1.50) ｜ ⚠️沙拉土豆泥(1球¥2.50) ｜ ⚠️鸡蛋沙拉泥(290kcal)\n【第二排】💧大片生番茄(1片近¥2.0血亏!) ｜ ⚠️五香盐卤藕片 ｜ ⚠️酱卤香菇杏鲍菇\n【第三排】💧★生紫甘蓝丝(1撮15g仅¥0.50!) ｜ ⚠️干锅孜然花菜(重盐78kcal) ｜ ⚠️红油盐笋条' },
+    { key: 'bar_12', date: '12.09 微距', title: '微距图 12（山药 2段≈100g/¥3.34 不值 vs 黑木耳 4朵仅15g/¥0.50）', map: '【上排】🧂凉拌金针菇(45kcal) ｜ 🧂凉拌海带丝 ｜ 🧂凉拌黑木耳(4朵仅¥0.50借味神器)\n【下排】💧蒸紫薯块(3块¥2.50) ｜ 💧蒸铁棍山药(2段100g=¥3.34仅1.9g蛋白，不买!) ｜ ⚠️孜然烤土豆' },
+    { key: 'bar_14', date: '12.09 酱料台', title: '酱料台图 14（免费沙拉酱淋2圈30g＝倒进160kcal纯油！）', map: '【挤瓶】🧂0脂油醋汁(1圈15g仅3kcal，但含钠360mg) ｜ ⚠️青芥末/焙煎芝麻沙拉酱(530-560kcal/100g，禁区)\n【下方】⚠️金枪鱼玉米沙拉泥(245kcal) ｜ ⚠️盐腌剁椒酱(高钠伤胃禁区)' },
+    { key: 'bar_5', date: '12.08 全景', title: '全景图 8（菠菜 1大筷50g=¥1.67 含6mg叶黄素顶750g玉米！）', map: '【第一排】💧★上海青 ｜ 💧娃娃菜 ｜ 💧★清焯菠菜(50g=¥1.67，钾155mg+叶黄素6mg!)\n【第二排】💧乌塌菜 ｜ 💧★整根秋葵 ｜ 💧★西芹丁(4段18g仅¥0.60)' },
+    { key: 'bar_6', date: '12.08 全景', title: '全景图 9（绿西兰花 1朵≈15g/¥0.50，每天4朵=¥2.00）', map: '【上排】💧鲜切西生菜(1大夹25g仅¥0.84，16kcal) ｜ 💧★白灼绿西兰花(4朵60g=¥2.00，维C 54mg!)' }
   ];
 
   function renderFullBars() {
@@ -926,6 +1174,7 @@ a { color: inherit; text-decoration: none; }
   lb.onclick = () => { lb.classList.remove("open"); lbImg.src = ""; };
 
   renderDishes();
+  renderParamTable();
   renderFullBars();
 })();
 </script>
