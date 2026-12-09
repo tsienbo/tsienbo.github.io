@@ -250,14 +250,14 @@ a { color: inherit; text-decoration: none; }
 
 /* Full Table Tab */
 .table-wrap { background: var(--bg-2); border: 1px solid var(--line); border-radius: 18px; overflow-x: auto; }
-.param-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 15px; }
+.param-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 14.5px; table-layout: auto; }
 .param-table th {
-  padding: 13px 14px; background: var(--bg-3); border-bottom: 1px solid var(--line-strong);
-  font-family: var(--mono); font-size: 13px; color: var(--mut); white-space: nowrap;
+  padding: 11px 10px; background: var(--bg-3); border-bottom: 1px solid var(--line-strong);
+  font-family: var(--mono); font-size: 12.5px; color: var(--mut);
 }
-.param-table td { padding: 11px 14px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.param-table td { padding: 10px 10px; border-bottom: 1px solid var(--line); vertical-align: middle; word-break: break-word; }
 .param-table tr:hover td { background: var(--bg-3); }
-.mono-td { font-family: var(--mono); font-size: 14px; white-space: nowrap; }
+.mono-td { font-family: var(--mono); font-size: 13px; }
 
 /* Panels & Layouts */
 .audit-two { display: grid; grid-template-columns: 1fr 1.1fr; gap: 22px; }
@@ -304,6 +304,11 @@ a { color: inherit; text-decoration: none; }
 .calc-wrap { display: grid; grid-template-columns: 1fr 1.15fr; gap: 22px; align-items: start; }
 .calc-right { display: flex; flex-direction: column; gap: 22px; }
 .calc-presets { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.bd-box { background: var(--bg-3); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin: 8px 0 12px; }
+.bd-title { font-size: 14px; font-weight: 800; color: var(--fg); margin-bottom: 8px; }
+.bd-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.bd-item { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 13.5px; background: var(--bg-2); padding: 6px 8px; border-radius: 8px; border: 1px solid var(--line); }
+@media (max-width: 740px) { .bd-grid { grid-template-columns: 1fr; } }
 .calc-check { display: block; font-size: 15px; color: var(--mut); margin: 6px 0 12px; }
 .calc-pick { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; max-height: 620px; overflow-y: auto; }
 .pick-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg-3); cursor: pointer; font-size: 15px; text-align: left; color: var(--fg); font-family: inherit; }
@@ -378,7 +383,7 @@ a { color: inherit; text-decoration: none; }
         • <strong>早晚共 4 颗 1元水煮蛋</strong>：4 × 6.5g ＝ <strong>26 g</strong><br>
         • <strong>早晚共 2 杯浓牛奶(各40g粉)</strong>：2 × 10g ＝ <strong>20 g</strong><br>
         • <strong>早2晚1共 3 根1.5元红薯 + 1根香蕉</strong>：≈ <strong>9 g</strong><br>
-        • <strong>中午 1大碗紫米燕麦饭(300g) + 220g绿菜</strong>：≈ <strong>11 g</strong>
+        • <strong>中午 1大碗纯紫米饭(300g) + 220g绿菜</strong>：≈ <strong>11 g</strong>
       </div>
       <div class="q-box">
         <div class="q-title"><span>2. 中午鸡胸肉只需补缺口</span><span class="q-highlight">缺口 40–42 g 蛋白</span></div>
@@ -414,7 +419,10 @@ a { color: inherit; text-decoration: none; }
           <button type="button" class="pill-btn" data-preset="full">载入推荐盘（整碗饭）</button>
           <button type="button" class="pill-btn" data-preset="clear">清空</button>
         </div>
-        <label class="calc-check"><input type="checkbox" id="calcBase" checked /> 计入早晚固定餐（4 蛋 + 2 杯奶 + 3 根红薯 + 1 根香蕉 ≈ 1300 kcal / 57g 蛋白）</label>
+        <div class="bd-box">
+          <div class="bd-title">早晚餐 &amp; 课间加餐（可调数量）</div>
+          <div id="calcBD" class="bd-grid"></div>
+        </div>
         <input type="text" id="calcSearch" class="search-box" placeholder="搜索菜名，如：鸡胸、菠菜、紫米" />
         <div id="calcPick" class="calc-pick"></div>
       </div>
@@ -505,7 +513,7 @@ a { color: inherit; text-decoration: none; }
             <div class="tweak-title">3. 三大绝不花冤枉钱铁律</div>
             <div class="tweak-desc">
               • <strong>绝不夹称重水煮蛋</strong>（55g = 1.84元/颗，早晚食堂 1 元带壳蛋便宜近一半）；<br>
-              • <strong>绝不夹任何称重碳水</strong>（山药、玉米、南瓜、紫薯、土豆、意面——全交给单点 1–2 元的 300g 大碗紫米燕麦饭 + 早晚 1.5 元整根红薯）；<br>
+              • <strong>绝不夹任何称重碳水</strong>（山药、玉米、南瓜、紫薯、土豆、意面——全交给单点 1–2 元的 300g 大碗纯紫米饭 + 早晚 1.5 元整根红薯）；<br>
               • <strong>绝不碰重盐干锅菜与乳化沙拉酱</strong>（干锅花菜、烧椒酱、芝麻/芥末沙拉酱直接绕行）。
             </div>
           </div>
@@ -894,7 +902,7 @@ a { color: inherit; text-decoration: none; }
     /* ==================== ALL 13 CARBS: 100% SKIP IN WEIGHING BOWL ==================== */
     {
       id: 'purple_rice', cat: 'carb', tier: 'top', badge: '★ 每日主食(单点不称重)', salt: 'zero', saltText: '💧 零盐粗粮',
-      name: '紫米燕麦杂粮饭', sub: '午餐实拍 · 单独窗口打饭',
+      name: '纯紫米饭', sub: '午餐实拍 · 单独窗口打饭',
       unitW: '1/4碗 ≈ 75g', unitP: '整碗(≈300g) ≈ ¥2.0',
       kcal100: '116 kcal / 100g', macro100: '碳水 25g · 蛋白 2.8g · 脂肪 0.6g · 纤维 1.8g',
       quota: '★ 训练日吃满 1 整碗(300g)；最少 2/3 碗',
@@ -978,9 +986,9 @@ a { color: inherit; text-decoration: none; }
       name: '黑椒意大利面 [官方牌]', sub: '微距图9右上',
       unitW: '1夹 ≈ 65g', unitP: '≈ ¥2.17 / 夹',
       kcal100: '150 kcal / 100g [官方]', macro100: '碳水 27g · 蛋白 5.0g · 含酱钠',
-      quota: '▲ 0 夹（单点1-2元大碗紫米燕麦饭完胜！）',
+      quota: '▲ 0 夹（单点1-2元大碗纯紫米饭完胜！）',
       fn: '【核心功效】精制杜兰小麦碳水。',
-      desc: '单点一大碗 300g 零盐高纤维紫米燕麦饭才 1–2 元，称重买含盐意面贵 4 倍！'
+      desc: '单点一大碗 300g 零盐高纤维纯紫米饭才 1–2 元，称重买含盐意面贵 4 倍！'
     },
     {
       id: 'spaghetti', cat: 'carb', tier: 'warn', badge: '▲ 含盐重复主食', salt: 'high', saltText: '⚠️ 番茄咸酱拌',
@@ -1016,7 +1024,7 @@ a { color: inherit; text-decoration: none; }
       kcal100: '160 kcal / 100g [官方]', macro100: '碳水 ~30g · 蛋白 ~5g · 含沙拉肉松酱钠',
       quota: '▲ 0 个（单点300g大碗纯紫米饭才1-2元！）',
       fn: '【核心功效】紫米提供慢碳与花青素，表层肉松/金枪鱼或鳗鱼碎提供少量风味蛋白。',
-      desc: '【精准更正还原】高清放大原图4下排右2格可见紫米粒与金黄肉松丝，正是台沿官方贴牌的「金枪鱼饭团/鳗鱼饭团 160kcal」！一个实心饭团近 3 块钱且含咸甜酱汁，你单点一大碗 300g 纯紫米燕麦饭便宜 3 倍且零盐！'
+      desc: '【精准更正还原】高清放大原图4下排右2格可见紫米粒与金黄肉松丝，正是台沿官方贴牌的「金枪鱼饭团/鳗鱼饭团 160kcal」！一个实心饭团近 3 块钱且含咸甜酱汁，你单点一大碗 300g 纯纯紫米饭便宜 3 倍且零盐！'
     },
     {
       id: 'panini', cat: 'carb', tier: 'warn', badge: '▲ 压秤沙拉馅饼', salt: 'high', saltText: '⚠️ 吐司+金枪鱼玉米沙拉酱',
@@ -1154,7 +1162,6 @@ a { color: inherit; text-decoration: none; }
                 <span class="salt-tag ${sCls}">${d.saltText}</span>
               </div>
               <h3 class="dish-name">${d.name}</h3>
-              <div class="dish-pos">${d.sub}</div>
             </div>
           </div>
           <div class="spec-strip">
@@ -1274,7 +1281,28 @@ a { color: inherit; text-decoration: none; }
 
 
   /* ===== Calculator ===== */
-  const BASE = { kcal: 1300, p: 57, c: 179, f: 43 };
+  const BD_ITEMS = [
+    { id: 'egg', name: '水煮蛋(早/晚)', unit: '颗', kcal: 75, p: 6.5, c: 0.6, f: 5.0, price: 1.0, def: 4 },
+    { id: 'milk', name: '浓牛奶(40g粉)', unit: '杯', kcal: 195, p: 10.0, c: 15.0, f: 10.5, price: 3.0, def: 2 },
+    { id: 'sweet_potato', name: '蒸红薯(早/晚)', unit: '根', kcal: 215, p: 3.5, c: 50.0, f: 0.3, price: 1.5, def: 3 },
+    { id: 'banana', name: '香蕉(加餐)', unit: '根', kcal: 95, p: 1.2, c: 24.0, f: 0.3, price: 1.5, def: 1 },
+    { id: 'nuts', name: '原味坚果(25g)', unit: '把', kcal: 165, p: 5.0, c: 4.5, f: 14.5, price: 2.0, def: 0 },
+    { id: 'oil', name: '橄榄油(1小勺)', unit: '勺', kcal: 85, p: 0.0, c: 0.0, f: 9.5, price: 0.5, def: 0 }
+  ];
+  const bdCart = {};
+  BD_ITEMS.forEach(x => { bdCart[x.id] = x.def; });
+  function renderBD() {
+    document.getElementById("calcBD").innerHTML = BD_ITEMS.map(x => `
+      <div class="bd-item">
+        <span><strong>${x.name}</strong><br><small style="color:var(--dim)">${x.kcal}kcal · 蛋白${x.p}g</small></span>
+        <span class="stepper">
+          <button type="button" data-bdec="${x.id}">−</button>
+          <b>${bdCart[x.id]}</b>
+          <button type="button" data-binc="${x.id}">＋</button>
+        </span>
+      </div>
+    `).join("");
+  }
   const T = { kcal: [2400, 2600], p: [105, 115], c: [260, 340], f: [50, 80], veg: 240 };
   function num(str, re) { const m = (str || "").match(re); return m ? parseFloat(m[1]) : null; }
   function unitG(d) {
@@ -1334,7 +1362,11 @@ a { color: inherit; text-decoration: none; }
     }).join("");
     document.getElementById("calcRows").innerHTML = (rows || '<p class="note-p">还没加菜。点左侧菜品或载入标准盘。</p>') +
       `<div class="calc-total"><span>午餐合计 ${Math.round(tg)} g · ${Math.round(tk)} kcal</span><span>¥${tp.toFixed(2)}</span></div>`;
-    const b = document.getElementById("calcBase").checked ? BASE : { kcal: 0, p: 0, c: 0, f: 0 };
+    const b = BD_ITEMS.reduce((acc, x) => {
+      const c = bdCart[x.id] || 0;
+      acc.kcal += x.kcal * c; acc.p += x.p * c; acc.c += x.c * c; acc.f += x.f * c; acc.price += x.price * c;
+      return acc;
+    }, { kcal: 0, p: 0, c: 0, f: 0, price: 0 });
     const K = tk + b.kcal, P = tpr + b.p, C = tc + b.c, F = tf + b.f;
     const alerts = [];
     if (P < T.p[0]) { const need = (T.p[0] - P) / 0.285; alerts.push(`蛋白还差 ${Math.round(T.p[0] - P)} g：再夹约 ${Math.ceil(need / 20)} 片原味鸡胸（≈${Math.round(need)} g / ¥${(need * 0.0334).toFixed(2)}）。`); }
@@ -1352,15 +1384,18 @@ a { color: inherit; text-decoration: none; }
   }
   document.getElementById("panel-calc").addEventListener("click", e => {
     const a = e.target.closest("[data-add]"), dcr = e.target.closest("[data-dec]"), pr = e.target.closest("[data-preset]");
+    const bi = e.target.closest("[data-binc]"), bd = e.target.closest("[data-bdec]");
     if (a) cart[a.dataset.add] = (cart[a.dataset.add] || 0) + 1;
     else if (dcr) cart[dcr.dataset.dec] = Math.max(0, (cart[dcr.dataset.dec] || 0) - 1);
+    else if (bi) { bdCart[bi.dataset.binc] = (bdCart[bi.dataset.binc] || 0) + 1; renderBD(); }
+    else if (bd) { bdCart[bd.dataset.bdec] = Math.max(0, (bdCart[bd.dataset.bdec] || 0) - 1); renderBD(); }
     else if (pr) { Object.keys(cart).forEach(k => delete cart[k]); if (PRESETS[pr.dataset.preset]) Object.assign(cart, PRESETS[pr.dataset.preset]); }
     else return;
     renderCalc();
   });
-  document.getElementById("calcBase").addEventListener("change", renderCalc);
   document.getElementById("calcSearch").addEventListener("input", renderPick);
   Object.assign(cart, PRESETS.std);
+  renderBD();
   renderPick();
   renderCalc();
 
