@@ -67,7 +67,7 @@ a { color: inherit; text-decoration: none; }
 .nav {
   position: sticky; top: 0; z-index: 60;
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
-  padding: 16px 32px;
+  padding: 10px 24px;
   background: rgba(12, 12, 11, 0.88);
   backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--line);
@@ -86,40 +86,44 @@ a { color: inherit; text-decoration: none; }
 }
 .pill-btn:hover { background: #d4ff3a; border-color: #d4ff3a; color: #0c0c0b; }
 
-.page { max-width: 1460px; margin: 0 auto; padding: 34px 28px 100px; }
+.page { max-width: 1460px; margin: 0 auto; padding: 14px 24px 80px; }
 
-/* Masthead */
+/* Compact Masthead */
 .hero-card {
   background: var(--bg-2);
   border: 1px solid var(--line);
-  border-radius: 22px;
-  padding: 28px 32px;
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px;
-  margin-bottom: 22px;
+  border-radius: 14px;
+  padding: 12px 20px;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+  margin-bottom: 10px;
 }
-.hero-tags { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
-.tag-price { background: #15803d; color: #ffffff; font-weight: 800; font-size: 14.5px; padding: 5px 13px; border-radius: 999px; }
-.tag-dash { background: #0f766e; color: #ffffff; font-weight: 800; font-size: 14.5px; padding: 5px 13px; border-radius: 999px; }
-.hero-title { margin: 0; font-size: clamp(24px, 2.9vw, 36px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.22; }
-.hero-sub { margin: 8px 0 0; font-size: 16.5px; color: var(--mut); line-height: 1.6; }
+.hero-tags { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 4px; }
+.tag-price { background: #15803d; color: #ffffff; font-weight: 800; font-size: 12.5px; padding: 3px 10px; border-radius: 999px; }
+.tag-dash { background: #0f766e; color: #ffffff; font-weight: 800; font-size: 12.5px; padding: 3px 10px; border-radius: 999px; }
+.hero-title { margin: 0; font-size: clamp(19px, 2vw, 24px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.25; }
+.hero-sub { display: none; }
 .score-box {
   background: var(--bg-3); border: 1px solid var(--line-strong);
-  border-radius: 18px; padding: 16px 22px; text-align: right; min-width: 230px;
+  border-radius: 12px; padding: 8px 16px; text-align: right; display: flex; align-items: center; gap: 10px;
 }
-.score-label { font-size: 13.5px; color: var(--mut); font-weight: 700; }
-.score-val { font-family: var(--mono); font-size: 28px; font-weight: 800; color: #22c55e; line-height: 1.25; margin-top: 4px; }
+.score-label { font-size: 13px; color: var(--mut); font-weight: 700; }
+.score-val { font-family: var(--mono); font-size: 18px; font-weight: 800; color: #22c55e; line-height: 1.2; }
 [data-paper="light"] .score-val { color: #15803d; }
 
-/* Daily Protein & Plate Quota Calculator Box */
+/* Collapsible Daily Protein & Plate Quota Box */
 .quota-card {
-  background: var(--bg-2); border: 2px solid #15803d;
-  border-radius: 20px; padding: 22px 26px; margin-bottom: 26px;
+  background: var(--bg-2); border: 1.5px solid #15803d;
+  border-radius: 14px; padding: 10px 18px; margin-bottom: 12px;
 }
-.quota-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
-.quota-head h2 { margin: 0; font-size: 20.5px; font-weight: 800; color: var(--fg); }
-.quota-head span { font-family: var(--mono); font-size: 14px; color: #16a34a; font-weight: 700; }
-[data-paper="light"] .quota-head span { color: #15803d; }
-.quota-steps { display: grid; grid-template-columns: 1.15fr 1.15fr 1fr; gap: 16px; }
+.quota-card[open] { padding: 14px 18px 18px; }
+.quota-summary {
+  list-style: none; cursor: pointer; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  font-size: 15px; font-weight: 800; color: var(--fg); user-select: none;
+}
+.quota-summary::-webkit-details-marker { display: none; }
+.quota-summary span { font-family: var(--mono); font-size: 13px; color: #16a34a; font-weight: 700; }
+[data-paper="light"] .quota-summary span { color: #15803d; }
+.quota-steps { display: grid; grid-template-columns: 1.15fr 1.15fr 1fr; gap: 14px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
 .q-box { background: var(--bg-3); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; font-size: 15.5px; line-height: 1.62; color: var(--mut); }
 .q-box strong { color: var(--fg); }
 .q-title { font-size: 16.5px; font-weight: 800; color: var(--fg); margin-bottom: 6px; display: flex; align-items: center; justify-content: space-between; }
@@ -128,19 +132,19 @@ a { color: inherit; text-decoration: none; }
 
 /* Main Tabs */
 .tabs-bar {
-  display: flex; flex-wrap: wrap; gap: 12px;
+  display: flex; flex-wrap: wrap; gap: 8px;
   border-bottom: 1px solid var(--line);
-  padding-bottom: 18px; margin-bottom: 24px;
+  padding-bottom: 12px; margin-bottom: 14px;
 }
 .tab-btn {
   border: 1px solid var(--line-strong);
   background: var(--bg-2);
   color: var(--mut);
   font-family: var(--sans);
-  font-size: 16.5px;
+  font-size: 15px;
   font-weight: 700;
-  padding: 12px 20px;
-  border-radius: 14px;
+  padding: 8px 16px;
+  border-radius: 10px;
   cursor: pointer;
   transition: all 0.2s;
 }
@@ -371,12 +375,12 @@ a { color: inherit; text-decoration: none; }
     </div>
   </section>
 
-  <!-- Exact Daily Protein & Lunch Plate Math Box -->
-  <section class="quota-card">
-    <div class="quota-head">
-      <h2>🎯 核心算账：只夹「香煎原味鸡胸肉」，中午到底夹几片就能满足全天蛋白质？</h2>
-      <span>体重 65.3 kg × 1.65 g/kg 黄金增肌恢复线 ＝ 每日总目标 105–108 g 蛋白质</span>
-    </div>
+  <!-- Collapsible Daily Protein & Lunch Plate Math Box (compact by default) -->
+  <details class="quota-card">
+    <summary class="quota-summary">
+      <div>🎯 核心算账：每日蛋白质与夹肉片数配额拆解（点击展开详情）</div>
+      <span>目标 105–125 g 蛋白 · 午餐 5片原味鸡胸 + 3块酱卤鸡腿 ▾</span>
+    </summary>
     <div class="quota-steps">
       <div class="q-box">
         <div class="q-title"><span>1. 早晚餐 + 主食已保底</span><span class="q-highlight">已拿 66 g 蛋白</span></div>
@@ -398,15 +402,15 @@ a { color: inherit; text-decoration: none; }
         • <strong>下层8种零盐菜 (240g / 8.0元)</strong>：菠菜50g + 西兰花4朵(60g) + 秋葵3根(35g) + 上海青40g + 西芹/彩椒/紫甘蓝/胡萝卜共55g
       </div>
     </div>
-  </section>
+  </details>
 
   <!-- Main Tabs -->
   <div class="tabs-bar">
     <button type="button" data-tab="calc" class="tab-btn">🧮 0. 夹菜营养计算器</button>
-    <button type="button" data-tab="catalog" class="tab-btn active">1. 55 品图文参数卡（克重 / 价格 / 卡路里 / 蛋白质 / 夹几片）</button>
-    <button type="button" data-tab="param_table" class="tab-btn">2. 全 55 品参数总表（一表横评单价与热量密度）</button>
-    <button type="button" data-tab="dash_guide" class="tab-btn">3. 15 秒夹菜铁律 &amp; 控盐防反流指南</button>
-    <button type="button" data-tab="fullbars" class="tab-btn">4. 档口微距与官方台牌实拍图</button>
+    <button type="button" data-tab="catalog" class="tab-btn active">1. 全菜品参数卡 (57)</button>
+    <button type="button" data-tab="param_table" class="tab-btn">2. 参数总表</button>
+    <button type="button" data-tab="dash_guide" class="tab-btn">3. 夹菜铁律与控盐</button>
+    <button type="button" data-tab="fullbars" class="tab-btn">4. 档口实拍图</button>
   </div>
 
   <!-- TAB 0: CALCULATOR -->
