@@ -475,61 +475,17 @@ a { color: inherit; text-decoration: none; }
     <summary class="fold-summary">
       <div class="fold-left">
         <span class="fold-cur">📂 菜单导航 · <em id="menuDrawerCur">🧮 0. 夹菜营养计算器</em></span>
-        <span class="fold-hint">点此切换：计算器 / 57品参数卡 / 参数总表 / 夹菜铁律 / 档口实拍</span>
+        <span class="fold-hint">点此切换：计算器 / 57品参数卡 / 参数总表 / 夹菜铁律与关于 / 档口实拍</span>
       </div>
       <span class="fold-toggle"><span class="ft-open">展开菜单 ▾</span><span class="ft-close">收起 ▴</span></span>
     </summary>
     <div class="fold-body">
-  <section class="hero-card">
-    <div>
-      <div class="hero-tags">
-        <span class="tag-price">统一称重单价：1.67 元 / 两 (50g) ＝ 0.0334 元 / 克</span>
-        <span class="tag-dash">♥ 全 57 品克重 · 折算单价 · 热量 · 蛋白质 · 夹取片数全量化</span>
-      </div>
-      <h1 class="hero-title">食堂 57 品量化参数字典 &amp; 每日夹肉片数精确配额</h1>
-      <p class="hero-sub">每张卡片均标明：<strong>① 单片/单朵估算克重与折算人民币价格</strong>、<strong>② 每 100g 热量(kcal)与宏量营养素</strong>、<strong>③ 你每天中午具体该夹几片/几朵</strong></p>
-    </div>
-    <div class="score-box">
-      <div class="score-label">午餐原味鸡胸肉精确配额</div>
-      <div class="score-val">6–8 片 (≈140g)</div>
-    </div>
-  </section>
-
-  <!-- Collapsible Daily Protein & Lunch Plate Math Box (compact by default) -->
-  <details class="quota-card">
-    <summary class="quota-summary">
-      <div>🎯 核心算账：每日蛋白质与夹肉片数配额拆解（点击展开详情）</div>
-      <span>目标 105–125 g 蛋白 · 午餐 5片原味鸡胸 + 3块酱卤鸡腿 ▾</span>
-    </summary>
-    <div class="quota-steps">
-      <div class="q-box">
-        <div class="q-title"><span>1. 早晚餐 + 主食已保底</span><span class="q-highlight">已拿 66 g 蛋白</span></div>
-        • <strong>早晚共 4 颗 1元水煮蛋</strong>：4 × 6.5g ＝ <strong>26 g</strong><br>
-        • <strong>早晚共 2 杯浓牛奶(各40g粉)</strong>：2 × 10g ＝ <strong>20 g</strong><br>
-        • <strong>早2晚1共 3 根1.5元红薯 + 1根香蕉</strong>：≈ <strong>9 g</strong><br>
-        • <strong>中午 1大碗纯紫米饭(300g) + 220g绿菜</strong>：≈ <strong>11 g</strong>
-      </div>
-      <div class="q-box">
-        <div class="q-title"><span>2. 中午鸡胸肉只需补缺口</span><span class="q-highlight">缺口 40–42 g 蛋白</span></div>
-        • 香煎熟鸡胸肉每 100g 含 <strong>~28–29 g 纯蛋白</strong>（165 kcal）<br>
-        • 补齐 40g 蛋白所需熟肉重：40 ÷ 0.285 ≈ <strong>140 g（即 2.8 两）</strong><br>
-        • 按图11斜切大片（每片约 <strong>18–22 g</strong>）折算：<br>
-        👉 <strong>每天中午只需夹 6 ～ 8 大片原味鸡胸肉（约 4.68 元）！</strong>
-      </div>
-      <div class="q-box">
-        <div class="q-title"><span>3. 你的完美一盘称重总账</span><span class="q-highlight">总计 ~13.5 元 + 饭</span></div>
-        • <strong>上层纯肉 (140g / 4.7元)</strong>：6–8 片原味鸡胸（或 5片原味鸡胸 + 2小块烤鸡腿借味）<br>
-        • <strong>下层8种零盐菜 (240g / 8.0元)</strong>：菠菜50g + 西兰花4朵(60g) + 秋葵3根(35g) + 上海青40g + 西芹/彩椒/紫甘蓝/胡萝卜共55g
-      </div>
-    </div>
-  </details>
-
   <!-- Main Tabs -->
   <div class="tabs-bar">
     <button type="button" data-tab="calc" class="tab-btn active">🧮 0. 夹菜营养计算器</button>
     <button type="button" data-tab="catalog" class="tab-btn">1. 全菜品参数卡 (57)</button>
     <button type="button" data-tab="param_table" class="tab-btn">2. 参数总表</button>
-    <button type="button" data-tab="dash_guide" class="tab-btn">3. 夹菜铁律与控盐</button>
+    <button type="button" data-tab="dash_guide" class="tab-btn">3. 夹菜铁律与关于</button>
     <button type="button" data-tab="fullbars" class="tab-btn">4. 档口实拍图</button>
   </div>
     </div>
@@ -661,8 +617,15 @@ a { color: inherit; text-decoration: none; }
       </div>
 
       <div class="panel-card">
-        <h2>防胃酸反流 &amp; 冲泡牛奶终极备忘</h2>
+        <h2>关于本站价格与防反流备忘</h2>
         <div class="tweak-list">
+          <div class="tweak-item good">
+            <div class="tweak-title">0. 关于称重单价与配额基准（57 品全量化）</div>
+            <div class="tweak-desc">
+              • <strong>统一称重单价</strong>：<strong>1.67 元 / 两 (50g) ＝ 0.0334 元 / 克</strong>；纯紫米饭按整碗 ¥2 估算，自取酱料免费。<br>
+              • <strong>每日蛋白配额拆解</strong>：早晚 4 蛋 + 2 杯浓奶 + 红薯香蕉 + 紫米饭绿菜已保底 <strong>~66 g</strong> 蛋白；中午补齐缺口只需 <strong>~140 g 熟肉</strong>（如 <strong>5 片原味鸡胸 + 3 块酱卤鸡腿</strong>，或 <strong>6–8 片原味鸡胸</strong>）。
+            </div>
+          </div>
           <div class="tweak-item good">
             <div class="tweak-title">1. 干湿分离（彻底告别饭后食物酸水涌上喉头）</div>
             <div class="tweak-desc">正餐吃红薯+鸡蛋或大碗紫米饭+轻食时，<strong>饭中饭后 45–60 分钟内不喝大杯水/奶</strong>（仅抿两小口润嗓），饭后 90 分钟内不做俯卧撑不弯腰压腹。早晚那两杯 300ml 浓牛奶放到<strong>练后洗完澡空腹先喝，或课间加餐单喝</strong>。</div>
