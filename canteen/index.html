@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<title>食堂 1.67元/两 轻食称重 55 品量化参数与夹菜配额图鉴 — TSIEN BO · Space Partition</title>
-<meta name="description" content="食堂 55 道单品精确单件克重、1.67元/两折算价格、每100g热量/蛋白质参数表，以及65.3kg每日108g蛋白质夹肉片数精确配额。" />
+<title>食堂 1.67元/两 轻食称重 57 品量化参数与夹菜配额图鉴 — TSIEN BO · Space Partition</title>
+<meta name="description" content="食堂 57 道单品精确单件克重、1.67元/两折算价格、每100g热量/蛋白质参数表，以及每日蛋白质夹肉片数精确配额。" />
 <meta name="theme-color" content="#0c0c0b" />
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c0c0b'/%3E%3Ccircle cx='32' cy='32' r='18' stroke='%23d4ff3a' stroke-width='4' fill='none'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%23d4ff3a'/%3E%3C/svg%3E" />
 <style>
@@ -205,29 +205,40 @@ a { color: inherit; text-decoration: none; }
 .salt-high { background: rgba(245, 158, 11, 0.18); color: #fbbf24; border-color: rgba(245, 158, 11, 0.45); }
 [data-paper="light"] .salt-high { color: #b45309; background: #fef3c7; }
 
-/* Dish Cards with Quantitative Spec Grid! */
-.dish-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+/* Dish Cards (Compact by default, click to expand details) */
+.dish-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; align-items: start; }
 .dish-card {
   background: var(--bg-2); border: 1px solid var(--line);
-  border-radius: 20px; overflow: hidden; display: flex; flex-direction: column;
-  transition: transform 0.2s, border-color 0.2s;
+  border-radius: 16px; overflow: hidden; display: flex; flex-direction: column;
+  transition: transform 0.18s, border-color 0.18s, box-shadow 0.18s;
 }
-.dish-card:hover { transform: translateY(-3px); border-color: var(--line-strong); }
-.dish-top { display: flex; align-items: center; gap: 16px; padding: 18px 20px 14px; }
+.dish-card:hover { border-color: var(--line-strong); }
+.dish-card.expanded { border-color: #2563eb; box-shadow: 0 6px 22px rgba(37, 99, 235, 0.12); }
+.dish-top { display: flex; align-items: center; gap: 12px; padding: 12px 14px; cursor: pointer; user-select: none; }
 .dish-thumb {
-  width: 122px; height: 122px; border-radius: 14px;
+  width: 80px; height: 80px; border-radius: 12px;
   object-fit: cover; flex-shrink: 0; border: 1px solid var(--line-strong);
   cursor: zoom-in;
 }
 .dish-meta { min-width: 0; flex: 1; }
-.dish-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-.dish-name { margin: 8px 0 3px; font-size: 20.5px; font-weight: 800; line-height: 1.28; color: var(--fg); }
-.dish-pos { font-family: var(--mono); font-size: 12.5px; color: var(--mut); }
+.dish-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+.dish-badges .badge { padding: 3px 8px; font-size: 12px; border-radius: 6px; }
+.dish-badges .salt-tag { padding: 2px 6px; font-size: 11.5px; }
+.dish-name { margin: 5px 0 3px; font-size: 17.5px; font-weight: 800; line-height: 1.25; color: var(--fg); }
+.dish-brief { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 2px; }
+.brief-spec { font-family: var(--mono); font-size: 12.5px; color: var(--mut); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.expand-hint { font-size: 12px; font-weight: 700; color: #60a5fa; white-space: nowrap; flex-shrink: 0; }
+[data-paper="light"] .expand-hint { color: #2563eb; }
+.dish-card .t-close { display: none; }
+.dish-card.expanded .t-open { display: none; }
+.dish-card.expanded .t-close { display: inline; }
+.dish-details { display: none; border-top: 1px solid var(--line); padding-top: 12px; }
+.dish-card.expanded .dish-details { display: block; }
 
-/* 4-Cell Quantitative Parameter Strip inside every card */
+/* 4-Cell Quantitative Parameter Strip inside expanded card */
 .spec-strip {
   display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px;
-  padding: 0 20px 14px;
+  padding: 0 14px 12px;
 }
 .spec-cell {
   background: var(--bg-3); border: 1px solid var(--line);
@@ -244,8 +255,8 @@ a { color: inherit; text-decoration: none; }
 [data-paper="light"] .spec-v.hi-warn { color: #b45309; }
 
 .dish-body {
-  padding: 14px 20px 20px; border-top: 1px solid var(--line);
-  font-size: 16px; color: var(--mut); line-height: 1.65; flex: 1;
+  padding: 12px 14px 16px; border-top: 1px solid var(--line);
+  font-size: 15px; color: var(--mut); line-height: 1.62; flex: 1;
   display: flex; flex-direction: column; gap: 8px;
 }
 .fn-line { color: var(--fg); font-size: 15.5px; background: var(--bg-3); padding: 8px 12px; border-radius: 10px; border-left: 3px solid #15803d; }
@@ -337,13 +348,52 @@ a { color: inherit; text-decoration: none; }
   .audit-two { grid-template-columns: 1fr; }
 }
 @media (max-width: 740px) {
-  body { font-size: 17px; }
-  .nav { padding: 14px 18px; }
-  .page { padding: 24px 16px 70px; }
-  .hero-card { padding: 22px 20px; }
-  .dish-grid, .bar-grid, .quota-steps { grid-template-columns: 1fr; }
-  .dish-thumb { width: 106px; height: 106px; }
-  .dish-name { font-size: 19.5px; }
+  body { font-size: 15.5px; }
+  .nav { padding: 8px 12px; gap: 8px; }
+  .logo { font-size: 16px; gap: 6px; }
+  .logo-sep, .logo-sub { display: none; }
+  .nav-right { gap: 6px; flex-wrap: nowrap; }
+  .nav .pill-btn { padding: 6px 10px; font-size: 12px; white-space: nowrap; }
+  .page { padding: 10px 12px 56px; }
+  .hero-card { padding: 10px 12px; gap: 6px; margin-bottom: 8px; border-radius: 12px; }
+  .hero-tags { gap: 5px; margin-bottom: 4px; }
+  .tag-price, .tag-dash { font-size: 11px; padding: 2px 8px; }
+  .hero-title { font-size: 16.5px; line-height: 1.25; }
+  .score-box { display: none; }
+  .quota-card { padding: 8px 12px; margin-bottom: 10px; border-radius: 12px; }
+  .quota-summary { font-size: 13.5px; gap: 4px; }
+  .quota-summary span { font-size: 11.5px; }
+  .tabs-bar {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px;
+    padding-bottom: 10px; margin-bottom: 12px;
+  }
+  .tab-btn {
+    width: 100%; text-align: center; padding: 9px 8px; font-size: 13.5px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; border-radius: 10px;
+  }
+  .tab-btn:first-child { grid-column: 1 / -1; }
+  .filter-bar { padding: 12px; gap: 10px; margin-bottom: 14px; border-radius: 14px; }
+  .cat-group { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; width: 100%; }
+  .cat-btn {
+    width: 100%; text-align: center; padding: 8px 6px; font-size: 12.5px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; border-radius: 10px;
+  }
+  .filter-bottom { padding-top: 10px; gap: 8px; }
+  .search-box { width: 100%; font-size: 14px; padding: 8px 12px; }
+  .legend-group { gap: 6px; font-size: 12px; }
+  .panel-card { padding: 14px 12px; border-radius: 14px; }
+  .panel-card h2 { font-size: 17px; margin-bottom: 10px; }
+  .calc-wrap, .calc-right { gap: 12px; }
+  .calc-presets { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+  .calc-presets .pill-btn { width: 100%; justify-content: center; padding: 7px 6px; font-size: 12.5px; }
+  .calc-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px; font-size: 14px; }
+  .calc-row > :first-child { flex: 1 1 55%; min-width: 120px; }
+  .dish-grid, .bar-grid, .quota-steps { grid-template-columns: 1fr; gap: 10px; }
+  .dish-top { padding: 10px 12px; gap: 10px; }
+  .dish-thumb { width: 72px; height: 72px; border-radius: 10px; }
+  .dish-name { font-size: 16px; margin: 4px 0 2px; }
+  .brief-spec { font-size: 12px; }
+  .bar-card img { height: 240px; }
 }
 </style>
 </head>
@@ -364,9 +414,9 @@ a { color: inherit; text-decoration: none; }
     <div>
       <div class="hero-tags">
         <span class="tag-price">统一称重单价：1.67 元 / 两 (50g) ＝ 0.0334 元 / 克</span>
-        <span class="tag-dash">♥ 全 55 品克重 · 折算单价 · 热量 · 蛋白质 · 夹取片数全量化</span>
+        <span class="tag-dash">♥ 全 57 品克重 · 折算单价 · 热量 · 蛋白质 · 夹取片数全量化</span>
       </div>
-      <h1 class="hero-title">食堂 55 品量化参数字典 &amp; 每日夹肉片数精确配额</h1>
+      <h1 class="hero-title">食堂 57 品量化参数字典 &amp; 每日夹肉片数精确配额</h1>
       <p class="hero-sub">每张卡片均标明：<strong>① 单片/单朵估算克重与折算人民币价格</strong>、<strong>② 每 100g 热量(kcal)与宏量营养素</strong>、<strong>③ 你每天中午具体该夹几片/几朵</strong></p>
     </div>
     <div class="score-box">
@@ -406,15 +456,15 @@ a { color: inherit; text-decoration: none; }
 
   <!-- Main Tabs -->
   <div class="tabs-bar">
-    <button type="button" data-tab="calc" class="tab-btn">🧮 0. 夹菜营养计算器</button>
-    <button type="button" data-tab="catalog" class="tab-btn active">1. 全菜品参数卡 (57)</button>
+    <button type="button" data-tab="calc" class="tab-btn active">🧮 0. 夹菜营养计算器</button>
+    <button type="button" data-tab="catalog" class="tab-btn">1. 全菜品参数卡 (57)</button>
     <button type="button" data-tab="param_table" class="tab-btn">2. 参数总表</button>
     <button type="button" data-tab="dash_guide" class="tab-btn">3. 夹菜铁律与控盐</button>
     <button type="button" data-tab="fullbars" class="tab-btn">4. 档口实拍图</button>
   </div>
 
   <!-- TAB 0: CALCULATOR -->
-  <section id="panel-calc" class="tab-panel hidden">
+  <section id="panel-calc" class="tab-panel">
     <div class="calc-wrap">
       <div class="calc-left panel-card">
         <h2>① 点菜品加入餐盘</h2>
@@ -448,7 +498,7 @@ a { color: inherit; text-decoration: none; }
   </section>
 
   <!-- TAB 1: CATALOG -->
-  <section id="panel-catalog" class="tab-panel">
+  <section id="panel-catalog" class="tab-panel hidden">
     <div class="filter-bar">
       <div class="filter-top">
         <div class="cat-group" id="catFilters">
@@ -550,7 +600,7 @@ a { color: inherit; text-decoration: none; }
   </section>
 
   <footer class="foot-nav">
-    <span>TSIEN BO ® SPACE PARTITION — QUANTITATIVE CANTEEN NUTRITION ATLAS (55 ITEMS)</span>
+    <span>TSIEN BO ® SPACE PARTITION — QUANTITATIVE CANTEEN NUTRITION ATLAS (57 ITEMS)</span>
     <div style="display:flex;gap:10px;flex-wrap:wrap">
       <a class="pill-btn" href="../">返回个人主页 <svg viewBox="0 0 16 16" style="width:0.95em;height:0.95em;display:inline-block;vertical-align:-0.14em;stroke:currentColor;stroke-width:1.75;fill:none" aria-hidden="true"><path d="M4.5 11.5L11.5 4.5M6 4.5h5.5V10" stroke-linecap="square"/></svg></a>
     </div>
@@ -1178,33 +1228,44 @@ a { color: inherit; text-decoration: none; }
                 <span class="salt-tag ${sCls}">${d.saltText}</span>
               </div>
               <h3 class="dish-name">${d.name}</h3>
+              <div class="dish-brief">
+                <span class="brief-spec">${d.kcal100} · ${d.unitP}</span>
+                <span class="expand-hint"><span class="t-open">详情 ▾</span><span class="t-close">收起 ▴</span></span>
+              </div>
             </div>
           </div>
-          <div class="spec-strip">
-            <div class="spec-cell">
-              <span class="spec-k">单件克重 / 折算价</span>
-              <span class="spec-v">${d.unitW} · ${d.unitP}</span>
+          <div class="dish-details">
+            <div class="spec-strip">
+              <div class="spec-cell">
+                <span class="spec-k">单件克重 / 折算价</span>
+                <span class="spec-v">${d.unitW} · ${d.unitP}</span>
+              </div>
+              <div class="spec-cell">
+                <span class="spec-k">热量密度 (每100g)</span>
+                <span class="spec-v">${d.kcal100}</span>
+              </div>
+              <div class="spec-cell">
+                <span class="spec-k">营养参数 (每100g)</span>
+                <span class="spec-v">${d.macro100}</span>
+              </div>
+              <div class="spec-cell">
+                <span class="spec-k">每日午餐建议配额</span>
+                <span class="spec-v ${qColor}">${d.quota}</span>
+              </div>
             </div>
-            <div class="spec-cell">
-              <span class="spec-k">热量密度 (每100g)</span>
-              <span class="spec-v">${d.kcal100}</span>
+            <div class="dish-body">
+              <div class="fn-line">${d.fn}</div>
+              <div>${d.desc}</div>
             </div>
-            <div class="spec-cell">
-              <span class="spec-k">营养参数 (每100g)</span>
-              <span class="spec-v">${d.macro100}</span>
-            </div>
-            <div class="spec-cell">
-              <span class="spec-k">每日午餐建议配额</span>
-              <span class="spec-v ${qColor}">${d.quota}</span>
-            </div>
-          </div>
-          <div class="dish-body">
-            <div class="fn-line">${d.fn}</div>
-            <div>${d.desc}</div>
           </div>
         </article>
       `;
     }).join("");
+    grid.querySelectorAll(".dish-top").forEach(top => {
+      top.addEventListener("click", () => {
+        top.closest(".dish-card").classList.toggle("expanded");
+      });
+    });
     bindZoom();
   }
 
@@ -1272,7 +1333,7 @@ a { color: inherit; text-decoration: none; }
   /* Tabs (with localStorage memory) */
   const TAB_KEY = "sp_canteen_tab_v1";
   function activateTab(t) {
-    if (!document.getElementById("panel-" + t)) t = "catalog";
+    if (!document.getElementById("panel-" + t)) t = "calc";
     document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === t));
     document.querySelectorAll(".tab-panel").forEach(p => p.classList.add("hidden"));
     document.getElementById("panel-" + t).classList.remove("hidden");
@@ -1295,7 +1356,8 @@ a { color: inherit; text-decoration: none; }
   const lbCap = document.getElementById("lightboxCap");
   function bindZoom() {
     document.querySelectorAll(".zoomable").forEach(img => {
-      img.onclick = () => {
+      img.onclick = (e) => {
+        e.stopPropagation();
         const hd = img.dataset.hd || img.src;
         lbImg.src = hd;
         lbCap.textContent = img.alt || "";
