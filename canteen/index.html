@@ -415,9 +415,12 @@ a { color: inherit; text-decoration: none; }
       <div class="calc-left panel-card">
         <h2>① 点菜品加入餐盘</h2>
         <div class="calc-presets">
-          <button type="button" class="pill-btn" data-preset="std">载入标准盘（7片鸡胸+8种零盐菜+半碗饭）</button>
-          <button type="button" class="pill-btn" data-preset="full">载入推荐盘（整碗饭）</button>
-          <button type="button" class="pill-btn" data-preset="clear">清空</button>
+          <button type="button" class="pill-btn" data-preset="save_fav">★ 存为我的常用盘</button>
+          <button type="button" class="pill-btn" data-preset="load_fav" id="btnLoadFav">↺ 读取常用盘</button>
+          <button type="button" class="pill-btn" data-preset="std">载入标准盘</button>
+          <button type="button" class="pill-btn" data-preset="full">载入整碗饭盘</button>
+          <button type="button" class="pill-btn" data-preset="reset_bd">重置早晚餐</button>
+          <button type="button" class="pill-btn" data-preset="clear">清空餐盘</button>
         </div>
         <div class="bd-box">
           <div class="bd-title">早晚餐 &amp; 课间加餐（可调数量）</div>
@@ -428,7 +431,7 @@ a { color: inherit; text-decoration: none; }
       </div>
       <div class="calc-right">
         <div class="panel-card">
-          <h2>② 我的餐盘</h2>
+          <h2 style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap"><span>② 我的餐盘</span><span id="calcSaveTag" class="q-highlight" style="font-size:12.5px">✓ 自动记忆已开启</span></h2>
           <div id="calcRows"></div>
         </div>
         <div class="panel-card">
@@ -1262,15 +1265,25 @@ a { color: inherit; text-decoration: none; }
     bindZoom();
   }
 
-  /* Tabs */
+  /* Tabs (with localStorage memory) */
+  const TAB_KEY = "sp_canteen_tab_v1";
+  function activateTab(t) {
+    if (!document.getElementById("panel-" + t)) t = "catalog";
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === t));
+    document.querySelectorAll(".tab-panel").forEach(p => p.classList.add("hidden"));
+    document.getElementById("panel-" + t).classList.remove("hidden");
+  }
   document.querySelectorAll(".tab-btn").forEach(btn => {
     btn.addEventListener("click", () => {
       const t = btn.dataset.tab;
-      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === t));
-      document.querySelectorAll(".tab-panel").forEach(p => p.classList.add("hidden"));
-      document.getElementById("panel-" + t).classList.remove("hidden");
+      activateTab(t);
+      try { localStorage.setItem(TAB_KEY, t); } catch (_) {}
     });
   });
+  try {
+    const savedTab = localStorage.getItem(TAB_KEY);
+    if (savedTab) activateTab(savedTab);
+  } catch (_) {}
 
   /* Lightbox Zoom */
   const lb = document.getElementById("lightbox");
@@ -1298,8 +1311,19 @@ a { color: inherit; text-decoration: none; }
     { id: 'nuts', name: '原味坚果(25g)', unit: '把', kcal: 165, p: 5.0, c: 4.5, f: 14.5, price: 2.0, def: 0 },
     { id: 'oil', name: '橄榄油(1小勺)', unit: '勺', kcal: 85, p: 0.0, c: 0.0, f: 9.5, price: 0.5, def: 0 }
   ];
+  const CART_KEY = "sp_canteen_cart_v1";
+  const BD_KEY = "sp_canteen_bd_v1";
+  const FAV_KEY = "sp_canteen_fav_v1";
   const bdCart = {};
   BD_ITEMS.forEach(x => { bdCart[x.id] = x.def; });
+  try {
+    const savedBD = JSON.parse(localStorage.getItem(BD_KEY) || "null");
+    if (savedBD && typeof savedBD === "object") {
+      BD_ITEMS.forEach(x => {
+        if (typeof savedBD[x.id] === "number" && savedBD[x.id] >= 0) bdCart[x.id] = savedBD[x.id];
+      });
+    }
+  } catch (_) {}
   function renderBD() {
     document.getElementById("calcBD").innerHTML = BD_ITEMS.map(x => `
       <div class="bd-item">
@@ -1391,19 +1415,89 @@ a { color: inherit; text-decoration: none; }
       meter("午餐零盐蔬菜", veg, T.veg, 400, " g") +
       `<div class="calc-alerts">${alerts.map(a => `<div class="${a.startsWith("全部达标") ? "ok" : ""}">${a}</div>`).join("")}</div>`;
   }
+  function persistCalcState(msg) {
+    try {
+      const cleanCart = {};
+      Object.keys(cart).forEach(k => { if (cart[k] > 0 && NUT[k]) cleanCart[k] = cart[k]; });
+      localStorage.setItem(CART_KEY, JSON.stringify(cleanCart));
+      localStorage.setItem(BD_KEY, JSON.stringify(bdCart));
+    } catch (_) {}
+    const tag = document.getElementById("calcSaveTag");
+    if (tag) {
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, "0");
+      const mm = String(now.getMinutes()).padStart(2, "0");
+      const ss = String(now.getSeconds()).padStart(2, "0");
+      tag.textContent = msg || `✓ 已自动记忆 (${hh}:${mm}:${ss})`;
+    }
+  }
+  function updateFavBtn() {
+    const btn = document.getElementById("btnLoadFav");
+    if (!btn) return;
+    let hasFav = false;
+    try { hasFav = !!localStorage.getItem(FAV_KEY); } catch (_) {}
+    btn.style.opacity = hasFav ? "1" : "0.55";
+  }
   document.getElementById("panel-calc").addEventListener("click", e => {
     const a = e.target.closest("[data-add]"), dcr = e.target.closest("[data-dec]"), pr = e.target.closest("[data-preset]");
     const bi = e.target.closest("[data-binc]"), bd = e.target.closest("[data-bdec]");
+    let customMsg = "";
     if (a) cart[a.dataset.add] = (cart[a.dataset.add] || 0) + 1;
-    else if (dcr) cart[dcr.dataset.dec] = Math.max(0, (cart[dcr.dataset.dec] || 0) - 1);
+    else if (dcr) {
+      cart[dcr.dataset.dec] = Math.max(0, (cart[dcr.dataset.dec] || 0) - 1);
+      if (cart[dcr.dataset.dec] === 0) delete cart[dcr.dataset.dec];
+    }
     else if (bi) { bdCart[bi.dataset.binc] = (bdCart[bi.dataset.binc] || 0) + 1; renderBD(); }
     else if (bd) { bdCart[bd.dataset.bdec] = Math.max(0, (bdCart[bd.dataset.bdec] || 0) - 1); renderBD(); }
-    else if (pr) { Object.keys(cart).forEach(k => delete cart[k]); if (PRESETS[pr.dataset.preset]) Object.assign(cart, PRESETS[pr.dataset.preset]); }
+    else if (pr) {
+      const act = pr.dataset.preset;
+      if (act === "save_fav") {
+        try {
+          localStorage.setItem(FAV_KEY, JSON.stringify({ cart, bdCart }));
+          customMsg = "★ 已存为我的常用盘";
+        } catch (_) {}
+        updateFavBtn();
+      } else if (act === "load_fav") {
+        try {
+          const fav = JSON.parse(localStorage.getItem(FAV_KEY) || "null");
+          if (fav && fav.cart) {
+            Object.keys(cart).forEach(k => delete cart[k]);
+            Object.keys(fav.cart).forEach(k => { if (NUT[k] && fav.cart[k] > 0) cart[k] = fav.cart[k]; });
+            if (fav.bdCart) BD_ITEMS.forEach(x => { if (typeof fav.bdCart[x.id] === "number") bdCart[x.id] = fav.bdCart[x.id]; });
+            renderBD();
+            customMsg = "↺ 已恢复常用盘";
+          } else {
+            customMsg = "尚未保存过常用盘（先点★存为常用盘）";
+          }
+        } catch (_) {}
+      } else if (act === "reset_bd") {
+        BD_ITEMS.forEach(x => { bdCart[x.id] = x.def; });
+        renderBD();
+        customMsg = "✓ 已重置早晚餐默认值";
+      } else {
+        Object.keys(cart).forEach(k => delete cart[k]);
+        if (PRESETS[act]) Object.assign(cart, PRESETS[act]);
+      }
+    }
     else return;
     renderCalc();
+    persistCalcState(customMsg);
   });
   document.getElementById("calcSearch").addEventListener("input", renderPick);
-  Object.assign(cart, PRESETS.std);
+  try {
+    const rawCart = localStorage.getItem(CART_KEY);
+    if (rawCart !== null) {
+      const parsed = JSON.parse(rawCart);
+      if (parsed && typeof parsed === "object") {
+        Object.keys(parsed).forEach(k => { if (NUT[k] && parsed[k] > 0) cart[k] = parsed[k]; });
+      }
+    } else {
+      Object.assign(cart, PRESETS.std);
+    }
+  } catch (_) {
+    Object.assign(cart, PRESETS.std);
+  }
+  updateFavBtn();
   renderBD();
   renderPick();
   renderCalc();
