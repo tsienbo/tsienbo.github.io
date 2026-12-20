@@ -1,0 +1,1443 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>食堂中式热菜自选称重档口 · 38 品控油控盐参数与营养计算器 — TSIEN BO · Space Partition</title>
+<meta name="description" content="食堂中式热炒自选称重档口 38 道实拍菜品克重、热量、蛋白质、隐形油盐评级与全天营养达标计算器。" />
+<meta name="theme-color" content="#0c0c0b" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c0c0b'/%3E%3Ccircle cx='32' cy='32' r='18' stroke='%23f97316' stroke-width='4' fill='none'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%23f97316'/%3E%3C/svg%3E" />
+<style>
+:root {
+  --bg: #0c0c0b;
+  --bg-2: #151513;
+  --bg-3: #1e1e1b;
+  --fg: #f3f2ec;
+  --mut: #a8a79f;
+  --dim: #75746d;
+  --acc: #d4ff3a;
+  --line: rgba(239, 238, 232, 0.15);
+  --line-strong: rgba(239, 238, 232, 0.30);
+  --top-bg: #15803d;
+  --top-fg: #ffffff;
+  --good-bg: #1d4ed8;
+  --good-fg: #ffffff;
+  --warn-bg: #f59e0b;
+  --warn-fg: #111110;
+  --sans: "Helvetica Neue", "Inter", "Segoe UI", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --mono: ui-monospace, "SFMono-Regular", "JetBrains Mono", Menlo, Consolas, monospace;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+[data-paper="light"] {
+  --bg: #f4f2ea;
+  --bg-2: #ffffff;
+  --bg-3: #eae7dc;
+  --fg: #141413;
+  --mut: #46453f;
+  --dim: #737168;
+  --acc: #141413;
+  --line: rgba(20, 20, 19, 0.14);
+  --line-strong: rgba(20, 20, 19, 0.28);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--sans);
+  font-size: 18px;
+  line-height: 1.66;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  transition: background 0.3s, color 0.3s;
+}
+a { color: inherit; text-decoration: none; }
+::selection { background: #d4ff3a; color: #0c0c0b; }
+
+.grain {
+  position: fixed; inset: -50%; z-index: 90; pointer-events: none; opacity: 0.045;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+.read-bar { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 80; }
+.read-bar i { display: block; height: 100%; width: 100%; background: #f97316; transform-origin: left; transform: scaleX(0); }
+[data-paper="light"] .read-bar i { background: #ea580c; }
+
+/* Nav */
+.nav {
+  position: sticky; top: 0; z-index: 60;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 10px 24px;
+  background: rgba(12, 12, 11, 0.88);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+[data-paper="light"] .nav { background: rgba(244, 242, 234, 0.92); }
+.logo { font-weight: 800; font-size: 19px; letter-spacing: -0.03em; display: inline-flex; align-items: center; gap: 10px; }
+.logo sup { font-size: 10px; font-weight: 600; }
+.logo-sep { color: var(--dim); font-weight: 300; }
+.logo-sub { font-family: var(--mono); font-size: 13px; font-weight: 600; color: var(--mut); letter-spacing: 0.05em; }
+.nav-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.pill-btn {
+  border: 1px solid var(--line-strong); background: var(--bg-2); color: var(--fg);
+  font-family: var(--mono); font-size: 13px; font-weight: 600; letter-spacing: 0.04em;
+  padding: 8px 16px; border-radius: 999px; cursor: pointer; transition: all 0.2s var(--ease-out);
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.pill-btn:hover { background: #d4ff3a; border-color: #d4ff3a; color: #0c0c0b; }
+
+.page { max-width: 1460px; margin: 0 auto; padding: 14px 24px 80px; }
+
+/* Dual Counter Switcher */
+.stall-switch {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px;
+  background: var(--bg-2); border: 1px solid var(--line);
+  padding: 6px; border-radius: 14px; margin-bottom: 10px;
+}
+.stall-link {
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 9px 12px; border-radius: 10px; font-size: 14.5px; font-weight: 800;
+  color: var(--mut); background: transparent; border: 1px solid transparent;
+  transition: all 0.18s; text-align: center;
+}
+.stall-link:hover { color: var(--fg); background: var(--bg-3); }
+.stall-link.active-hot {
+  background: #ea580c; color: #ffffff; border-color: #ea580c;
+  box-shadow: 0 3px 12px rgba(234, 88, 12, 0.28);
+}
+
+/* Collapsible Menu & Filter Drawers */
+.fold-bar {
+  background: var(--bg-2); border: 1.5px solid rgba(234, 88, 12, 0.45);
+  border-left: 5px solid #ea580c;
+  border-radius: 14px; margin-bottom: 12px; overflow: hidden;
+  box-shadow: 0 3px 12px rgba(234, 88, 12, 0.08);
+  transition: border-color 0.18s, box-shadow 0.18s;
+}
+.fold-bar:hover { border-color: #ea580c; box-shadow: 0 5px 16px rgba(234, 88, 12, 0.15); }
+.fold-bar.fold-filter {
+  border-color: rgba(21, 128, 61, 0.45);
+  border-left-color: #15803d;
+  box-shadow: 0 3px 12px rgba(21, 128, 61, 0.08);
+}
+.fold-bar.fold-filter:hover { border-color: #15803d; box-shadow: 0 5px 16px rgba(21, 128, 61, 0.15); }
+.fold-summary {
+  list-style: none; cursor: pointer; user-select: none;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 11px 14px; font-size: 15px; font-weight: 800; color: var(--fg);
+  background: rgba(234, 88, 12, 0.06);
+  transition: background 0.18s;
+}
+.fold-bar.fold-filter .fold-summary { background: rgba(21, 128, 61, 0.06); }
+.fold-summary:hover { background: rgba(234, 88, 12, 0.11); }
+.fold-bar.fold-filter .fold-summary:hover { background: rgba(21, 128, 61, 0.11); }
+.fold-summary::-webkit-details-marker { display: none; }
+.fold-left { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.fold-cur {
+  min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.fold-cur em { font-style: normal; color: #ea580c; font-weight: 800; }
+.fold-bar.fold-filter .fold-cur em { color: #15803d; }
+[data-paper="dark"] .fold-cur em, :root:not([data-paper="light"]) .fold-cur em { color: #fb923c; }
+[data-paper="dark"] .fold-bar.fold-filter .fold-cur em, :root:not([data-paper="light"]) .fold-bar.fold-filter .fold-cur em { color: #4ade80; }
+.fold-hint { font-size: 12px; font-weight: 600; color: var(--mut); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fold-toggle {
+  font-family: var(--sans); font-size: 13px; font-weight: 800; color: #ffffff;
+  background: #ea580c; border: 1px solid #ea580c; border-radius: 999px;
+  padding: 5px 13px; flex-shrink: 0; white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(234, 88, 12, 0.25);
+}
+.fold-bar.fold-filter .fold-toggle {
+  background: #15803d; border-color: #15803d;
+  box-shadow: 0 2px 8px rgba(21, 128, 61, 0.25);
+}
+.fold-bar[open] .fold-toggle {
+  background: var(--bg-3); color: var(--fg); border-color: var(--line-strong); box-shadow: none;
+}
+.fold-bar .ft-close { display: none; }
+.fold-bar[open] .ft-open { display: none; }
+.fold-bar[open] .ft-close { display: inline; }
+.fold-body { padding: 12px 14px 14px; border-top: 1px solid var(--line); }
+.fold-body .tabs-bar { border-bottom: none; padding-bottom: 0; margin-bottom: 0; }
+.fold-body .filter-bar { border: none; background: transparent; padding: 0; margin-bottom: 0; border-radius: 0; }
+
+.q-highlight { font-family: var(--mono); font-weight: 800; color: #16a34a; background: rgba(22,163,74,0.13); padding: 2px 8px; border-radius: 6px; font-size: 14px; }
+[data-paper="light"] .q-highlight { color: #15803d; background: #dcfce7; }
+
+/* Main Tabs */
+.tabs-bar {
+  display: flex; flex-wrap: wrap; gap: 8px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 12px; margin-bottom: 14px;
+}
+.tab-btn {
+  border: 1px solid var(--line-strong); background: var(--bg-2); color: var(--mut);
+  font-family: var(--sans); font-size: 15px; font-weight: 700;
+  padding: 8px 16px; border-radius: 10px; cursor: pointer; transition: all 0.2s;
+}
+.tab-btn:hover { color: var(--fg); border-color: var(--fg); }
+.tab-btn.active {
+  background: #ea580c; border-color: #ea580c; color: #ffffff;
+  box-shadow: 0 4px 16px rgba(234, 88, 12, 0.28);
+}
+.tab-panel { display: block; }
+.tab-panel.hidden { display: none; }
+
+/* Filter & Search */
+.filter-bar {
+  background: var(--bg-2); border: 1px solid var(--line);
+  border-radius: 18px; padding: 18px 22px;
+  display: flex; flex-direction: column; gap: 14px;
+  margin-bottom: 24px;
+}
+.filter-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
+.cat-group { display: flex; flex-wrap: wrap; gap: 9px; }
+.cat-btn {
+  border: 1px solid var(--line-strong); background: var(--bg-3); color: var(--fg);
+  font-family: var(--sans); font-size: 15px; font-weight: 700;
+  padding: 9px 15px; border-radius: 12px; cursor: pointer; transition: all 0.18s;
+}
+.cat-btn:hover { border-color: var(--fg); }
+.cat-btn.active { background: #15803d; border-color: #15803d; color: #ffffff; }
+
+.filter-bottom { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+.search-box {
+  padding: 9px 14px; border-radius: 10px; border: 1px solid var(--line-strong);
+  background: var(--bg-3); color: var(--fg); font-family: inherit; font-size: 15.5px; width: 330px; max-width: 100%;
+}
+.search-box:focus { outline: none; border-color: #ea580c; }
+
+.legend-group { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 14px; }
+.badge {
+  display: inline-flex; align-items: center;
+  padding: 5px 11px; border-radius: 8px;
+  font-size: 13.5px; font-weight: 800; letter-spacing: 0.01em; line-height: 1.25;
+}
+.badge-top { background: var(--top-bg); color: var(--top-fg); }
+.badge-good { background: var(--good-bg); color: var(--good-fg); }
+.badge-warn { background: var(--warn-bg); color: var(--warn-fg); }
+
+.salt-tag {
+  display: inline-flex; align-items: center;
+  padding: 3px 8px; border-radius: 6px;
+  font-size: 12.5px; font-weight: 700;
+  border: 1px solid var(--line-strong);
+}
+.salt-zero { background: rgba(22, 163, 74, 0.14); color: #16a34a; border-color: rgba(22, 163, 74, 0.35); }
+[data-paper="light"] .salt-zero { color: #15803d; background: #dcfce7; }
+.salt-mid { background: rgba(37, 99, 235, 0.14); color: #60a5fa; border-color: rgba(37, 99, 235, 0.35); }
+[data-paper="light"] .salt-mid { color: #1d4ed8; background: #dbeafe; }
+.salt-high { background: rgba(245, 158, 11, 0.18); color: #fbbf24; border-color: rgba(245, 158, 11, 0.45); }
+[data-paper="light"] .salt-high { color: #b45309; background: #fef3c7; }
+
+/* Dish Cards (Compact by default, click to expand details) */
+.dish-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; align-items: start; }
+.dish-card {
+  background: var(--bg-2); border: 1px solid var(--line);
+  border-radius: 16px; overflow: hidden; display: flex; flex-direction: column;
+  transition: transform 0.18s, border-color 0.18s, box-shadow 0.18s;
+}
+.dish-card:hover { border-color: var(--line-strong); }
+.dish-card.expanded { border-color: #ea580c; box-shadow: 0 6px 22px rgba(234, 88, 12, 0.14); }
+.dish-top { display: flex; align-items: center; gap: 12px; padding: 12px 14px; cursor: pointer; user-select: none; }
+.dish-thumb {
+  width: 80px; height: 80px; border-radius: 12px;
+  object-fit: cover; flex-shrink: 0; border: 1px solid var(--line-strong);
+  cursor: zoom-in;
+}
+.dish-meta { min-width: 0; flex: 1; }
+.dish-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+.dish-badges .badge { padding: 3px 8px; font-size: 12px; border-radius: 6px; }
+.dish-badges .salt-tag { padding: 2px 6px; font-size: 11.5px; }
+.dish-name { margin: 5px 0 3px; font-size: 17.5px; font-weight: 800; line-height: 1.25; color: var(--fg); }
+.dish-brief { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 2px; }
+.brief-spec { font-family: var(--mono); font-size: 12.5px; color: var(--mut); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.expand-hint { font-size: 12px; font-weight: 700; color: #fb923c; white-space: nowrap; flex-shrink: 0; }
+[data-paper="light"] .expand-hint { color: #ea580c; }
+.dish-card .t-close { display: none; }
+.dish-card.expanded .t-open { display: none; }
+.dish-card.expanded .t-close { display: inline; }
+.dish-details { display: none; border-top: 1px solid var(--line); padding-top: 12px; }
+.dish-card.expanded .dish-details { display: block; }
+
+.spec-strip {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px;
+  padding: 0 14px 12px;
+}
+.spec-cell {
+  background: var(--bg-3); border: 1px solid var(--line);
+  border-radius: 9px; padding: 7px 10px;
+  display: flex; flex-direction: column; gap: 1px;
+}
+.spec-k { font-size: 11.5px; color: var(--dim); font-weight: 700; letter-spacing: 0.02em; }
+.spec-v { font-family: var(--mono); font-size: 14px; font-weight: 800; color: var(--fg); line-height: 1.3; }
+.spec-v.hi-green { color: #16a34a; }
+[data-paper="light"] .spec-v.hi-green { color: #15803d; }
+.spec-v.hi-blue { color: #3b82f6; }
+[data-paper="light"] .spec-v.hi-blue { color: #1d4ed8; }
+.spec-v.hi-warn { color: #f59e0b; }
+[data-paper="light"] .spec-v.hi-warn { color: #b45309; }
+
+.dish-body {
+  padding: 12px 14px 16px; border-top: 1px solid var(--line);
+  font-size: 15px; color: var(--mut); line-height: 1.62; flex: 1;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.fn-line { color: var(--fg); font-size: 15px; background: var(--bg-3); padding: 8px 12px; border-radius: 10px; border-left: 3px solid #15803d; }
+.dish-card.tier-good .fn-line { border-left-color: #2563eb; }
+.dish-card.tier-warn .fn-line { border-left-color: #f59e0b; }
+
+/* Full Table Tab */
+.table-wrap { background: var(--bg-2); border: 1px solid var(--line); border-radius: 18px; overflow-x: auto; }
+.param-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 14.5px; table-layout: auto; }
+.param-table th {
+  padding: 11px 10px; background: var(--bg-3); border-bottom: 1px solid var(--line-strong);
+  font-family: var(--mono); font-size: 12.5px; color: var(--mut);
+}
+.param-table td { padding: 10px 10px; border-bottom: 1px solid var(--line); vertical-align: middle; word-break: break-word; }
+.param-table tr:hover td { background: var(--bg-3); }
+.mono-td { font-family: var(--mono); font-size: 13px; }
+
+/* Panels & Layouts */
+.audit-two { display: grid; grid-template-columns: 1fr 1.1fr; gap: 22px; }
+.panel-card { background: var(--bg-2); border: 1px solid var(--line); border-radius: 20px; padding: 26px 28px; }
+.panel-card h2 { margin: 0 0 16px; font-size: 22px; font-weight: 800; }
+.note-p { font-size: 16px; color: var(--mut); line-height: 1.68; margin: 0; }
+.note-p strong { color: var(--fg); }
+.tweak-list { display: flex; flex-direction: column; gap: 14px; }
+.tweak-item { background: var(--bg-3); border-radius: 14px; padding: 16px 18px; border-left: 5px solid #2563eb; }
+.tweak-item.warn { border-left-color: #f59e0b; }
+.tweak-item.good { border-left-color: #16a34a; }
+.tweak-title { font-size: 17px; font-weight: 800; margin-bottom: 6px; color: var(--fg); }
+.tweak-desc { font-size: 15.5px; color: var(--mut); line-height: 1.65; }
+.tweak-desc strong { color: var(--fg); }
+
+.bar-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+.bar-card { background: var(--bg-2); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; }
+.bar-card img { width: 100%; height: 380px; object-fit: cover; display: block; border-bottom: 1px solid var(--line); cursor: zoom-in; }
+.bar-body { padding: 18px 22px; }
+.bar-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
+.bar-head h3 { margin: 0; font-size: 19.5px; font-weight: 800; }
+.bar-date { font-family: var(--mono); font-size: 12.5px; font-weight: 700; padding: 4px 10px; border-radius: 99px; background: var(--bg-3); border: 1px solid var(--line); color: var(--mut); }
+.bar-map {
+  margin: 0; padding: 14px 16px; border-radius: 14px;
+  background: var(--bg-3); border: 1px solid var(--line);
+  font-family: var(--sans); font-size: 15px; color: var(--fg);
+  white-space: pre-wrap; line-height: 1.7;
+}
+
+.lightbox {
+  position: fixed; inset: 0; z-index: 120; background: rgba(0, 0, 0, 0.90);
+  display: none; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 24px; cursor: zoom-out;
+}
+.lightbox.open { display: flex; }
+.lightbox img { max-width: 94vw; max-height: 84vh; border-radius: 14px; box-shadow: 0 20px 60px rgba(0,0,0,0.65); }
+.lb-bar { display: flex; align-items: center; gap: 12px; color: #efeee8; font-family: var(--mono); font-size: 14px; }
+
+.foot-nav {
+  margin-top: 64px; padding-top: 28px; border-top: 1px solid var(--line);
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
+  font-family: var(--mono); font-size: 13px; color: var(--mut);
+}
+
+/* Rate bar & Calculator */
+.rate-bar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+  background: var(--bg-3); border: 1px solid var(--line); border-radius: 12px;
+  padding: 8px 12px; margin-bottom: 10px; font-size: 13.5px;
+}
+.rate-input {
+  width: 74px; padding: 4px 8px; border-radius: 8px; border: 1px solid var(--line-strong);
+  background: var(--bg-2); color: var(--fg); font-family: var(--mono); font-size: 14px; font-weight: 800; text-align: center;
+}
+.calc-wrap { display: grid; grid-template-columns: 1fr 1.15fr; gap: 22px; align-items: start; }
+.calc-right { display: flex; flex-direction: column; gap: 22px; }
+.calc-presets { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.bd-box { background: var(--bg-3); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin: 8px 0 12px; }
+.bd-title { font-size: 14px; font-weight: 800; color: var(--fg); margin-bottom: 8px; }
+.bd-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.bd-item { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 13.5px; background: var(--bg-2); padding: 6px 8px; border-radius: 8px; border: 1px solid var(--line); }
+@media (max-width: 740px) { .bd-grid { grid-template-columns: 1fr; } }
+.calc-pick { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; max-height: 620px; overflow-y: auto; }
+.pick-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg-3); cursor: pointer; font-size: 15px; text-align: left; color: var(--fg); font-family: inherit; }
+.pick-item:hover { border-color: #ea580c; }
+.pick-item small { color: var(--dim); font-size: 13px; }
+.calc-row { display: grid; grid-template-columns: 1.6fr auto 0.8fr 0.8fr 0.9fr; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+.calc-row .mono { font-family: var(--mono); font-size: 14px; }
+.stepper { display: inline-flex; align-items: center; gap: 6px; }
+.stepper button { width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--bg-3); color: var(--fg); font-size: 17px; cursor: pointer; }
+.calc-total { display: flex; justify-content: space-between; font-weight: 800; font-size: 17px; padding-top: 10px; }
+.meter { margin-bottom: 12px; }
+.meter-top { display: flex; justify-content: space-between; font-size: 15px; margin-bottom: 4px; }
+.meter-bar { height: 10px; border-radius: 99px; background: var(--bg-3); overflow: hidden; border: 1px solid var(--line); }
+.meter-bar i { display: block; height: 100%; }
+.st-ok { color: #16a34a; font-weight: 800; } .st-low { color: #d97706; font-weight: 800; } .st-high { color: #dc2626; font-weight: 800; }
+.calc-alerts { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; font-size: 15px; }
+.calc-alerts div { padding: 8px 12px; border-radius: 10px; background: var(--bg-3); border-left: 4px solid #d97706; }
+.calc-alerts div.ok { border-left-color: #16a34a; }
+
+@media (max-width: 1120px) {
+  .calc-wrap, .audit-two { grid-template-columns: 1fr; }
+  .dish-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 740px) {
+  body { font-size: 15.5px; }
+  .nav { padding: 8px 12px; gap: 8px; }
+  .logo { font-size: 16px; gap: 6px; }
+  .logo-sep, .logo-sub { display: none; }
+  .nav-right { gap: 6px; flex-wrap: nowrap; }
+  .nav .pill-btn { padding: 6px 10px; font-size: 12px; white-space: nowrap; }
+  .page { padding: 10px 12px 56px; }
+  .stall-switch { padding: 5px; gap: 6px; border-radius: 12px; margin-bottom: 8px; }
+  .stall-link { padding: 8px 6px; font-size: 12.5px; border-radius: 8px; }
+  .fold-bar { border-radius: 12px; margin-bottom: 10px; }
+  .fold-summary { padding: 9px 11px; font-size: 13.5px; gap: 8px; }
+  .fold-hint { font-size: 11px; }
+  .fold-toggle { padding: 4px 10px; font-size: 12px; }
+  .fold-body { padding: 10px 10px 12px; }
+  .tabs-bar {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px;
+    padding-bottom: 10px; margin-bottom: 12px;
+  }
+  .tab-btn {
+    width: 100%; text-align: center; padding: 9px 8px; font-size: 13.5px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; border-radius: 10px;
+  }
+  .tab-btn:first-child { grid-column: 1 / -1; }
+  .filter-bar { padding: 12px; gap: 10px; margin-bottom: 14px; border-radius: 14px; }
+  .cat-group { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; width: 100%; }
+  .cat-btn {
+    width: 100%; text-align: center; padding: 8px 6px; font-size: 12.5px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; border-radius: 10px;
+  }
+  .filter-bottom { padding-top: 10px; gap: 8px; }
+  .search-box { width: 100%; font-size: 14px; padding: 8px 12px; }
+  .legend-group { gap: 6px; font-size: 12px; }
+  .panel-card { padding: 14px 12px; border-radius: 14px; }
+  .panel-card h2 { font-size: 17px; margin-bottom: 10px; }
+  .calc-wrap, .calc-right { gap: 12px; }
+  .calc-presets { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+  .calc-presets .pill-btn { width: 100%; justify-content: center; padding: 7px 6px; font-size: 12.5px; }
+  .calc-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px; font-size: 14px; }
+  .calc-row > :first-child { flex: 1 1 55%; min-width: 120px; }
+  .dish-grid, .bar-grid { grid-template-columns: 1fr; gap: 10px; }
+  .dish-top { padding: 10px 12px; gap: 10px; }
+  .dish-thumb { width: 72px; height: 72px; border-radius: 10px; }
+  .dish-name { font-size: 16px; margin: 4px 0 2px; }
+  .brief-spec { font-size: 12px; }
+  .bar-card img { height: 240px; }
+}
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<div class="read-bar"><i id="readProgress"></i></div>
+
+<header class="nav">
+  <a href="../" class="logo">TB<sup>®</sup> <span class="logo-sep">/</span> <span class="logo-sub">CHINESE HOT BUFFET SPECS · 38 DISHES</span></a>
+  <div class="nav-right">
+    <button class="pill-btn" id="btnPaper" type="button">切换浅色 / 深色</button>
+    <a class="pill-btn" href="../">← 返回主页</a>
+  </div>
+</header>
+
+<main class="page">
+  <!-- Dual Counter Switcher -->
+  <nav class="stall-switch" aria-label="食堂档口切换">
+    <a class="stall-link" href="../canteen/">🥗 轻食称重档口 (57品)</a>
+    <span class="stall-link active-hot">🍲 热菜自选档口 (38品)</span>
+  </nav>
+
+  <details id="menuDrawer" class="fold-bar">
+    <summary class="fold-summary">
+      <div class="fold-left">
+        <span class="fold-cur">📂 菜单导航 · <em id="menuDrawerCur">🧮 0. 自选菜营养计算器</em></span>
+        <span class="fold-hint">点此切换：计算器 / 38品热菜参数卡 / 参数总表 / 控油控盐铁律 / 15张实拍图</span>
+      </div>
+      <span class="fold-toggle"><span class="ft-open">展开菜单 ▾</span><span class="ft-close">收起 ▴</span></span>
+    </summary>
+    <div class="fold-body">
+      <div class="tabs-bar">
+        <button type="button" data-tab="calc" class="tab-btn active">🧮 0. 自选菜营养计算器</button>
+        <button type="button" data-tab="catalog" class="tab-btn">1. 全热菜参数卡 (38)</button>
+        <button type="button" data-tab="param_table" class="tab-btn">2. 参数总表</button>
+        <button type="button" data-tab="dash_guide" class="tab-btn">3. 控油控盐铁律与关于</button>
+        <button type="button" data-tab="fullbars" class="tab-btn">4. 档口15张实拍图</button>
+      </div>
+    </div>
+  </details>
+
+  <!-- TAB 0: CALCULATOR -->
+  <section id="panel-calc" class="tab-panel">
+    <div class="calc-wrap">
+      <div class="calc-left panel-card">
+        <h2>① 点热菜加入餐盘</h2>
+        <div class="rate-bar">
+          <span>⚖️ <strong>本档口称重单价</strong>（自动记忆，可按实价修改）：</span>
+          <span>¥ <input type="number" id="rateInput" class="rate-input" step="0.01" min="0.5" max="10" value="1.67" /> / 两(50g)</span>
+        </div>
+        <div class="calc-presets">
+          <button type="button" class="pill-btn" data-preset="save_fav">★ 存为我的常用盘</button>
+          <button type="button" class="pill-btn" data-preset="load_fav" id="btnLoadFav">↺ 读取常用盘</button>
+          <button type="button" class="pill-btn" data-preset="std">载入清淡优选盘</button>
+          <button type="button" class="pill-btn" data-preset="home">载入家常下饭盘</button>
+          <button type="button" class="pill-btn" data-preset="reset_bd">重置早晚餐</button>
+          <button type="button" class="pill-btn" data-preset="clear">清空餐盘</button>
+        </div>
+        <div class="bd-box">
+          <div class="bd-title">早晚餐 &amp; 单点主食米饭（可调数量）</div>
+          <div id="calcBD" class="bd-grid"></div>
+        </div>
+        <input type="text" id="calcSearch" class="search-box" placeholder="搜索热菜名，如：鸡丁、水蛋、上海青、千张" />
+        <div id="calcPick" class="calc-pick"></div>
+      </div>
+      <div class="calc-right">
+        <div class="panel-card">
+          <h2 style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap"><span>② 我的热菜餐盘</span><span id="calcSaveTag" class="q-highlight" style="font-size:12.5px">✓ 自动记忆已开启</span></h2>
+          <div id="calcRows"></div>
+        </div>
+        <div class="panel-card">
+          <h2>③ 全天营养达标 &amp; 隐形油盐预警</h2>
+          <div id="calcSum"></div>
+          <p class="note-p" style="margin-top:12px;font-size:13.8px">目标按每日 60 分钟力量+跑步计算：热量 2400–2600 kcal、蛋白 105–120 g、碳水 260–340 g、脂肪 50–80 g（曾有轻度脂肪肝，避开深油炸与吸油菜）、清炒时蔬 ≥ 240 g。中式炒菜热量已计入烹饪挂油（夹顶层沥干汤汁可少摄入约 25% 油脂与 40% 钠）。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 1: CATALOG -->
+  <section id="panel-catalog" class="tab-panel hidden">
+    <details id="filterDrawer" class="fold-bar fold-filter">
+      <summary class="fold-summary">
+        <div class="fold-left">
+          <span class="fold-cur">🔍 分类筛选与搜索 · <em id="filterDrawerCur">全部 (38)</em></span>
+          <span class="fold-hint">点此按清淡优选/荤菜/蛋豆/清炒时蔬/碳水/高油避坑筛选</span>
+        </div>
+        <span class="fold-toggle"><span class="ft-open">展开筛选 ▾</span><span class="ft-close">收起 ▴</span></span>
+      </summary>
+      <div class="fold-body">
+        <div class="filter-bar">
+          <div class="filter-top">
+            <div class="cat-group" id="catFilters">
+              <button type="button" data-cat="all" class="cat-btn active">全部</button>
+              <button type="button" data-cat="must" class="cat-btn">★ 清淡优选主力</button>
+              <button type="button" data-cat="meat" class="cat-btn">🥩 肉禽水产</button>
+              <button type="button" data-cat="egg_soy" class="cat-btn">🥚 蛋品与豆制品</button>
+              <button type="button" data-cat="green" class="cat-btn">🥬 清炒时蔬菌菇</button>
+              <button type="button" data-cat="carb" class="cat-btn">🥔 薯粉面碳水</button>
+              <button type="button" data-cat="avoid" class="cat-btn">⚠️ 高油高钠少碰</button>
+            </div>
+          </div>
+          <div class="filter-bottom">
+            <input type="text" id="dishSearch" class="search-box" placeholder="🔍 搜菜名 / 功效 / 避坑关键词（如：水蛋、鸡丁、吸油、补铁）..." />
+            <div class="legend-group">
+              <span class="salt-tag salt-zero">💧 少油清蒸/清炒优选</span>
+              <span class="salt-tag salt-mid">🧂 家常油盐(夹上层沥汁)</span>
+              <span class="salt-tag salt-high">⚠️ 重油重盐/油炸吸油</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <div id="dishGrid" class="dish-grid"></div>
+  </section>
+
+  <!-- TAB 2: FULL TABLE -->
+  <section id="panel-param_table" class="tab-panel hidden">
+    <p class="note-p" style="margin-bottom:16px">注：热菜营养参数基于《中国食物成分表（第6版）》结合高校食堂大锅炒制平均吸油率实测折算；单件价格随计算器中的<strong>称重单价（当前 <span id="tblRateTxt">1.67</span> 元/50g）</strong>实时联动：</p>
+    <div class="table-wrap">
+      <table class="param-table">
+        <thead>
+          <tr>
+            <th>评级</th>
+            <th>菜品名称</th>
+            <th>油盐度</th>
+            <th>单勺/单筷参考克重</th>
+            <th>折算参考价</th>
+            <th>每100g热量</th>
+            <th>每100g宏量营养</th>
+            <th>打菜策略与建议配额</th>
+          </tr>
+        </thead>
+        <tbody id="paramTbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- TAB 3: HOT COUNTER STRATEGY GUIDE -->
+  <section id="panel-dash_guide" class="tab-panel hidden">
+    <div class="audit-two">
+      <div class="panel-card">
+        <h2>🔥 中式热菜自选档口 · 4 条实战夹菜铁律</h2>
+        <div class="tweak-list">
+          <div class="tweak-item good">
+            <div class="tweak-title">1. 只夹「顶层菜」，绝不捞盘底、绝不舀汤拌饭</div>
+            <div class="tweak-desc">中式大锅炒菜 **60% 的游离明油和近一半的盐分都沉在铁盘底部 1 厘米的汤汁里**。夹菜时永远从菜堆最上方落夹，在盘沿停顿 1 秒沥掉汤汁，既能少吃 **5–8g 隐形劣质炒菜油**（保护脂肪肝与血压），又能少花 1–2 元“买汤水钱”。</div>
+          </div>
+          <div class="tweak-item good">
+            <div class="tweak-title">2. 本档口最佳蛋白组合：辣子滑鸡丁 + 葱花蒸水蛋 + 千张/香干</div>
+            <div class="tweak-desc">
+              • <strong>酱爆辣子滑鸡丁 (夹2勺 ≈ 100g)</strong>：全场<strong>纯瘦肉蛋白密度第一</strong>（~22g蛋白/100g），无骨头不压秤，夹顶层避开底油即可；<br>
+              • <strong>葱花嫩滑蒸水蛋 (舀1大勺 ≈ 90g)</strong>：全场唯一<strong>零油炸清蒸</strong>完全蛋白，温和护胃防反流；<br>
+              • <strong>小炒卤香干 / 红烧千张豆皮 (夹1筷 ≈ 50g)</strong>：优质植物蛋白 + 极高钙，干爽不挂油。
+            </div>
+          </div>
+          <div class="tweak-item good">
+            <div class="tweak-title">3. 本档口 5 大高钾排钠好蔬菜：上海青 · 红菜薹 · 黑木耳 · 西芹 · 绿豆芽</div>
+            <div class="tweak-desc">这 5 道均属<strong>清炒无勾芡</strong>素菜！尤其是冬季时令<strong>清炒红菜薹</strong>（十字花科+花青素）和<strong>蒜蓉上海青、清炒黑木耳、斜切西芹</strong>，凑够 220–260g 即可提供 >650mg 钾离子，对冲炒菜里的钠盐。</div>
+          </div>
+          <div class="tweak-item warn">
+            <div class="tweak-title">4. 四类“吸油海绵 &amp; 压秤刺客”直接绕行</div>
+            <div class="tweak-desc">
+              • <strong>吸油海绵菜</strong>：红烧油焖紫茄条、红烧油豆腐泡、蚂蚁上树粉丝、酱油炒方便面（全是油脂载体，护肝必避）；<br>
+              • <strong>深油炸裹粉肉</strong>：黄金脆皮炸鸡柳、香辣干煸小翅根（骨头占重 40% 且鸡皮过油）；<br>
+              • <strong>合成加工肉</strong>：小炒方火腿片、爆炒火腿肠片、红烧合成小肉丸（高亚硝酸盐高钠低蛋白）；<br>
+              • <strong>红油浓汤菜</strong>：川味水煮肉片、重糖重油鱼香肉丝（极易诱发饭后胃酸反流）。
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <h2>关于本档口页面 &amp; 轻食档口分工建议</h2>
+        <div class="tweak-list">
+          <div class="tweak-item good">
+            <div class="tweak-title">0. 称重计价与双档口切换说明</div>
+            <div class="tweak-desc">
+              • 本页收录 12 月 20 日实拍的<strong>中式热菜自选称重档口共 38 道单品</strong>，与 <a href="../canteen/" style="color:#ea580c;font-weight:800;text-decoration:underline">🥗 轻食称重档口（57品）</a> 完全独立分开，数据与餐盘记忆互不干扰。<br>
+              • 默认称重单价按 <strong>1.67 元 / 两 (50g)</strong> 初始化；若该热菜档口实际单价不同（如 1.88 / 1.98 / 2.28 元/两），直接在「计算器」左上角输入框改一次数字，全站单价自动永久同步。
+            </div>
+          </div>
+          <div class="tweak-item">
+            <div class="tweak-title">1. 什么时候吃轻食档口 vs 什么时候吃热菜档口？</div>
+            <div class="tweak-desc">
+              • <strong>平时常规训练日（每周 4–5 次）</strong>：首选<strong>轻食档口</strong>（零盐白灼菠菜/西兰花 + 原味鸡胸肉），控钠最干净、蛋白质单价最高；<br>
+              • <strong>天冷想吃热乎炒菜 / 嘴馋解腻日（每周 1–2 次）</strong>：来<strong>热菜自选档口</strong>，按「鸡丁 + 蒸水蛋/千张 + 上海青/红菜薹/黑木耳 + 单点米饭」搭配，既解馋暖胃，又能把全天脂肪稳控在 75g 以内！
+            </div>
+          </div>
+          <div class="tweak-item good">
+            <div class="tweak-title">2. 热菜档口更要严守「饭水分离」防反流</div>
+            <div class="tweak-desc">热炒菜油脂比白灼轻食略高，胃排空稍慢，<strong>饭中及饭后 45–60 分钟内不要大量喝水或喝汤</strong>，下午 16:30 训练时胃部完全排空最舒服。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: 15 COUNTER PHOTOS -->
+  <section id="panel-fullbars" class="tab-panel hidden">
+    <p class="note-p" style="margin-bottom:20px">共收录 12 月 20 日中式热菜自选档口全部 15 张高清实拍图，每张均附带铁盘菜名逐格对照表，点击任意照片可全屏放大：</p>
+    <div id="fullBarGrid" class="bar-grid"></div>
+  </section>
+
+  <footer class="foot-nav">
+    <span>TSIEN BO ® SPACE PARTITION — CHINESE HOT BUFFET NUTRITION ATLAS (38 ITEMS)</span>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <a class="pill-btn" href="../canteen/">切换至轻食档口 (57品)</a>
+      <a class="pill-btn" href="../">返回个人主页 <svg viewBox="0 0 16 16" style="width:0.95em;height:0.95em;display:inline-block;vertical-align:-0.14em;stroke:currentColor;stroke-width:1.75;fill:none" aria-hidden="true"><path d="M4.5 11.5L11.5 4.5M6 4.5h5.5V10" stroke-linecap="square"/></svg></a>
+    </div>
+  </footer>
+</main>
+
+<div class="lightbox" id="lightbox" title="点击关闭放大视图">
+  <img id="lightboxImg" alt="高清预览" />
+  <div class="lb-bar"><span id="lightboxCap"></span></div>
+</div>
+
+<script>
+(() => {
+  const htmlEl = document.documentElement;
+  const savedPaper = localStorage.getItem("sp_canteen_paper") || "light";
+  htmlEl.setAttribute("data-paper", savedPaper);
+  const btnPaper = document.getElementById("btnPaper");
+  const syncBtn = () => {
+    const p = htmlEl.getAttribute("data-paper");
+    btnPaper.textContent = p === "light" ? "🌙 切换深色黑曜" : "☀️ 切换浅色宣纸";
+  };
+  syncBtn();
+  btnPaper.addEventListener("click", () => {
+    const next = htmlEl.getAttribute("data-paper") === "light" ? "dark" : "light";
+    htmlEl.setAttribute("data-paper", next);
+    localStorage.setItem("sp_canteen_paper", next);
+    syncBtn();
+  });
+
+  const bar = document.getElementById("readProgress");
+  window.addEventListener("scroll", () => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.transform = `scaleX(${max > 0 ? window.scrollY / max : 0})`;
+  }, { passive: true });
+
+  /* Weighing rate (元 / 50g) */
+  const RATE_KEY = "sp_hotcanteen_rate_v1";
+  let rate50 = 1.67;
+  try {
+    const r = parseFloat(localStorage.getItem(RATE_KEY) || "1.67");
+    if (!isNaN(r) && r >= 0.5 && r <= 15) rate50 = r;
+  } catch (_) {}
+  const rateInput = document.getElementById("rateInput");
+  rateInput.value = rate50.toFixed(2);
+
+  /* ===== 38 Hot Self-Service Counter Dishes ===== */
+  const DISHES = [
+    /* --- 1. 清淡优选主力 (tier: top, 9品) --- */
+    {
+      id: 'diced_chicken', cat: 'meat', tier: 'top', badge: '★ 优选瘦肉主力①', salt: 'mid', saltText: '🧂 酱炒无骨(夹顶层)',
+      name: '酱爆辣子滑鸡丁',
+      unitW: '1勺 ≈ 50g', kcal100: '178 kcal / 100g', macro100: '蛋白 21.5g · 脂肪 8.5g · 碳水 3.8g',
+      quota: '★ 午餐主力夹 2 勺 (≈100g / 21.5g蛋白)',
+      fn: '【核心功效】全场纯瘦肉蛋白质密度最高且 100% 无骨不压秤！富含支链氨基酸修复引体与跑步肌纤维。',
+      desc: '去骨鸡胸/鸡腿丁快炒，比带骨炖鸡块和油炸鸡柳划算一倍。夹菜时从顶层夹干爽鸡丁、避开盘底红油，即可低脂拿满优质蛋白。'
+    },
+    {
+      id: 'steamed_egg_custard', cat: 'egg_soy', tier: 'top', badge: '★ 零油炸清蒸王牌②', salt: 'zero', saltText: '💧 清蒸极少油温和',
+      name: '葱花嫩滑蒸水蛋（鸡蛋羹）',
+      unitW: '1大勺 ≈ 85g', kcal100: '78 kcal / 100g', macro100: '蛋白 6.8g · 脂肪 5.2g · 碳水 1.0g',
+      quota: '★ 护胃推荐舀 1–2 勺 (≈90–150g)',
+      fn: '【核心功效】全场唯一纯蒸制零炒油菜品！卵磷脂与完全蛋白吸收率达 98%，极温和护胃防胃酸反流。',
+      desc: '完全不经过油锅，对轻度脂肪肝与反流性食管炎极其友好。唯一注意水蛋兑水蒸制较沉，舀 1 大勺配饭滑嫩鲜美。'
+    },
+    {
+      id: 'garlic_bok_choy', cat: 'green', tier: 'top', badge: '★ 高钾绿叶必夹③', salt: 'zero', saltText: '💧 蒜蓉清炒少油',
+      name: '蒜蓉清炒上海青（小油菜）',
+      unitW: '1大筷 ≈ 55g', kcal100: '48 kcal / 100g', macro100: '蛋白 1.6g · 脂肪 3.0g · 碳水 3.6g',
+      quota: '★ 每次必夹 1–2 大筷 (≈80–110g)',
+      fn: '【核心功效】高钙高钾（270mg钾/100g）绿叶主力，促进肾脏排钠稳血压，补充维生素K与叶酸。',
+      desc: '摆在台面独立铁盘的新鲜蒜蓉青菜！色泽翠绿无浓芡，夹上层菜帮菜叶沥掉盘底菜水即可。'
+    },
+    {
+      id: 'stir_fried_purple_caitai', cat: 'green', tier: 'top', badge: '★ 冬季时令必夹④', salt: 'zero', saltText: '💧 清炒爽脆少油',
+      name: '蒜香清炒红菜薹（紫菜苔）',
+      unitW: '1大筷 ≈ 50g', kcal100: '52 kcal / 100g', macro100: '蛋白 1.9g · 脂肪 3.2g · 碳水 4.2g',
+      quota: '★ 每次推荐夹 1–2 筷 (≈60–100g)',
+      fn: '【核心功效】冬季限定十字花科鲜蔬！紫红色菜皮富含花青素与维C（65mg/100g），抗氧化护血管弹性。',
+      desc: '菜梗中空脆嫩、重量轻不压秤，仅用蒜片小米椒清炒，无勾芡无重酱，是热菜档口极难得的清爽时蔬。'
+    },
+    {
+      id: 'stir_fried_wood_ear', cat: 'green', tier: 'top', badge: '★ 清血管轻秤王⑤', salt: 'zero', saltText: '💧 葱香清炒低卡',
+      name: '葱香清炒黑木耳',
+      unitW: '1筷 ≈ 35g', kcal100: '55 kcal / 100g', macro100: '蛋白 1.5g · 脂肪 3.2g · 碳水 5.5g',
+      quota: '★ 每次必夹 1 筷 (≈35–50g)',
+      fn: '【核心功效】富含木耳多糖与可溶性膳食纤维，辅助结合肠道胆固醇与多余油脂，呵护血管与肝脏代谢。',
+      desc: '泡发木耳朵大质轻、不吸油芯，夹一筷子才 35g 左右，口感脆爽且性价比极高。'
+    },
+    {
+      id: 'celery_pork_slices', cat: 'green', tier: 'top', badge: '★ 稳压护血管⑥', salt: 'zero', saltText: '💧 清炒清爽少油',
+      name: '清炒斜切西芹肉丝',
+      unitW: '1大筷 ≈ 50g', kcal100: '58 kcal / 100g', macro100: '蛋白 2.6g · 脂肪 3.5g · 碳水 4.0g',
+      quota: '★ 推荐夹 1–2 筷 (≈60–100g)',
+      fn: '【核心功效】西芹富含芹菜素（Apigenin）与钾离子，舒张血管平滑肌辅助稳血压，粗纤维促肠道蠕动。',
+      desc: '斜刀薄切西芹配少量瘦肉丝提鲜，汤汁清亮不油腻，爽脆解腻。'
+    },
+    {
+      id: 'stir_fried_bean_sprouts', cat: 'green', tier: 'top', badge: '★ 极低卡刮油菜⑦', salt: 'zero', saltText: '💧 清炒不挂油',
+      name: '清炒爽脆绿豆芽',
+      unitW: '1大筷 ≈ 50g', kcal100: '42 kcal / 100g', macro100: '蛋白 2.1g · 脂肪 2.4g · 碳水 3.2g',
+      quota: '★ 凑蔬菜量夹 1–2 筷 (≈60–100g)',
+      fn: '【核心功效】发芽过程中维C与天冬氨酸激增，辅助运动后乳酸代谢，热量极低。',
+      desc: '表面光滑几乎挂不住油脂！只要从顶层夹起沥掉底部黄汤，就是全场热量最低的清爽配菜。'
+    },
+    {
+      id: 'stir_fried_napa', cat: 'green', tier: 'top', badge: '★ 清甜护胃素菜⑧', salt: 'zero', saltText: '💧 清炒温和少盐',
+      name: '清炒大白菜（娃娃菜帮）',
+      unitW: '1大筷 ≈ 55g', kcal100: '45 kcal / 100g', macro100: '蛋白 1.4g · 脂肪 2.6g · 碳水 4.0g',
+      quota: '★ 推荐夹 1 筷 (≈55g)',
+      fn: '【核心功效】富含水分、钾与温和膳食纤维，不刺激胃酸分泌，适合秋冬补水润燥。',
+      desc: '无酱油重染色的清炒白菜片，夹上层菜叶避开盘底汤水即可。'
+    },
+    {
+      id: 'stir_fried_lotus', cat: 'green', tier: 'top', badge: '★ 清炒爽脆藕片⑨', salt: 'zero', saltText: '💧 清炒非重卤',
+      name: '清炒脆莲藕片',
+      unitW: '4–5片 ≈ 45g', kcal100: '88 kcal / 100g', macro100: '蛋白 1.9g · 脂肪 2.8g · 碳水 14.2g',
+      quota: '● 清脆配菜夹 4–5 片 (≈45g)',
+      fn: '【核心功效】比轻食档口的五香重盐卤藕清淡得多！富含维C、多酚与复合抗性淀粉。',
+      desc: '白亮清炒藕片，少油少酱，口感清脆；因藕含一定淀粉，作为蔬菜配菜夹 4–5 片刚好。'
+    },
+
+    /* --- 2. 适量轮换 / 控量借味档 (tier: good, 15品) --- */
+    {
+      id: 'green_pepper_pork', cat: 'meat', tier: 'good', badge: '● 高维B1瘦肉主力', salt: 'mid', saltText: '🧂 家常小炒(沥油)',
+      name: '农家青椒炒肉丝',
+      unitW: '1筷 ≈ 50g', kcal100: '168 kcal / 100g', macro100: '蛋白 14.5g · 脂肪 10.5g · 碳水 4.2g',
+      quota: '● 轮换主菜夹 1–2 筷 (≈60–100g)',
+      fn: '【核心功效】瘦猪肉富含维生素 B1（鸡胸肉的 5 倍，专管跑步碳水糖原供能），鲜青椒补足极高维C。',
+      desc: '真材实料的青椒瘦肉丝！挑上层肉丝与青椒夹，避开盘底明油，下饭又补维B1。'
+    },
+    {
+      id: 'garlic_scapes_pork', cat: 'meat', tier: 'good', badge: '● 抗菌促消化配菜', salt: 'mid', saltText: '🧂 家常油盐适中',
+      name: '蒜薹炒肉丝',
+      unitW: '1筷 ≈ 45g', kcal100: '115 kcal / 100g', macro100: '蛋白 6.5g · 脂肪 6.8g · 碳水 7.5g',
+      quota: '● 推荐夹 1 筷 (≈45–60g)',
+      fn: '【核心功效】蒜薹含天然大蒜素与辣素，冬季增强上呼吸道抵抗力，高不溶性纤维促排便。',
+      desc: '蒜薹表面光滑挂油较少，搭配少量瘦肉丝提鲜，是稳妥的家常半荤素菜。'
+    },
+    {
+      id: 'carrot_meat_shreds', cat: 'meat', tier: 'good', badge: '● 护眼护黏膜肉丝', salt: 'mid', saltText: '🧂 酱香炒制含钠',
+      name: '胡萝卜炒牛肉/瘦肉丝',
+      unitW: '1筷 ≈ 45g', kcal100: '142 kcal / 100g', macro100: '蛋白 11.5g · 脂肪 8.2g · 碳水 5.8g',
+      quota: '● 推荐夹 1 筷 (≈45–60g)',
+      fn: '【核心功效】熟炒β-胡萝卜素在少量油脂下吸收率翻倍，修复冬季冷空气跑步受刺激的鼻腔呼吸道黏膜。',
+      desc: '瘦肉丝配细切胡萝卜丝，营养互补；酱汁略咸，夹上层即可。'
+    },
+    {
+      id: 'stir_fried_pressed_tofu', cat: 'egg_soy', tier: 'good', badge: '● 高钙植物蛋白', salt: 'mid', saltText: '🧂 卤香干含一定钠',
+      name: '青红椒小炒卤香干',
+      unitW: '5–6片 ≈ 45g', kcal100: '158 kcal / 100g', macro100: '蛋白 15.8g · 脂肪 8.5g · 碳水 4.8g',
+      quota: '● 补蛋白补钙夹 5–6 片 (≈45g)',
+      fn: '【核心功效】浓缩大豆蛋白 + 极高钙镁（钙含量是牛奶 2 倍），质地紧实不吸油芯。',
+      desc: '比油炸豆腐泡健康得多！香干本身带五香卤盐味，夹 5–6 片配清淡绿叶菜刚好。'
+    },
+    {
+      id: 'braised_tofu_skin', cat: 'egg_soy', tier: 'good', badge: '● 高蛋白高钙豆皮', salt: 'mid', saltText: '🧂 酱烧入味(沥汁)',
+      name: '红烧千张豆皮条（百叶）',
+      unitW: '1筷 ≈ 45g', kcal100: '165 kcal / 100g', macro100: '蛋白 16.5g · 脂肪 9.0g · 碳水 4.5g',
+      quota: '● 夹顶层沥汁 1 筷 (≈45–60g)',
+      fn: '【核心功效】优质大豆异黄酮、高植物蛋白与钙质，零胆固醇，饱腹感强。',
+      desc: '千张不是油炸豆制品，营养底子很好；只需夹顶层干爽豆皮条、沥掉盘底咸卤汁即可。'
+    },
+    {
+      id: 'tomato_scrambled_eggs', cat: 'egg_soy', tier: 'good', badge: '● 国民下饭菜(别舀汤)', salt: 'mid', saltText: '🧂 炒蛋吸油+汤含糖盐',
+      name: '经典番茄炒鸡蛋',
+      unitW: '1勺(沥汁) ≈ 65g', kcal100: '128 kcal / 100g', macro100: '蛋白 6.2g · 脂肪 8.8g · 碳水 5.8g',
+      quota: '● 沥干汤汁舀 1 勺 (≈65g)，勿舀汤',
+      fn: '【核心功效】加热熟化的番茄红素抗氧化力极强，协同鸡蛋提供完全蛋白与维生素A。',
+      desc: '食堂大锅番茄炒蛋通常会多放油和少许糖提鲜，且番茄汤极压秤！拿铁勺只捞鸡蛋和番茄块、沥掉红汤就非常健康。'
+    },
+    {
+      id: 'chili_scrambled_eggs', cat: 'egg_soy', tier: 'good', badge: '● 干爽蛋香(控量)', salt: 'mid', saltText: '🧂 摊蛋吸油中等',
+      name: '青椒碎摊炒鸡蛋',
+      unitW: '1筷 ≈ 45g', kcal100: '175 kcal / 100g', macro100: '蛋白 10.2g · 脂肪 13.5g · 碳水 2.8g',
+      quota: '● 借味配饭限 1 筷 (≈45g)',
+      fn: '【核心功效】鸡蛋胆碱与优质蛋白搭配鲜青椒维C，无多余汤水压秤。',
+      desc: '比番茄炒蛋干爽不压秤、蛋白密度更高，但蛋液下锅较吸油，夹 1 筷子（约 45g）刚好。'
+    },
+    {
+      id: 'onion_pork_liver', cat: 'meat', tier: 'good', badge: '● 补铁防贫血(周1-2次)', salt: 'mid', saltText: '🧂 酱爆含钠高胆固醇',
+      name: '洋葱青椒爆炒猪肝',
+      unitW: '4–5片 ≈ 40g', kcal100: '152 kcal / 100g', macro100: '蛋白 19.2g · 脂肪 6.5g · 碳水 4.2g',
+      quota: '● 每周 1–2 次，每次 4–5 片 (≈40g)',
+      fn: '【核心功效】天然血红素铁（22.6mg/100g）、维B12与维A天花板！预防长跑运动员“运动性低铁/足底溶血”提升携氧力。',
+      desc: '配紫洋葱（槲皮素护血管）爆炒，脂肪其实不高、蛋白极高！因内脏胆固醇与酱盐偏高，不用天天吃，每周夹 4–5 片补铁绝佳。'
+    },
+    {
+      id: 'spicy_dried_fish', cat: 'meat', tier: 'good', badge: '● 高钙浓缩蛋白引子', salt: 'high', saltText: '🧂 干煸咸香(限小撮)',
+      name: '洋葱香辣干煸小鱼干',
+      unitW: '1小撮 ≈ 20g', kcal100: '245 kcal / 100g', macro100: '蛋白 34.0g · 脂肪 10.5g · 碳水 3.5g',
+      quota: '● 下饭咸味引子限 1 小撮 (≈20g)',
+      fn: '【核心功效】连骨整吃的小鱼干，浓缩蛋白质与天然生物钙爆表，且脱水极轻完全不压秤！',
+      desc: '20g 一小撮就能提供近 7g 蛋白质和大量钙，且超级下饭！唯一缺点是小鱼干自带盐分与干煸油，夹一小撮当“下饭引子”性价比无敌。'
+    },
+    {
+      id: 'hand_torn_cabbage', cat: 'green', tier: 'good', badge: '● 护胃十字花科', salt: 'mid', saltText: '🧂 豉油醋溜略挂油',
+      name: '家常醋溜手撕包菜',
+      unitW: '1大筷 ≈ 50g', kcal100: '68 kcal / 100g', macro100: '蛋白 1.5g · 脂肪 4.5g · 碳水 5.2g',
+      quota: '● 轮换绿菜夹 1 筷 (≈50g)',
+      fn: '【核心功效】圆白菜富含维生素U（天然胃黏膜修复因子）与维C、异硫氰酸盐。',
+      desc: '大火快炒手撕包菜，比清炒大白菜多一点酱油和油香，夹顶层叶片避开盘底酱油汤即可。'
+    },
+    {
+      id: 'dry_pot_cauliflower', cat: 'green', tier: 'good', badge: '● 十字花科(限3-4朵)', salt: 'mid', saltText: '🧂 花球易挂油盐',
+      name: '干锅小炒有机花菜',
+      unitW: '3–4朵 ≈ 50g', kcal100: '82 kcal / 100g', macro100: '蛋白 2.2g · 脂肪 5.6g · 碳水 5.8g',
+      quota: '● 解馋轮换夹 3–4 朵 (≈50g)',
+      fn: '【核心功效】有机松花菜含萝卜硫素与维C，抗氧化护血管。',
+      desc: '比轻食区重孜然那款稍清爽，但花菜小花球缝隙容易藏油盐，夹上层 3–4 朵即可。'
+    },
+    {
+      id: 'zucchini_pork_strips', cat: 'green', tier: 'good', badge: '● 低卡瓜蔬(务必沥汁)', salt: 'mid', saltText: '🧂 泡在酱油汤中',
+      name: '酱炒西葫芦肉丝',
+      unitW: '1筷(沥汁) ≈ 50g', kcal100: '56 kcal / 100g', macro100: '蛋白 2.4g · 脂肪 3.2g · 碳水 4.5g',
+      quota: '● 夹顶层沥干酱油汤 1 筷 (≈50g)',
+      fn: '【核心功效】西葫芦高水分低热量、富含钾与葫芦巴碱，温和易消化。',
+      desc: '菜本身热量很低，但铁盘底部酱油汤较多，务必从最上面夹并沥干酱汁，否则偏咸。'
+    },
+    {
+      id: 'stewed_lotus_pork_bones', cat: 'meat', tier: 'good', badge: '● 炖菜不油但压秤', salt: 'mid', saltText: '🧂 炖汤温和但骨沉',
+      name: '排骨浓汤粉藕炖肉块',
+      unitW: '2块藕+1块排骨 ≈ 85g', kcal100: '135 kcal / 100g', macro100: '蛋白 8.5g · 脂肪 6.8g · 碳水 10.5g',
+      quota: '● 想吃热炖菜时少夹 (骨头压秤)',
+      fn: '【核心功效】水炖非油炸工艺，油脂氧化产物少，粉藕健脾养胃补复合碳水。',
+      desc: '营养上很温和健康，缺点是排骨带大骨头 + 粉藕吸饱汤汁非常沉，按称重算蛋白质性价比不如无骨辣子鸡丁。'
+    },
+    {
+      id: 'braised_chicken_radish', cat: 'meat', tier: 'good', badge: '● 浓酱带骨易压秤', salt: 'high', saltText: '🧂 浓酱重盐+骨多',
+      name: '红烧萝卜/土豆炖带骨鸡块',
+      unitW: '2块 ≈ 65g', kcal100: '148 kcal / 100g', macro100: '蛋白 11.0g · 脂肪 8.5g · 碳水 7.5g',
+      quota: '● 若夹只挑纯肉块 2 块，勿夹泡酱块',
+      fn: '【核心功效】提供禽肉完全蛋白与铁锌，热炖易入口。',
+      desc: '里面鸡架肋骨较多（骨头白花钱），且配菜块吸满了浓咸红烧老抽汁，优先选无骨鸡丁更划算。'
+    },
+    {
+      id: 'sour_spicy_potato_shreds', cat: 'carb', tier: 'good', badge: '● 实为炒碳水(少夹)', salt: 'mid', saltText: '🧂 快炒挂油淀粉',
+      name: '酸辣脆土豆丝',
+      unitW: '1筷 ≈ 50g', kcal100: '118 kcal / 100g', macro100: '蛋白 2.0g · 脂肪 5.2g · 碳水 16.5g',
+      quota: '● 已点米饭时限夹半筷解馋',
+      fn: '【核心功效】土豆富含钾离子与维C，醋溜有机酸有助于延缓餐后血糖峰值。',
+      desc: '很多人拿土豆丝当“素菜”配大碗米饭，其实是“炒碳水配碳水”！称重买土豆不如直接吃紫米饭/红薯划算。'
+    },
+
+    /* --- 3. 高油高钠 / 吸油压秤少碰档 (tier: warn, 14品) --- */
+    {
+      id: 'braised_eggplant', cat: 'green', tier: 'warn', badge: '⚠️ 吸油海绵头号刺客', salt: 'high', saltText: '⚠️ 过油红烧极高油',
+      name: '红烧油焖紫茄条',
+      unitW: '1筷 ≈ 60g', kcal100: '198 kcal / 100g', macro100: '蛋白 1.8g · 脂肪 16.5g · 碳水 10.5g',
+      quota: '⚠️ 轻度脂肪肝/控压建议直接绕行',
+      fn: '【营养提示】紫茄皮虽含花青素，但多孔海绵果肉在食堂过油红烧后会吸饱 15% 以上的烹调油。',
+      desc: '铁盘底一层亮红明油！生茄子只有 23 kcal，过油红烧后飙升近 9 倍变成“固体炒菜油”，护肝减脂头号避坑菜。'
+    },
+    {
+      id: 'boiled_pork_enoki', cat: 'meat', tier: 'warn', badge: '⚠️ 红油高钠反流禁区', salt: 'high', saltText: '⚠️ 豆瓣红油重盐重辣',
+      name: '川味水煮肉片（金针菇垫底）',
+      unitW: '1勺(沥汤) ≈ 65g', kcal100: '235 kcal / 100g', macro100: '蛋白 13.5g · 脂肪 18.2g · 碳水 4.5g',
+      quota: '⚠️ 易诱发胃酸反流与升压，建议少碰',
+      fn: '【营养提示】滑肉片提供蛋白质，但水煮底料含大量郫县豆瓣酱（极高钠）与浮油。',
+      desc: '尤其是垫底的金针菇表面积巨大，捞起来会裹满红油辣汤，既伤血压又容易引起饭后烧心反酸。'
+    },
+    {
+      id: 'yuxiang_pork_shreds', cat: 'meat', tier: 'warn', badge: '⚠️ 重油重糖勾芡刺客', salt: 'high', saltText: '⚠️ 糖油盐水淀粉勾芡',
+      name: '鱼香肉丝（木耳笋丝胡萝卜）',
+      unitW: '1筷 ≈ 55g', kcal100: '205 kcal / 100g', macro100: '蛋白 10.5g · 脂肪 14.0g · 碳水 10.2g',
+      quota: '⚠️ 糖油混合物，控脂控压尽量少夹',
+      fn: '【营养提示】含瘦肉丝与木耳胡萝卜，但传统鱼香汁需重油、重白糖、豆瓣酱加淀粉勾浓芡。',
+      desc: '浓芡汁会把红油、白糖和盐牢牢裹在每一根菜丝上，升糖快且热量密度偏高，远不如青椒炒肉丝清爽。'
+    },
+    {
+      id: 'scallion_pork_shavings', cat: 'meat', tier: 'warn', badge: '⚠️ 饱和脂肪偏高', salt: 'mid', saltText: '🧂 薄切肥瘦肉卷吸油',
+      name: '葱爆薄切猪肉卷片',
+      unitW: '1筷 ≈ 45g', kcal100: '255 kcal / 100g', macro100: '蛋白 14.8g · 脂肪 20.5g · 碳水 2.5g',
+      quota: '⚠️ 脂肪肝史优选鸡丁，少夹肥瘦肉卷',
+      fn: '【营养提示】猪肉提供铁与维B1，但刨片肉卷通常选用五花/肥瘦相间部位，动物饱和脂肪较高。',
+      desc: '薄肉片卷曲缝隙多、挂油明显，每 100g 脂肪超 20g，不如旁边的辣子滑鸡丁干净。'
+    },
+    {
+      id: 'spicy_fried_drumettes', cat: 'meat', tier: 'warn', badge: '⚠️ 深油炸+骨头压秤', salt: 'high', saltText: '⚠️ 油炸鸡皮+椒盐高钠',
+      name: '香辣干煸小翅根（棒棒腿）',
+      unitW: '2根 ≈ 85g(含骨)', kcal100: '248 kcal / 100g', macro100: '蛋白 17.5g · 脂肪 18.0g · 碳水 4.0g',
+      quota: '⚠️ 骨头占重近 40%，性价比低少夹',
+      fn: '【营养提示】鸡腿肉含蛋白，但带皮深油炸复干煸使表皮油脂和钠盐大幅增加。',
+      desc: '按重量算钱的档口买带粗骨头的翅根最亏，且炸鸡皮热量高，解馋最多啃 1 根。'
+    },
+    {
+      id: 'crispy_chicken_strips', cat: 'meat', tier: 'warn', badge: '⚠️ 裹粉油炸热量炸弹', salt: 'high', saltText: '⚠️ 厚面包糠深油炸',
+      name: '黄金脆皮无骨炸鸡柳',
+      unitW: '4–5条 ≈ 55g', kcal100: '285 kcal / 100g', macro100: '蛋白 13.5g · 脂肪 17.8g · 碳水 18.0g',
+      quota: '⚠️ 外裹油炸淀粉壳，护肝控脂勿夹',
+      fn: '【营养提示】虽然是鸡肉芯，但外层裹了厚浆粉与面包糠下油锅炸酥，碳水与油脂双高。',
+      desc: '冷冻调理鸡柳本身含磷酸盐与钠，油炸酥壳吸油极猛，蛋白质纯度只有辣子鸡丁的 6 成。'
+    },
+    {
+      id: 'braised_meatballs', cat: 'meat', tier: 'warn', badge: '⚠️ 合成淀粉肥膘丸', salt: 'high', saltText: '⚠️ 调理肉丸高脂高钠',
+      name: '红烧浓汁小肉丸',
+      unitW: '3颗 ≈ 55g', kcal100: '240 kcal / 100g', macro100: '蛋白 10.5g · 脂肪 17.5g · 碳水 10.5g',
+      quota: '⚠️ 蛋白质低、隐形肥肉与钠高，不推荐',
+      fn: '【营养提示】商用冷冻肉丸通常由猪肥膘、淀粉、大豆蛋白与复合调味盐制成。',
+      desc: '看着像肉，其实真瘦肉比例很低、饱和脂肪和钠很高，还泡在浓酱油汤里压秤。'
+    },
+    {
+      id: 'spicy_ham_slices', cat: 'meat', tier: 'warn', badge: '⚠️ 深加工高钠火腿', salt: 'high', saltText: '⚠️ 加工肉高钠亚硝酸盐',
+      name: '青红椒小炒方火腿片',
+      unitW: '5–6片 ≈ 45g', kcal100: '210 kcal / 100g', macro100: '蛋白 12.0g · 脂肪 13.5g · 碳水 9.5g',
+      quota: '⚠️ 高血压史严控深加工火腿，不夹',
+      fn: '【营养提示】深加工方火腿含较高氯化钠（约 900–1100mg钠/100g）及护色亚硝酸盐。',
+      desc: '同样花称重的钱，买淀粉合成方火腿完全不如买真鸡丁或真瘦肉丝划算健康。'
+    },
+    {
+      id: 'spicy_sausage_slices', cat: 'meat', tier: 'warn', badge: '⚠️ 深加工高钠烤肠', salt: 'high', saltText: '⚠️ 合成肠高脂高钠',
+      name: '香辣爆炒脆皮火腿肠片',
+      unitW: '1勺 ≈ 45g', kcal100: '252 kcal / 100g', macro100: '蛋白 10.8g · 脂肪 18.5g · 碳水 10.5g',
+      quota: '⚠️ 加工肠类高钠高脂，直接跳过',
+      fn: '【营养提示】脆皮小烤肠脂肪与钠含量双高，属于 DASH 降压饮食明确限制的加工红肉制品。',
+      desc: '油爆后肠片卷曲窝油，钠盐超标且蛋白质质量远低于新鲜禽畜肉。'
+    },
+    {
+      id: 'braised_tofu_puffs', cat: 'egg_soy', tier: 'warn', badge: '⚠️ 油炸吸卤双刺客', salt: 'high', saltText: '⚠️ 油炸豆泡吸满咸汁',
+      name: '红烧酱汁油豆腐泡',
+      unitW: '3–4个 ≈ 50g', kcal100: '245 kcal / 100g', macro100: '蛋白 11.5g · 脂肪 18.5g · 碳水 8.0g',
+      quota: '⚠️ 想吃豆制品请换卤香干/千张，避开豆泡',
+      fn: '【营养提示】油豆腐经高温油炸形成蜂窝孔洞，本身含油率已近 20%。',
+      desc: '蜂窝孔洞像海绵一样吸满了盘底咸红烧汤汁，咬一口全是油和盐水，而且汤水极压秤！'
+    },
+    {
+      id: 'ants_climbing_tree', cat: 'carb', tier: 'warn', badge: '⚠️ 吸油吸盐碳水王', salt: 'high', saltText: '⚠️ 粉丝吸干猪油老抽',
+      name: '蚂蚁上树（肉末红薯粉丝）',
+      unitW: '1筷 ≈ 65g', kcal100: '175 kcal / 100g', macro100: '蛋白 3.5g · 脂肪 8.5g · 碳水 21.5g',
+      quota: '⚠️ 高GI精制淀粉吸满油脂，不推荐',
+      fn: '【营养提示】红薯粉丝纯淀粉无膳食纤维，炒制时必须放足量油防粘锅。',
+      desc: '粉丝把整锅的油、肉末肥油和老抽盐汁全吸进去了，升糖快又压秤，有了米饭/红薯完全没必要夹。'
+    },
+    {
+      id: 'fried_instant_noodles', cat: 'carb', tier: 'warn', badge: '⚠️ 棕榈油炸面饼禁区', salt: 'high', saltText: '⚠️ 油炸方便面+重酱油',
+      name: '葱香酱油炒方便面',
+      unitW: '1筷 ≈ 60g', kcal100: '295 kcal / 100g', macro100: '蛋白 6.2g · 脂肪 16.5g · 碳水 31.0g',
+      quota: '⚠️ 饱和脂肪与钠双爆表，绝对不夹',
+      fn: '【营养提示】油炸方便面饼本身用棕榈油炸制（高饱和脂肪），再加炒油与老抽翻炒。',
+      desc: '称重花肉价去买炒方便面血亏！且高饱和脂肪直接加重肝脏脂质负担，直接绕行。'
+    },
+    {
+      id: 'crispy_potato_cubes', cat: 'carb', tier: 'warn', badge: '⚠️ 深油炸高卡淀粉', salt: 'high', saltText: '⚠️ 油炸脆壳+椒盐',
+      name: '椒盐香酥炸土豆块',
+      unitW: '5–6块 ≈ 60g', kcal100: '225 kcal / 100g', macro100: '蛋白 2.6g · 脂肪 12.5g · 碳水 25.5g',
+      quota: '⚠️ 热量是蒸红薯 2.3 倍，不夹',
+      fn: '【营养提示】高温油炸土豆块表皮吸油且产生丙烯酰胺，属于高热量精制薯条同类品。',
+      desc: '土豆块又沉又压秤，油炸后脂肪翻了几十倍，碳水请认准单点米饭和早晚蒸红薯。'
+    },
+    {
+      id: 'braised_potato_slices', cat: 'carb', tier: 'warn', badge: '⚠️ 过油浓酱压秤碳水', salt: 'mid', saltText: '🧂 浓酱厚切极压秤',
+      name: '酱烧厚切土豆片',
+      unitW: '4–5片 ≈ 65g', kcal100: '145 kcal / 100g', macro100: '蛋白 2.1g · 脂肪 6.8g · 碳水 19.5g',
+      quota: '⚠️ 沉重压秤纯淀粉，性价比低不夹',
+      fn: '【营养提示】提供碳水与钾，但过油酱烧使热量与钠显著高于蒸煮薯类。',
+      desc: '4–5 片厚土豆就重达一两多（花近 2 元只买到几口淀粉），在称重档口属于典型亏钱占肚菜。'
+    }
+  ];
+
+  /* Dynamic category counts */
+  function countForCat(cat) {
+    if (cat === "all") return DISHES.length;
+    if (cat === "must") return DISHES.filter(d => d.tier === "top").length;
+    if (cat === "avoid") return DISHES.filter(d => d.tier === "warn").length;
+    return DISHES.filter(d => d.cat === cat).length;
+  }
+  document.querySelectorAll(".cat-btn").forEach(b => {
+    const base = b.textContent.replace(/\s*\(\d+\)$/, "").trim();
+    b.dataset.baseLabel = base;
+    b.textContent = `${base} (${countForCat(b.dataset.cat)})`;
+  });
+
+  function unitG(d) {
+    const m = d.unitW.match(/≈\s*(\d+)(?:[–-](\d+))?\s*g/);
+    if (!m) return 50;
+    return m[2] ? (parseFloat(m[1]) + parseFloat(m[2])) / 2 : parseFloat(m[1]);
+  }
+  function unitLabel(d) { return d.unitW.split("≈")[0].trim() || "份"; }
+  function unitPriceStr(d) {
+    const g = unitG(d);
+    const p = g * (rate50 / 50);
+    return `≈ ¥${p.toFixed(2)} / 份`;
+  }
+
+  let curCat = "all";
+  let kw = "";
+  function renderDishes() {
+    const grid = document.getElementById("dishGrid");
+    let list = DISHES.filter(d => {
+      if (curCat === "all") return true;
+      if (curCat === "must") return d.tier === "top";
+      if (curCat === "avoid") return d.tier === "warn";
+      return d.cat === curCat;
+    });
+    if (kw) {
+      const q = kw.toLowerCase();
+      list = list.filter(d =>
+        d.name.toLowerCase().includes(q) ||
+        d.fn.toLowerCase().includes(q) ||
+        d.desc.toLowerCase().includes(q) ||
+        d.macro100.toLowerCase().includes(q) ||
+        d.kcal100.toLowerCase().includes(q) ||
+        d.quota.toLowerCase().includes(q)
+      );
+    }
+    grid.innerHTML = list.map(d => {
+      const bCls = d.tier === "top" ? "badge-top" : d.tier === "good" ? "badge-good" : "badge-warn";
+      const sCls = d.salt === "zero" ? "salt-zero" : d.salt === "mid" ? "salt-mid" : "salt-high";
+      const qColor = d.tier === "top" ? "hi-green" : d.tier === "good" ? "hi-blue" : "hi-warn";
+      const uPrice = unitPriceStr(d);
+      return `
+        <article class="dish-card tier-${d.tier}">
+          <div class="dish-top">
+            <img src="./crops/${d.id}.webp" data-hd="./crops/${d.id}_hd.webp" class="dish-thumb zoomable" loading="lazy" alt="${d.name}" />
+            <div class="dish-meta">
+              <div class="dish-badges">
+                <span class="badge ${bCls}">${d.badge}</span>
+                <span class="salt-tag ${sCls}">${d.saltText}</span>
+              </div>
+              <h3 class="dish-name">${d.name}</h3>
+              <div class="dish-brief">
+                <span class="brief-spec">${d.kcal100} · ${uPrice}</span>
+                <span class="expand-hint"><span class="t-open">详情 ▾</span><span class="t-close">收起 ▴</span></span>
+              </div>
+            </div>
+          </div>
+          <div class="dish-details">
+            <div class="spec-strip">
+              <div class="spec-cell">
+                <span class="spec-k">单份估算重 / 折算价</span>
+                <span class="spec-v">${d.unitW} · ${uPrice}</span>
+              </div>
+              <div class="spec-cell">
+                <span class="spec-k">热量密度 (每100g)</span>
+                <span class="spec-v">${d.kcal100}</span>
+              </div>
+              <div class="spec-cell">
+                <span class="spec-k">营养参数 (每100g)</span>
+                <span class="spec-v">${d.macro100}</span>
+              </div>
+              <div class="spec-cell">
+                <span class="spec-k">打菜策略与建议配额</span>
+                <span class="spec-v ${qColor}">${d.quota}</span>
+              </div>
+            </div>
+            <div class="dish-body">
+              <div class="fn-line">${d.fn}</div>
+              <div>${d.desc}</div>
+            </div>
+          </div>
+        </article>
+      `;
+    }).join("");
+    grid.querySelectorAll(".dish-top").forEach(top => {
+      top.addEventListener("click", () => {
+        top.closest(".dish-card").classList.toggle("expanded");
+      });
+    });
+    bindZoom();
+  }
+
+  function renderParamTable() {
+    document.getElementById("tblRateTxt").textContent = rate50.toFixed(2);
+    const tbody = document.getElementById("paramTbody");
+    tbody.innerHTML = DISHES.map(d => {
+      const bCls = d.tier === "top" ? "badge-top" : d.tier === "good" ? "badge-good" : "badge-warn";
+      const sCls = d.salt === "zero" ? "salt-zero" : d.salt === "mid" ? "salt-mid" : "salt-high";
+      return `
+        <tr>
+          <td><span class="badge ${bCls}">${d.badge}</span></td>
+          <td><strong>${d.name}</strong></td>
+          <td><span class="salt-tag ${sCls}">${d.saltText}</span></td>
+          <td class="mono-td">${d.unitW}</td>
+          <td class="mono-td">${unitPriceStr(d)}</td>
+          <td class="mono-td">${d.kcal100}</td>
+          <td class="mono-td">${d.macro100}</td>
+          <td><strong>${d.quota}</strong></td>
+        </tr>
+      `;
+    }).join("");
+  }
+
+  function updateFilterLabel() {
+    const curEl = document.getElementById("filterDrawerCur");
+    if (!curEl) return;
+    const activeBtn = document.querySelector(`.cat-btn[data-cat="${curCat}"]`);
+    const catLabel = activeBtn ? activeBtn.textContent.trim() : "全部";
+    curEl.textContent = kw ? `${catLabel} · 搜"${kw}"` : catLabel;
+  }
+  document.querySelectorAll(".cat-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      curCat = btn.dataset.cat;
+      document.querySelectorAll(".cat-btn").forEach(b => b.classList.toggle("active", b.dataset.cat === curCat));
+      updateFilterLabel();
+      renderDishes();
+      const fd = document.getElementById("filterDrawer");
+      if (fd) fd.removeAttribute("open");
+    });
+  });
+  document.getElementById("dishSearch").addEventListener("input", e => {
+    kw = e.target.value.trim();
+    updateFilterLabel();
+    renderDishes();
+  });
+
+  const FULL_BARS = [
+    { key: 'hot_760', date: '12.20 纵列A段 ①', title: '实拍图 01（IMG_0760 · 酱爆鸡丁领衔）', map: '【由上至下 4 盘】\n1. ★ 酱爆辣子滑鸡丁（全场无骨瘦蛋白密度第一，21.5g蛋白/100g！）\n2. ● 蒜薹炒肉丝（大蒜素抗菌+膳食纤维）\n3. ● 胡萝卜炒牛肉/瘦肉丝（护眼护呼吸道黏膜）\n4. ⚠️ 青红椒小炒方火腿片（深加工高钠火腿，少碰）' },
+    { key: 'hot_761', date: '12.20 纵列A段 ②', title: '实拍图 02（IMG_0761 · 小鱼干与清炒大白菜）', map: '【由上至下】\n• 上接：胡萝卜炒肉丝 ｜ 小炒方火腿片\n• 中上：⚠️ 红烧油焖紫茄条（吸油海绵王，198kcal/100g）\n• 中下：● 洋葱香辣干煸小鱼干（高钙浓缩蛋白，夹1小撮20g下饭绝佳）\n• 下盘：💧★ 清炒大白菜（温和少油高水分）' },
+    { key: 'hot_762', date: '12.20 纵列A段 ③', title: '实拍图 03（IMG_0762 · 水煮肉片与清炒脆藕）', map: '【由上至下 4 盘】\n1. ⚠️ 椒盐香酥炸土豆块（深油炸淀粉刺客）\n2. ⚠️ 川味水煮肉片·金针菇垫底（红油高钠易诱发反酸）\n3. ⚠️ 葱爆薄切猪肉卷片（饱和脂肪偏高）\n4. 💧★ 清炒脆莲藕片（比卤藕清淡得多，清脆低油）' },
+    { key: 'hot_763', date: '12.20 纵列A段 ④', title: '实拍图 04（IMG_0763 · 炒方便面避坑 vs 卤香干）', map: '【由上至下 4 盘】\n1. ⚠️ 酱烧厚切土豆片（过油浓酱极压秤）\n2. ⚠️ 葱香酱油炒方便面（棕榈油炸面饼+重酱油，绝对绕行）\n3. ⚠️ 红烧浓汁小肉丸（合成淀粉肥膘丸）\n4. ● 青红椒小炒卤香干（高钙优质大豆蛋白，不吸油芯）' },
+    { key: 'hot_764', date: '12.20 纵列A段 ⑤', title: '实拍图 05（IMG_0764 · 番茄炒蛋、千张与黑木耳）', map: '【由上至下 4 盘】\n1. ● 酸辣脆土豆丝（实为炒碳水，点米饭后少夹）\n2. ● 红烧千张豆皮条（16.5g植物蛋白+高钙，夹顶层沥汁）\n3. ● 经典番茄炒鸡蛋（用铁勺沥干红汤只捞干块！）\n4. 💧★ 葱香清炒黑木耳（清血管高纤维，质轻超划算）' },
+    { key: 'hot_765', date: '12.20 纵列A段 ⑥', title: '实拍图 06（IMG_0765 · 爆炒猪肝、鱼香肉丝与花菜）', map: '【由上至下 4 盘】\n1. ⚠️ 蚂蚁上树·肉末红薯粉丝（吸干整盘油盐汁）\n2. ● 洋葱青椒爆炒猪肝（血红素铁天花板，每周1-2次每次4-5片补铁）\n3. ⚠️ 鱼香肉丝（重油重糖重芡汁）\n4. ● 干锅小炒有机花菜（夹上层3-4朵）' },
+    { key: 'hot_766', date: '12.20 纵列A段 ⑦', title: '实拍图 07（IMG_0766 · 清炒绿豆芽收尾）', map: '【由上至下 3 盘】\n1. ● 红烧萝卜/土豆炖带骨鸡块（鸡架肋骨多易压秤）\n2. ● 酱炒西葫芦肉丝（务必从顶层夹、沥干底部酱油汤）\n3. 💧★ 清炒爽脆绿豆芽（42kcal极低卡，表面光滑不挂油）' },
+    { key: 'hot_767', date: '12.20 台面加盘全景', title: '实拍图 08（IMG_0767 · 独立蒜蓉上海青特写）', map: '【左侧台面独立盘】💧★ 蒜蓉清炒上海青（高钾高钙绿叶王牌，必夹！）\n【右侧纵列对照】鱼香肉丝 → 有机花菜 → 红烧炖鸡块 → 酱炒西葫芦 → 清炒绿豆芽' },
+    { key: 'hot_768', date: '12.20 横列B段 ①', title: '实拍图 09（IMG_0768 · 西芹、翅根、青椒炒蛋与青椒肉丝）', map: '【由左至右 5 盘】\n1. 💧★ 清炒斜切西芹肉丝（芹菜素+高钾稳压） ｜ 2. ⚠️ 椒盐炸土豆块 ｜ 3. ⚠️ 香辣干煸小翅根（带骨深油炸） ｜ 4. ● 青椒碎摊炒鸡蛋（干爽不压秤，限1筷） ｜ 5. ● 农家青椒炒肉丝（高维B1+维C下饭主力）' },
+    { key: 'hot_769', date: '12.20 横列B段 ②', title: '实拍图 10（IMG_0769 · 葱花蒸水蛋与排骨炖粉藕）', map: '【由左至右 5 盘】\n1. 💧★ 葱花嫩滑蒸水蛋（全场唯一纯蒸零炒油完全蛋白，护胃防反流首选！） ｜ 2. ● 蒜薹炒肉丝 ｜ 3. ⚠️ 红烧油焖紫茄条 ｜ 4. ⚠️ 川味水煮肉片 ｜ 5. ● 排骨浓汤粉藕炖肉块（温和炖菜但带骨压秤）' },
+    { key: 'hot_770', date: '12.20 横列中段全景', title: '实拍图 11（IMG_0770 · 莲藕/木耳/番茄炒蛋/土豆丝/千张五连拍）', map: '【由左至右 5 盘】\n1. 💧★ 清炒脆莲藕片 ｜ 2. 💧★ 葱香清炒黑木耳 ｜ 3. ● 经典番茄炒鸡蛋 ｜ 4. ● 酸辣脆土豆丝 ｜ 5. ● 红烧千张豆皮条' },
+    { key: 'hot_771', date: '12.20 横列C段 ①', title: '实拍图 12（IMG_0771 · 冬季限定清炒红菜薹亮相）', map: '【由左至右】\n1. ⚠️ 酱烧土豆片 ｜ 2. ⚠️ 香辣爆炒脆皮火腿肠片（合成加工肠少碰） ｜ 3. ★ 酱爆辣子滑鸡丁 ｜ 4. 💧★ 蒜香清炒红菜薹/紫菜苔（冬季十字花科花青素王牌，必夹！） ｜ 5. 右缘接清炒莲藕' },
+    { key: 'hot_772', date: '12.20 横列C段 ②', title: '实拍图 13（IMG_0772 · 红烧油豆腐泡避坑对照）', map: '【由左至右】\n1. 左缘手撕包菜 ｜ 2. ● 红烧炖鸡块 ｜ 3. ● 干锅小炒花菜 ｜ 4. ⚠️ 红烧酱汁油豆腐泡（油炸蜂窝孔吸满咸卤水，避坑！） ｜ 5. ⚠️ 酱烧厚切土豆片' },
+    { key: 'hot_773', date: '12.20 横列D段 ①', title: '实拍图 14（IMG_0773 · 粉丝、鱼香肉丝、炸鸡柳与手撕包菜）', map: '【由左至右】\n1. ⚠️ 蚂蚁上树粉丝 ｜ 2. ⚠️ 鱼香肉丝 ｜ 3. ⚠️ 黄金脆皮无骨炸鸡柳（厚裹粉深油炸） ｜ 4. ● 家常醋溜手撕包菜（维U护胃十字花科）' },
+    { key: 'hot_774', date: '12.20 横列D段 ②', title: '实拍图 15（IMG_0774 · 炸鸡柳与醋溜手撕包菜高清正视）', map: '【由左至右 4 整盘】\n1. ⚠️ 鱼香肉丝 ｜ 2. ⚠️ 黄金脆皮无骨炸鸡柳 ｜ 3. ● 家常醋溜手撕包菜（夹顶层避开底汤） ｜ 4. ● 红烧萝卜/土豆炖带骨鸡块' }
+  ];
+
+  function renderFullBars() {
+    document.getElementById("fullBarGrid").innerHTML = FULL_BARS.map(b => `
+      <article class="bar-card">
+        <img src="./preview/${b.key}.webp" data-hd="./preview/${b.key}.webp" class="zoomable" loading="lazy" alt="${b.title}" />
+        <div class="bar-body">
+          <div class="bar-head">
+            <h3>${b.title}</h3>
+            <span class="bar-date">${b.date}</span>
+          </div>
+          <pre class="bar-map">${b.map}</pre>
+        </div>
+      </article>
+    `).join("");
+    bindZoom();
+  }
+
+  /* Tabs */
+  const TAB_KEY = "sp_hotcanteen_tab_v1";
+  function activateTab(t) {
+    if (!document.getElementById("panel-" + t)) t = "calc";
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === t));
+    document.querySelectorAll(".tab-panel").forEach(p => p.classList.add("hidden"));
+    document.getElementById("panel-" + t).classList.remove("hidden");
+    const activeBtn = document.querySelector(`.tab-btn[data-tab="${t}"]`);
+    const curEl = document.getElementById("menuDrawerCur");
+    if (activeBtn && curEl) curEl.textContent = activeBtn.textContent.trim();
+  }
+  document.querySelectorAll(".tab-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const t = btn.dataset.tab;
+      activateTab(t);
+      try { localStorage.setItem(TAB_KEY, t); } catch (_) {}
+      const md = document.getElementById("menuDrawer");
+      if (md) md.removeAttribute("open");
+    });
+  });
+  try {
+    const savedTab = localStorage.getItem(TAB_KEY);
+    if (savedTab) activateTab(savedTab);
+  } catch (_) {}
+
+  /* Lightbox Zoom */
+  const lb = document.getElementById("lightbox");
+  const lbImg = document.getElementById("lightboxImg");
+  const lbCap = document.getElementById("lightboxCap");
+  function bindZoom() {
+    document.querySelectorAll(".zoomable").forEach(img => {
+      img.onclick = (e) => {
+        e.stopPropagation();
+        const hd = img.dataset.hd || img.src;
+        lbImg.src = hd;
+        lbCap.textContent = img.alt || "";
+        lb.classList.add("open");
+      };
+    });
+  }
+  lb.onclick = () => { lb.classList.remove("open"); lbImg.src = ""; };
+
+  /* ===== Calculator ===== */
+  const BD_ITEMS = [
+    { id: 'rice_qtr', name: '单点紫米/白米饭(1/4碗)', unit: '份', kcal: 105, p: 2.1, c: 23.0, f: 0.4, price: 0.5, def: 4 },
+    { id: 'egg', name: '水煮蛋(早/晚)', unit: '颗', kcal: 75, p: 6.5, c: 0.6, f: 5.0, price: 1.0, def: 4 },
+    { id: 'milk', name: '浓牛奶(40g粉)', unit: '杯', kcal: 195, p: 10.0, c: 15.0, f: 10.5, price: 3.0, def: 2 },
+    { id: 'sweet_potato', name: '蒸红薯(早/晚)', unit: '根', kcal: 215, p: 3.5, c: 50.0, f: 0.3, price: 1.5, def: 3 },
+    { id: 'banana', name: '香蕉(加餐)', unit: '根', kcal: 95, p: 1.2, c: 24.0, f: 0.3, price: 1.5, def: 2 },
+    { id: 'nuts', name: '原味坚果(25g)', unit: '把', kcal: 165, p: 5.0, c: 4.5, f: 14.5, price: 2.0, def: 0 }
+  ];
+  const CART_KEY = "sp_hotcanteen_cart_v1";
+  const BD_KEY = "sp_hotcanteen_bd_v1";
+  const FAV_KEY = "sp_hotcanteen_fav_v1";
+  const bdCart = {};
+  BD_ITEMS.forEach(x => { bdCart[x.id] = x.def; });
+  try {
+    const savedBD = JSON.parse(localStorage.getItem(BD_KEY) || "null");
+    if (savedBD && typeof savedBD === "object") {
+      BD_ITEMS.forEach(x => {
+        if (typeof savedBD[x.id] === "number" && savedBD[x.id] >= 0) bdCart[x.id] = savedBD[x.id];
+      });
+    }
+  } catch (_) {}
+  function renderBD() {
+    document.getElementById("calcBD").innerHTML = BD_ITEMS.map(x => `
+      <div class="bd-item">
+        <span><strong>${x.name}</strong><br><small style="color:var(--dim)">${x.kcal}kcal · 蛋白${x.p}g · ¥${x.price.toFixed(1)}</small></span>
+        <span class="stepper">
+          <button type="button" data-bdec="${x.id}">−</button>
+          <b>${bdCart[x.id]}</b>
+          <button type="button" data-binc="${x.id}">＋</button>
+        </span>
+      </div>
+    `).join("");
+  }
+
+  const T = { kcal: [2400, 2600], p: [105, 120], c: [260, 340], f: [50, 80], veg: 240 };
+  function num(str, re) { const m = (str || "").match(re); return m ? parseFloat(m[1]) : null; }
+  const isVeg = d => d.cat === "green";
+  const NUT = {};
+  function buildNut() {
+    DISHES.forEach(d => {
+      const kcal = num(d.kcal100, /(\d+)\s*kcal/) || 0;
+      const p = num(d.macro100, /蛋白\s*~?([\d.]+)/) || 0;
+      const c = num(d.macro100, /碳水\s*~?([\d.]+)/) || 0;
+      const f = num(d.macro100, /脂肪\s*~?([\d.]+)/) || 0;
+      const g = unitG(d);
+      const price = g * (rate50 / 50);
+      NUT[d.id] = { d, g, kcal, p, c, f, price };
+    });
+  }
+  buildNut();
+
+  const cart = {};
+  const PRESETS = {
+    std: { diced_chicken: 2, steamed_egg_custard: 1, stir_fried_pressed_tofu: 1, garlic_bok_choy: 2, stir_fried_purple_caitai: 1, stir_fried_wood_ear: 1, celery_pork_slices: 1 },
+    home: { diced_chicken: 2, green_pepper_pork: 1, tomato_scrambled_eggs: 1, garlic_bok_choy: 2, stir_fried_purple_caitai: 1, stir_fried_bean_sprouts: 1 }
+  };
+
+  function renderPick() {
+    const q = document.getElementById("calcSearch").value.trim().toLowerCase();
+    const order = { top: 0, good: 1, warn: 2 };
+    const list = DISHES.filter(d => !q || d.name.toLowerCase().includes(q)).sort((a, b) => order[a.tier] - order[b.tier]);
+    document.getElementById("calcPick").innerHTML = list.map(d => {
+      const n = NUT[d.id];
+      return `<button type="button" class="pick-item" data-add="${d.id}"><span><strong>＋ ${d.name}</strong><br><small>${unitLabel(d)} ≈ ${Math.round(n.g)}g · ¥${n.price.toFixed(2)} · ${Math.round(n.kcal * n.g / 100)} kcal · 蛋白 ${(n.p * n.g / 100).toFixed(1)}g</small></span><span class="badge ${d.tier === "top" ? "badge-top" : d.tier === "good" ? "badge-good" : "badge-warn"}">${d.tier === "top" ? "优选" : d.tier === "good" ? "适量" : "少碰"}</span></button>`;
+    }).join("");
+  }
+
+  function meter(label, val, lo, hi, unit) {
+    let st, cls, color;
+    if (val < lo) { st = "不足 " + Math.round(lo - val) + unit; cls = "st-low"; color = "#d97706"; }
+    else if (val > hi) { st = "超出 " + Math.round(val - hi) + unit; cls = "st-high"; color = "#dc2626"; }
+    else { st = "达标"; cls = "st-ok"; color = "#16a34a"; }
+    const pct = Math.min(100, val / hi * 100);
+    return `<div class="meter"><div class="meter-top"><span>${label}：<strong>${Math.round(val)}</strong> / ${lo}–${hi} ${unit}</span><span class="${cls}">${st}</span></div><div class="meter-bar"><i style="width:${pct}%;background:${color}"></i></div></div>`;
+  }
+
+  function renderCalc() {
+    const ids = Object.keys(cart).filter(k => cart[k] > 0 && NUT[k]);
+    let tg = 0, tp = 0, tk = 0, tpr = 0, tc = 0, tf = 0, veg = 0, warnDishes = [];
+    const rows = ids.map(id => {
+      const n = NUT[id], cnt = cart[id], g = n.g * cnt;
+      const k = n.kcal * g / 100, pr = n.p * g / 100, price = n.price * cnt;
+      tg += g; tk += k; tpr += pr; tc += n.c * g / 100; tf += n.f * g / 100; tp += price;
+      if (isVeg(n.d) && n.d.tier !== "warn") veg += g;
+      if (n.d.tier === "warn") warnDishes.push(n.d.name);
+      return `<div class="calc-row"><span>${n.d.name}<br><small style="color:var(--dim)">${unitLabel(n.d)} × ${cnt}</small></span><span class="stepper"><button type="button" data-dec="${id}">−</button><b>${cnt}</b><button type="button" data-add="${id}">＋</button></span><span class="mono">${Math.round(g)}g</span><span class="mono">¥${price.toFixed(2)}</span><span class="mono">蛋白 ${pr.toFixed(1)}g</span></div>`;
+    }).join("");
+    const riceCost = (bdCart.rice_qtr || 0) * 0.5;
+    document.getElementById("calcRows").innerHTML = (rows || '<p class="note-p">还没加菜。点左侧菜品或点「载入清淡优选盘」。</p>') +
+      `<div class="calc-total"><span>热菜称重 ${Math.round(tg)} g · ${Math.round(tk)} kcal</span><span>称重 ¥${tp.toFixed(2)}${riceCost > 0 ? ` (+饭¥${riceCost.toFixed(1)})` : ""}</span></div>`;
+
+    const b = BD_ITEMS.reduce((acc, x) => {
+      const c = bdCart[x.id] || 0;
+      acc.kcal += x.kcal * c; acc.p += x.p * c; acc.c += x.c * c; acc.f += x.f * c; acc.price += x.price * c;
+      return acc;
+    }, { kcal: 0, p: 0, c: 0, f: 0, price: 0 });
+    const K = tk + b.kcal, P = tpr + b.p, C = tc + b.c, F = tf + b.f;
+    const alerts = [];
+    if (P < T.p[0]) { const needG = (T.p[0] - P) / 0.215; alerts.push(`蛋白还差 ${Math.round(T.p[0] - P)} g：可加约 ${Math.ceil(needG / 50)} 勺辣子滑鸡丁（≈${Math.round(needG)}g）或 1 筷卤香干/千张。`); }
+    if (C < T.c[0]) alerts.push(`碳水还差 ${Math.round(T.c[0] - C)} g：在上方把「单点紫米/白米饭」调到整碗（4×1/4碗）最省钱。`);
+    if (K < T.kcal[0]) alerts.push(`全天热量缺口 ≈ ${Math.round(T.kcal[0] - K)} kcal：优先补米饭或加 1 根香蕉，避免掉肌肉。`);
+    if (F > T.f[1]) alerts.push(`全天脂肪已达 ${Math.round(F)} g（超出 80g 上限）：热炒菜挂油较多，建议减少摊鸡蛋/坚果或避开油焖红烧菜。`);
+    if (veg < T.veg) alerts.push(`清炒时蔬 ${Math.round(veg)} g，还差 ${Math.round(T.veg - veg)} g：优先加上海青、红菜薹、黑木耳、西芹或绿豆芽。`);
+    if (warnDishes.length) alerts.push(`盘中含高油/高钠刺客：${warnDishes.join("、")}（曾有高血压与轻度脂肪肝史，建议换成鸡丁/蒸水蛋/清炒绿菜）。`);
+    if (!alerts.length && ids.length) alerts.push("全部达标且油盐可控！记得夹菜时只夹顶层、沥掉底部汤汁。");
+
+    document.getElementById("calcSum").innerHTML =
+      meter("热量", K, T.kcal[0], T.kcal[1], " kcal") +
+      meter("蛋白质", P, T.p[0], T.p[1], " g") +
+      meter("碳水", C, T.c[0], T.c[1], " g") +
+      meter("脂肪 (护肝≤80g)", F, T.f[0], T.f[1], " g") +
+      meter("午餐清炒时蔬", veg, T.veg, 400, " g") +
+      `<div class="calc-alerts">${alerts.map(a => `<div class="${a.startsWith("全部达标") ? "ok" : ""}">${a}</div>`).join("")}</div>`;
+  }
+
+  function persistCalcState(msg) {
+    try {
+      const cleanCart = {};
+      Object.keys(cart).forEach(k => { if (cart[k] > 0 && NUT[k]) cleanCart[k] = cart[k]; });
+      localStorage.setItem(CART_KEY, JSON.stringify(cleanCart));
+      localStorage.setItem(BD_KEY, JSON.stringify(bdCart));
+    } catch (_) {}
+    const tag = document.getElementById("calcSaveTag");
+    if (tag) {
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, "0");
+      const mm = String(now.getMinutes()).padStart(2, "0");
+      const ss = String(now.getSeconds()).padStart(2, "0");
+      tag.textContent = msg || `✓ 已自动记忆 (${hh}:${mm}:${ss})`;
+    }
+  }
+
+  function updateFavBtn() {
+    const btn = document.getElementById("btnLoadFav");
+    if (!btn) return;
+    let hasFav = false;
+    try { hasFav = !!localStorage.getItem(FAV_KEY); } catch (_) {}
+    btn.style.opacity = hasFav ? "1" : "0.55";
+  }
+
+  rateInput.addEventListener("input", () => {
+    const v = parseFloat(rateInput.value);
+    if (!isNaN(v) && v >= 0.5 && v <= 15) {
+      rate50 = v;
+      try { localStorage.setItem(RATE_KEY, String(rate50)); } catch (_) {}
+      buildNut();
+      renderPick();
+      renderCalc();
+      renderDishes();
+      renderParamTable();
+    }
+  });
+
+  document.getElementById("panel-calc").addEventListener("click", e => {
+    const a = e.target.closest("[data-add]"), dcr = e.target.closest("[data-dec]"), pr = e.target.closest("[data-preset]");
+    const bi = e.target.closest("[data-binc]"), bd = e.target.closest("[data-bdec]");
+    let customMsg = "";
+    if (a) cart[a.dataset.add] = (cart[a.dataset.add] || 0) + 1;
+    else if (dcr) {
+      cart[dcr.dataset.dec] = Math.max(0, (cart[dcr.dataset.dec] || 0) - 1);
+      if (cart[dcr.dataset.dec] === 0) delete cart[dcr.dataset.dec];
+    }
+    else if (bi) { bdCart[bi.dataset.binc] = (bdCart[bi.dataset.binc] || 0) + 1; renderBD(); }
+    else if (bd) { bdCart[bd.dataset.bdec] = Math.max(0, (bdCart[bd.dataset.bdec] || 0) - 1); renderBD(); }
+    else if (pr) {
+      const act = pr.dataset.preset;
+      if (act === "save_fav") {
+        try {
+          localStorage.setItem(FAV_KEY, JSON.stringify({ cart, bdCart }));
+          customMsg = "★ 已存为我的常用盘";
+        } catch (_) {}
+        updateFavBtn();
+      } else if (act === "load_fav") {
+        try {
+          const fav = JSON.parse(localStorage.getItem(FAV_KEY) || "null");
+          if (fav && fav.cart) {
+            Object.keys(cart).forEach(k => delete cart[k]);
+            Object.keys(fav.cart).forEach(k => { if (NUT[k] && fav.cart[k] > 0) cart[k] = fav.cart[k]; });
+            if (fav.bdCart) BD_ITEMS.forEach(x => { if (typeof fav.bdCart[x.id] === "number") bdCart[x.id] = fav.bdCart[x.id]; });
+            renderBD();
+            customMsg = "↺ 已恢复常用盘";
+          } else {
+            customMsg = "尚未保存过常用盘（先点★存为常用盘）";
+          }
+        } catch (_) {}
+      } else if (act === "reset_bd") {
+        BD_ITEMS.forEach(x => { bdCart[x.id] = x.def; });
+        renderBD();
+        customMsg = "✓ 已重置早晚餐与米饭默认值";
+      } else {
+        Object.keys(cart).forEach(k => delete cart[k]);
+        if (PRESETS[act]) Object.assign(cart, PRESETS[act]);
+      }
+    }
+    else return;
+    renderCalc();
+    persistCalcState(customMsg);
+  });
+
+  document.getElementById("calcSearch").addEventListener("input", renderPick);
+  try {
+    const rawCart = localStorage.getItem(CART_KEY);
+    if (rawCart !== null) {
+      const parsed = JSON.parse(rawCart);
+      if (parsed && typeof parsed === "object") {
+        Object.keys(parsed).forEach(k => { if (NUT[k] && parsed[k] > 0) cart[k] = parsed[k]; });
+      }
+    } else {
+      Object.assign(cart, PRESETS.std);
+    }
+  } catch (_) {
+    Object.assign(cart, PRESETS.std);
+  }
+
+  updateFavBtn();
+  renderBD();
+  renderPick();
+  renderCalc();
+  renderDishes();
+  renderParamTable();
+  renderFullBars();
+})();
+</script>
+</body>
+</html>
