@@ -1365,6 +1365,52 @@ a.btn {
   position: static;
 }
 
+
+.prog-top-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 11px;
+  margin-bottom: 10px;
+  border-radius: 10px;
+  border: 1px solid var(--primary);
+  background: var(--primary-soft);
+}
+.prog-top-left, .prog-top-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+details.blanks-fold {
+  margin: 10px 0 12px;
+  border-radius: 10px;
+  border: 1px dashed var(--border);
+  background: var(--surface-2);
+  padding: 8px 12px;
+}
+details.blanks-fold > summary {
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--primary);
+  user-select: none;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+details.blanks-fold > summary::-webkit-details-marker {
+  display: none;
+}
+details.blanks-fold[open] > summary {
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed var(--border);
+}
+
 </style>
 </head>
 <body>
@@ -43998,11 +44044,7 @@ function renderQuestionCard(q, posIdx, totalLen, isBrowse) {
       const summaryTxt = graded
         ? `本次逐空判分：答对 <strong style="color:${okCnt === q.blanks.length ? 'var(--ok)' : 'var(--warn)'}">${okCnt} / ${q.blanks.length}</strong> 空（可修改后再次点击「✓ 提交判分」）`
         : `共 <strong>${q.blanks.length}</strong> 个程序填空（按 Enter 键自动跳至下一空，支持逐空自动判分）`;
-      optsHtml = `
-        <div class="blanks-panel">
-          <div class="blanks-head">
-            <span>💻 交互式程序填空作答面板 · ${summaryTxt}</span>
-          </div>
+      const innerGridAndBtns = `
           <div class="blanks-grid">${cellsHtml}</div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <button class="btn primary" id="btnSubmitBlanks" type="button">✓ 提交判分（逐空核对）</button>
@@ -44010,8 +44052,24 @@ function renderQuestionCard(q, posIdx, totalLen, isBrowse) {
             <button class="btn ok" id="btnMarkOk" type="button">✓ 全部已掌握（记对）</button>
             <button class="btn danger" id="btnMarkErr" type="button">✕ 加入错题重点背</button>
           </div>
-        </div>
       `;
+      if (rec && !graded) {
+        optsHtml = `
+          <details class="blanks-fold" id="blanksFoldBox">
+            <summary><span>✍️ 想自己动手默写一遍？点击展开 20 空交互填空自动判分面板</span><span>▾</span></summary>
+            ${innerGridAndBtns}
+          </details>
+        `;
+      } else {
+        optsHtml = `
+          <div class="blanks-panel" id="blanksPanelBox">
+            <div class="blanks-head">
+              <span>💻 交互式程序填空作答面板 · ${summaryTxt}</span>
+            </div>
+            ${innerGridAndBtns}
+          </div>
+        `;
+      }
     }
   } else {
     if (!isBrowse) {
@@ -44135,6 +44193,27 @@ function renderQuestionCard(q, posIdx, totalLen, isBrowse) {
     </div>
     ${legacyInlineTipHtml}
     ${labBannerHtml}
+    ${(!isBrowse && isSubjectiveType(q.type)) ? `
+      <div class="prog-top-actions">
+        <div class="prog-top-left">
+          ${!rec ? `
+            <button type="button" class="btn primary" id="btnTopReveal">👁️ 直接查看答案（原题填入高亮答案）</button>
+            <button type="button" class="btn danger" id="btnTopMarkErr">✕ 不会·看答案并入错题</button>
+            <button type="button" class="btn ok" id="btnTopMarkOk">✓ 已掌握（记对）</button>
+            ${Array.isArray(q.blanks) ? `<button type="button" class="btn" id="btnTopGoBlanks">✍️ 去下方20空默写</button>` : ""}
+          ` : `
+            ${Array.isArray(q.blanks) ? `<button type="button" class="btn primary" data-toggle-stem-ans="1">${state.hideStemInlineAns ? "👁️ 原题填入高亮答案" : "🙈 遮住原题答案自测"}</button>` : ""}
+            <button type="button" class="btn" id="btnTopRedo">↺ 隐藏答案重做</button>
+            <button type="button" class="btn ok" id="btnTopMarkOk">✓ 记为已掌握</button>
+            <button type="button" class="btn danger" id="btnTopMarkErr">✕ 记入错题重点背</button>
+          `}
+        </div>
+        <div class="prog-top-right">
+          <button type="button" class="btn" id="btnTopPrev" ${posIdx <= 0 ? "disabled" : ""}>← 上一题</button>
+          <button type="button" class="btn" id="btnTopNext" ${posIdx >= totalLen - 1 ? "disabled" : ""}>下一题 →</button>
+        </div>
+      </div>
+    ` : ""}
     <div class="q-stem">${formatRichText(q.stem, { stemQuestion: q, showExp, rec })}</div>
     ${optsHtml}
     ${mathGuideHtml}
@@ -44390,9 +44469,48 @@ function bindQuestionEvents(q, list) {
   const next = document.getElementById("btnNext");
   const redo = document.getElementById("btnRedo");
   const bm = document.getElementById("btnBm");
-  if (prev) prev.onclick = () => { if (state.idx > 0) { state.idx--; renderAll(); saveState(); } };
-  if (next) next.onclick = () => { if (state.idx < list.length - 1) { state.idx++; renderAll(); saveState(); } };
-  if (redo) redo.onclick = () => { delete state.records[q.id]; saveState(); renderAll(); };
+  const topPrev = document.getElementById("btnTopPrev");
+  const topNext = document.getElementById("btnTopNext");
+  const topRedo = document.getElementById("btnTopRedo");
+  const topRev = document.getElementById("btnTopReveal");
+  const topOk = document.getElementById("btnTopMarkOk");
+  const topErr = document.getElementById("btnTopMarkErr");
+  const topGoBlanks = document.getElementById("btnTopGoBlanks");
+
+  const goPrev = () => { if (state.idx > 0) { state.idx--; renderAll(); saveState(); } };
+  const goNext = () => { if (state.idx < list.length - 1) { state.idx++; renderAll(); saveState(); } };
+  const doRedo = () => { delete state.records[q.id]; state.hideStemInlineAns = false; saveState(); renderAll(); };
+
+  if (prev) prev.onclick = goPrev;
+  if (next) next.onclick = goNext;
+  if (redo) redo.onclick = doRedo;
+  if (topPrev) topPrev.onclick = goPrev;
+  if (topNext) topNext.onclick = goNext;
+  if (topRedo) topRedo.onclick = doRedo;
+  if (topRev) topRev.onclick = () => {
+    state.hideStemInlineAns = false;
+    const revBtn = document.getElementById("btnRevealSubj");
+    if (revBtn) revBtn.click();
+  };
+  if (topOk) topOk.onclick = () => {
+    state.hideStemInlineAns = false;
+    const okB = document.getElementById("btnMarkOk");
+    if (okB) okB.click();
+  };
+  if (topErr) topErr.onclick = () => {
+    state.hideStemInlineAns = false;
+    const errB = document.getElementById("btnMarkErr");
+    if (errB) errB.click();
+  };
+  if (topGoBlanks) topGoBlanks.onclick = () => {
+    const fold = document.getElementById("blanksFoldBox");
+    if (fold) fold.open = true;
+    const firstInp = mainArea.querySelector(".blank-inp");
+    if (firstInp) {
+      firstInp.scrollIntoView({ behavior: "smooth", block: "center" });
+      setTimeout(() => firstInp.focus(), 220);
+    }
+  };
   if (bm) bm.onclick = () => {
     if (state.bookmarks[q.id]) delete state.bookmarks[q.id];
     else state.bookmarks[q.id] = true;
