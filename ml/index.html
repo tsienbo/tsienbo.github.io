@@ -1333,25 +1333,57 @@ a.btn {
   display: inline-block;
   background: rgba(34, 197, 94, 0.24);
   color: #86efac;
-  border: 1px solid rgba(74, 222, 128, 0.62);
+  border: 1px solid rgba(74, 222, 128, 0.65);
   border-radius: 5px;
-  padding: 0 5px;
+  padding: 0 6px;
   margin: 0 1px;
   font-weight: 700;
   line-height: 1.35;
   box-shadow: 0 0 8px rgba(34, 197, 94, 0.14);
 }
-.code-filled-hl::before {
-  content: "【" attr(data-bno) "】";
-  color: #fde047;
-  font-size: 0.86em;
+.code-inline-inp {
+  display: inline-block;
+  vertical-align: baseline;
+  background: rgba(250, 204, 21, 0.14);
+  color: #fef08a;
+  border: 1.5px solid rgba(250, 204, 21, 0.65);
+  border-radius: 5px;
+  padding: 1px 6px;
+  margin: 1px 2px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12.5px;
   font-weight: 700;
-  margin-right: 2px;
+  line-height: 1.35;
+  outline: none;
+  min-width: 6ch;
+  max-width: 32ch;
+  transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
 }
-.code-filled-hl.is-wrong-slot {
-  background: rgba(239, 68, 68, 0.24);
+.code-inline-inp::placeholder {
+  color: rgba(253, 224, 71, 0.45);
+  font-weight: 500;
+}
+.code-inline-inp:focus {
+  background: rgba(59, 130, 246, 0.24);
+  border-color: #60a5fa;
+  color: #fff;
+  box-shadow: 0 0 0 2px rgba(96, 165, 250, 0.35);
+}
+.code-inline-inp.is-ok {
+  background: rgba(34, 197, 94, 0.22);
+  border-color: #4ade80;
+  color: #86efac;
+}
+.code-inline-inp.is-err {
+  background: rgba(239, 68, 68, 0.22);
+  border-color: #f87171;
   color: #fecaca;
-  border-color: rgba(248, 113, 113, 0.72);
+}
+.code-inline-err-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  vertical-align: baseline;
 }
 .code-toolbar-btns {
   position: absolute;
@@ -11260,7 +11292,7 @@ const QUESTIONS = [
     "source": "final_prog",
     "sourceLabel": "学习通·期末程序复习·第4套(线性回归房价预测)",
     "type": "final_prog",
-    "stem": "**期末程序复习题 5 · 波士顿房价特征筛选、异常剔除与多元线性回归（第4套_房价预测）**\n阅读下列 Python 机器学习程序，按 `【1】`—`【20】` 顺序在横线处填入正确的函数名、属性名或参数关键字：\n```python\nimport pandas as pd\nimport numpy as np\nfrom sklearn.datasets import 【1】______\nimport matplotlib.pyplot as plt\nfrom matplotlib.pyplot import MultipleLocator\nboston = load_boston()\nprint(boston.【2】______)\nprint(boston.data.【3】______)\nv_bos = pd.【4】______(boston.data)\nprint(v_bos.head(5))\nx = boston['【5】______']\ny = boston['【6】______']\nstudent = 【7】______('房价特征信息图--0；各个特征信息图--1: ')\nif str.【8】______(student):\n    b = int(student)\n    if (b <= 1):\n        if (b == 0):\n            plt.figure(figsize=(20, 15))\n            y_major_locator = 【9】______(5)\n            ax = plt.gca()\n            ax.yaxis.【10】______(y_major_locator)\n            plt.ylim(0, 51)\n            plt.grid()\n            for i in range(len(y)):\n                plt.【11】______(i, y[i], s=20)\n            plt.show()\n        else:\n            name = boston['feature_names']\n            for i in range(13):\n                plt.figure(figsize=(10, 7))\n                plt.scatter(x[:, i], y, s=5)\n                plt.title(name[i])\n                print(name[i], np.【12】______(x[:i]), y)\n            plt.show()\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.metrics import r2_score, mean_squared_error\nfrom sklearn.model_selection import train_test_split\nimport matplotlib.pyplot as plt2\nboston = load_boston()\nx = boston['data']\ny = boston['target']\nname = boston['feature_names']\nunsF = []\nfor i in range(len(name)):\n    if name[i] in ('RM','PTRATIO','LSTAT','AGE','NOX','DIS','INDUS'):\n        continue\n    unsF.append(i)\nx = np.delete(x, unsF, axis=1)\nunsT = []\nfor i in range(len(y)):\n    if y[i] > 50:\n        unsT.append(i)\nx = np.delete(x, unsT, axis=0)\ny = np.delete(y, unsT, axis=0)\nx_train, x_test, y_train, y_test = 【13】______(x, y, test_size=0.3, random_state=0)\nlf = 【14】______()\nlf.【15】______(x_train, y_train)\ny_predict = lf.【16】______(x_test)\nerror = 【17】______(y_test, y_predict).round(5)\nscore = 【18】______(y_test, y_predict).round(5)\nfig = plt.figure(figsize=(13, 7))\nplt.rcParams['font.sans-serif'] = \"SimHei\"\nplt.rcParams['axes.unicode_minus'] = False\nplt.【19】______(range(y_test.shape[0]), y_test, color='red', linewidth=1, linestyle='-')\nplt.plot(range(y_test.shape[0]), y_predict, color='blue', linewidth=1, linestyle='dashdot')\nplt.legend(['真实值', '预测值'])\nplt.grid()\nplt.show()\nplt.【20】______('house_price.jpg', dpi=500, bbox_inches='tight')\n```",
+    "stem": "**期末程序复习题 5 · 波士顿房价特征筛选、异常剔除与多元线性回归（第4套_房价预测）**\n直接在下方代码空白框内输入缺失的函数名、属性或关键字（按 `Enter` 键跳至下一空），也可直接点击上方「👁️ 直接查看答案」原位高亮背诵：\n```python\nimport pandas as pd\nimport numpy as np\nfrom sklearn.datasets import ⟪BLANK:0⟫\nimport matplotlib.pyplot as plt\nfrom matplotlib.pyplot import MultipleLocator\nboston = load_boston()\nprint(boston.⟪BLANK:1⟫)\nprint(boston.data.⟪BLANK:2⟫)\nv_bos = pd.⟪BLANK:3⟫(boston.data)\nprint(v_bos.head(5))\nx = boston['⟪BLANK:4⟫']\ny = boston['⟪BLANK:5⟫']\nstudent = ⟪BLANK:6⟫('房价特征信息图--0；各个特征信息图--1: ')\nif str.⟪BLANK:7⟫(student):\n    b = int(student)\n    if (b <= 1):\n        if (b == 0):\n            plt.figure(figsize=(20, 15))\n            y_major_locator = ⟪BLANK:8⟫(5)\n            ax = plt.gca()\n            ax.yaxis.⟪BLANK:9⟫(y_major_locator)\n            plt.ylim(0, 51)\n            plt.grid()\n            for i in range(len(y)):\n                plt.⟪BLANK:10⟫(i, y[i], s=20)\n            plt.show()\n        else:\n            name = boston['feature_names']\n            for i in range(13):\n                plt.figure(figsize=(10, 7))\n                plt.scatter(x[:, i], y, s=5)\n                plt.title(name[i])\n                print(name[i], np.⟪BLANK:11⟫(x[:i]), y)\n            plt.show()\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.metrics import r2_score, mean_squared_error\nfrom sklearn.model_selection import train_test_split\nimport matplotlib.pyplot as plt2\nboston = load_boston()\nx = boston['data']\ny = boston['target']\nname = boston['feature_names']\nunsF = []\nfor i in range(len(name)):\n    if name[i] in ('RM','PTRATIO','LSTAT','AGE','NOX','DIS','INDUS'):\n        continue\n    unsF.append(i)\nx = np.delete(x, unsF, axis=1)\nunsT = []\nfor i in range(len(y)):\n    if y[i] > 50:\n        unsT.append(i)\nx = np.delete(x, unsT, axis=0)\ny = np.delete(y, unsT, axis=0)\nx_train, x_test, y_train, y_test = ⟪BLANK:12⟫(x, y, test_size=0.3, random_state=0)\nlf = ⟪BLANK:13⟫()\nlf.⟪BLANK:14⟫(x_train, y_train)\ny_predict = lf.⟪BLANK:15⟫(x_test)\nerror = ⟪BLANK:16⟫(y_test, y_predict).round(5)\nscore = ⟪BLANK:17⟫(y_test, y_predict).round(5)\nfig = plt.figure(figsize=(13, 7))\nplt.rcParams['font.sans-serif'] = \"SimHei\"\nplt.rcParams['axes.unicode_minus'] = False\nplt.⟪BLANK:18⟫(range(y_test.shape[0]), y_test, color='red', linewidth=1, linestyle='-')\nplt.plot(range(y_test.shape[0]), y_predict, color='blue', linewidth=1, linestyle='dashdot')\nplt.legend(['真实值', '预测值'])\nplt.grid()\nplt.show()\nplt.⟪BLANK:19⟫('house_price.jpg', dpi=500, bbox_inches='tight')\n```",
     "options": [],
     "blanks": [
       "load_boston",
@@ -11293,8 +11325,8 @@ const QUESTIONS = [
         "isdecimal"
       ]
     },
-    "answer": "**【1】~【20】标准填空答案速查：**\n【1】`load_boston` · 【2】`DESCR` · 【3】`shape` · 【4】`DataFrame`\n【5】`data` · 【6】`target` · 【7】`input` · 【8】`isdigit`\n【9】`MultipleLocator` · 【10】`set_major_locator` · 【11】`scatter` · 【12】`corrcoef`\n【13】`train_test_split` · 【14】`LinearRegression` · 【15】`fit` · 【16】`predict`\n【17】`mean_squared_error` · 【18】`r2_score` · 【19】`plot` · 【20】`savefig`",
-    "explanation": "**逐空考点精讲：**\n• 【1】~【6】`load_boston` / `DESCR` / `shape` / `DataFrame` / `data` / `target`：加载 `load_boston()`，查看数据集描述属性 `boston.DESCR`（注：无括号属性，亦常看 `feature_names`）与特征维度 `boston.data.shape`，转为 `pd.DataFrame`，并通过字典键 `'data'` 与 `'target'` 取出特征和房价（对照下半段第 35~36 行完全一致）。\n• 【7】~【8】`input` / `isdigit`：`input(...)` 读取键盘输入的选项字符串，`str.isdigit(student)` 判断输入是否为纯数字字符后再安全转为 `int`。\n• 【9】~【12】`MultipleLocator` / `set_major_locator` / `scatter` / `corrcoef`：使用已导入的 `MultipleLocator(5)` 配合 `ax.yaxis.set_major_locator(...)` 将 y 轴主刻度间隔设为 5；`plt.scatter` 画散点图，`np.corrcoef` 计算相关系数矩阵。\n• 【13】~【18】`train_test_split` / `LinearRegression` / `fit` / `predict` / `mean_squared_error` / `r2_score`：删除次要特征与异常高房价样本后，划分 30% 测试集，训练 `LinearRegression()`，预测并用 `mean_squared_error` 计算误差 `error`、用 `r2_score` 计算拟合优度得分 `score`。\n• 【19】~【20】`plot` / `savefig`：对照下一行 `plt.plot`，绘制真实值与预测值折线对比图，最后 `plt.savefig` 导出 `house_price.jpg`。\n\n**填充后的完整可运行 Python 参考代码：**\n```python\nimport pandas as pd\nimport numpy as np\nfrom sklearn.datasets import ⟪B1:load_boston⟫\nimport matplotlib.pyplot as plt\nfrom matplotlib.pyplot import MultipleLocator\nboston = load_boston()\nprint(boston.⟪B2:DESCR⟫)\nprint(boston.data.⟪B3:shape⟫)\nv_bos = pd.⟪B4:DataFrame⟫(boston.data)\nprint(v_bos.head(5))\nx = boston['⟪B5:data⟫']\ny = boston['⟪B6:target⟫']\nstudent = ⟪B7:input⟫('房价特征信息图--0；各个特征信息图--1: ')\nif str.⟪B8:isdigit⟫(student):\n    b = int(student)\n    if (b <= 1):\n        if (b == 0):\n            plt.figure(figsize=(20, 15))\n            y_major_locator = ⟪B9:MultipleLocator⟫(5)\n            ax = plt.gca()\n            ax.yaxis.⟪B10:set_major_locator⟫(y_major_locator)\n            plt.ylim(0, 51)\n            plt.grid()\n            for i in range(len(y)):\n                plt.⟪B11:scatter⟫(i, y[i], s=20)\n            plt.show()\n        else:\n            name = boston['feature_names']\n            for i in range(13):\n                plt.figure(figsize=(10, 7))\n                plt.scatter(x[:, i], y, s=5)\n                plt.title(name[i])\n                print(name[i], np.⟪B12:corrcoef⟫(x[:i]), y)\n            plt.show()\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.metrics import r2_score, mean_squared_error\nfrom sklearn.model_selection import train_test_split\nimport matplotlib.pyplot as plt2\nboston = load_boston()\nx = boston['data']\ny = boston['target']\nname = boston['feature_names']\nunsF = []\nfor i in range(len(name)):\n    if name[i] in ('RM','PTRATIO','LSTAT','AGE','NOX','DIS','INDUS'):\n        continue\n    unsF.append(i)\nx = np.delete(x, unsF, axis=1)\nunsT = []\nfor i in range(len(y)):\n    if y[i] > 50:\n        unsT.append(i)\nx = np.delete(x, unsT, axis=0)\ny = np.delete(y, unsT, axis=0)\nx_train, x_test, y_train, y_test = ⟪B13:train_test_split⟫(x, y, test_size=0.3, random_state=0)\nlf = ⟪B14:LinearRegression⟫()\nlf.⟪B15:fit⟫(x_train, y_train)\ny_predict = lf.⟪B16:predict⟫(x_test)\nerror = ⟪B17:mean_squared_error⟫(y_test, y_predict).round(5)\nscore = ⟪B18:r2_score⟫(y_test, y_predict).round(5)\nfig = plt.figure(figsize=(13, 7))\nplt.rcParams['font.sans-serif'] = \"SimHei\"\nplt.rcParams['axes.unicode_minus'] = False\nplt.⟪B19:plot⟫(range(y_test.shape[0]), y_test, color='red', linewidth=1, linestyle='-')\nplt.plot(range(y_test.shape[0]), y_predict, color='blue', linewidth=1, linestyle='dashdot')\nplt.legend(['真实值', '预测值'])\nplt.grid()\nplt.show()\nplt.⟪B20:savefig⟫('house_price.jpg', dpi=500, bbox_inches='tight')\n```",
+    "answer": "**核心代码填空速览：** `load_boston` 、 `DESCR` 、 `shape` 、 `DataFrame` 、 `data` 、 `target` 、 `input` 、 `isdigit` 、 `MultipleLocator` 、 `set_major_locator` 、 `scatter` 、 `corrcoef` 、 `train_test_split` 、 `LinearRegression` 、 `fit` 、 `predict` 、 `mean_squared_error` 、 `r2_score` 、 `plot` 、 `savefig`",
+    "explanation": "**逐空考点精讲：**\n• `load_boston` / `DESCR` / `shape` / `DataFrame` / `data` / `target`：加载 `load_boston()`，查看数据集描述属性 `boston.DESCR`（注：无括号属性，亦常看 `feature_names`）与特征维度 `boston.data.shape`，转为 `pd.DataFrame`，并通过字典键 `'data'` 与 `'target'` 取出特征和房价（对照下半段第 35~36 行完全一致）。\n• `input` / `isdigit`：`input(...)` 读取键盘输入的选项字符串，`str.isdigit(student)` 判断输入是否为纯数字字符后再安全转为 `int`。\n• `MultipleLocator` / `set_major_locator` / `scatter` / `corrcoef`：使用已导入的 `MultipleLocator(5)` 配合 `ax.yaxis.set_major_locator(...)` 将 y 轴主刻度间隔设为 5；`plt.scatter` 画散点图，`np.corrcoef` 计算相关系数矩阵。\n• `train_test_split` / `LinearRegression` / `fit` / `predict` / `mean_squared_error` / `r2_score`：删除次要特征与异常高房价样本后，划分 30% 测试集，训练 `LinearRegression()`，预测并用 `mean_squared_error` 计算误差 `error`、用 `r2_score` 计算拟合优度得分 `score`。\n• `plot` / `savefig`：对照下一行 `plt.plot`，绘制真实值与预测值折线对比图，最后 `plt.savefig` 导出 `house_price.jpg`。",
     "finalCodeNo": 5,
     "finalCodeShort": "⑤ 线性回归(房价预测)"
   },
@@ -13753,7 +13785,7 @@ const QUESTIONS = [
     "source": "final_prog",
     "sourceLabel": "学习通·期末程序复习·程序填空习题1",
     "type": "final_prog",
-    "stem": "**期末程序复习题 1 · 信用卡逾期检测（NumPy 手写逻辑回归 · 函数与核心流程版）**\n阅读下列 Python 机器学习程序，按 `【1】`—`【20】` 顺序在横线处填入正确的函数名、属性名或参数关键字：\n```python\n# -*- coding: utf-8 -*-\nimport numpy as np\nimport pandas as pd\ndf = pd.read_csv(\"./credit-overdue.csv\", header=0)\ndf.head()\nfrom matplotlib import pyplot as plt\nplt.figure(figsize=(10, 6))\nmap_size = {0: 20, 1: 100}\nsize = list(map(lambda x: map_size[x], df['overdue']))\nplt.scatter(df['debt'],df['income'], s=size,c=df['overdue'],marker='v')\ndef sigmoid(z):\n    sigmoid = 1 / (1 + np.______(-z)) # 【1】\n    return sigmoid\ndef ______(h, y): # 【2】\n    loss = (-y * np.log(h) - (1 - y) * np.log(1 - h)).______() # 【3】\n    return loss\ndef ______(X, h, y): # 【4】\n    gradient = np.______(X.T, (h - y)) / y.shape[0] # 【5】\n    return gradient\ndef ______(x, y, lr, num_iter): # 【6】\n    intercept = np.______((x.shape[0], 1)) # 【7】\n    x = np.______((intercept, x), axis=1) # 【8】\n    w = np.______(x.shape[1]) # 【9】\n    for i in range(num_iter):\n        z = np.______(x, w) # 【10】\n        h = ______(z) # 【11】\n        g = ______(x, h, y) # 【12】\n        w ______ lr * g # 【13】\n        z = np.dot(x, w)\n        h = sigmoid(z)\n        l = ______(h, y) # 【14】\n    return l, w\nx = df[['debt','income']].______ # 【15】\ny = df['______'].values # 【16】\nlr = 0.001\nnum_iter = 10000\nL = ______(x, y, lr, num_iter) # 【17】\nprint(\"逻辑回归模型为：\\n\", L)\nplt.figure(figsize=(10, 6))\nmap_size = {0: 20, 1: 100}\nsize = list(map(lambda x: map_size[x], df['overdue']))\nplt.scatter(df['debt'],df['income'], s=size,c=df['______'],marker='v') # 【18】\nx1_min, x1_max = df['debt'].min(), df['debt'].max(),\nx2_min, x2_max = df['income'].min(), df['income'].max(),\nxx1, xx2 = np.meshgrid(np.linspace(x1_min, x1_max), np.linspace(x2_min, x2_max))\ngrid = np.c_[xx1.ravel(), xx2.ravel()]\nprobs = (np.dot(grid, np.array([L[1][______:3]]).T) + L[1][0]).reshape(xx1.shape) # 【19】\nplt.______(xx1, xx2, probs, levels=[0], linewidths=1, colors='red') # 【20】\ndef Logistic_Regression(x, y, lr, num_iter):\n    intercept = np.ones((x.shape[0], 1))\n    x = np.concatenate((intercept, x), axis=1)\n    w = np.zeros(x.shape[1])\n    l_list = []\n    for i in range(num_iter):\n        z = np.dot(x, w)\n        h = sigmoid(z)\n        g = gradient(x, h, y)\n        w -= lr * g\n        z = np.dot(x, w)\n        h = sigmoid(z)\n        l = loss(h, y)\n        l_list.append(l)\n    return l_list\nlr = 0.01\nnum_iter = 30000\nl_y = Logistic_Regression(x, y, lr, num_iter)\nplt.figure(figsize=(10, 6))\nplt.plot([i for i in range(len(l_y))], l_y)\nplt.xlabel(\"Number of iterations\")\nplt.ylabel(\"Loss function\")\nplt.show()\n```",
+    "stem": "**期末程序复习题 1 · 信用卡逾期检测（NumPy 手写逻辑回归 · 函数与核心流程版）**\n直接在下方代码空白框内输入缺失的函数名、属性或关键字（按 `Enter` 键跳至下一空），也可直接点击上方「👁️ 直接查看答案」原位高亮背诵：\n```python\n# -*- coding: utf-8 -*-\nimport numpy as np\nimport pandas as pd\ndf = pd.read_csv(\"./credit-overdue.csv\", header=0)\ndf.head()\nfrom matplotlib import pyplot as plt\nplt.figure(figsize=(10, 6))\nmap_size = {0: 20, 1: 100}\nsize = list(map(lambda x: map_size[x], df['overdue']))\nplt.scatter(df['debt'],df['income'], s=size,c=df['overdue'],marker='v')\ndef sigmoid(z):\n    sigmoid = 1 / (1 + np.⟪BLANK:0⟫(-z))\n    return sigmoid\ndef ⟪BLANK:1⟫(h, y):\n    loss = (-y * np.log(h) - (1 - y) * np.log(1 - h)).⟪BLANK:2⟫()\n    return loss\ndef ⟪BLANK:3⟫(X, h, y):\n    gradient = np.⟪BLANK:4⟫(X.T, (h - y)) / y.shape[0]\n    return gradient\ndef ⟪BLANK:5⟫(x, y, lr, num_iter):\n    intercept = np.⟪BLANK:6⟫((x.shape[0], 1))\n    x = np.⟪BLANK:7⟫((intercept, x), axis=1)\n    w = np.⟪BLANK:8⟫(x.shape[1])\n    for i in range(num_iter):\n        z = np.⟪BLANK:9⟫(x, w)\n        h = ⟪BLANK:10⟫(z)\n        g = ⟪BLANK:11⟫(x, h, y)\n        w ⟪BLANK:12⟫ lr * g\n        z = np.dot(x, w)\n        h = sigmoid(z)\n        l = ⟪BLANK:13⟫(h, y)\n    return l, w\nx = df[['debt','income']].⟪BLANK:14⟫\ny = df['⟪BLANK:15⟫'].values\nlr = 0.001\nnum_iter = 10000\nL = ⟪BLANK:16⟫(x, y, lr, num_iter)\nprint(\"逻辑回归模型为：\\n\", L)\nplt.figure(figsize=(10, 6))\nmap_size = {0: 20, 1: 100}\nsize = list(map(lambda x: map_size[x], df['overdue']))\nplt.scatter(df['debt'],df['income'], s=size,c=df['⟪BLANK:17⟫'],marker='v')\nx1_min, x1_max = df['debt'].min(), df['debt'].max(),\nx2_min, x2_max = df['income'].min(), df['income'].max(),\nxx1, xx2 = np.meshgrid(np.linspace(x1_min, x1_max), np.linspace(x2_min, x2_max))\ngrid = np.c_[xx1.ravel(), xx2.ravel()]\nprobs = (np.dot(grid, np.array([L[1][⟪BLANK:18⟫:3]]).T) + L[1][0]).reshape(xx1.shape)\nplt.⟪BLANK:19⟫(xx1, xx2, probs, levels=[0], linewidths=1, colors='red')\ndef Logistic_Regression(x, y, lr, num_iter):\n    intercept = np.ones((x.shape[0], 1))\n    x = np.concatenate((intercept, x), axis=1)\n    w = np.zeros(x.shape[1])\n    l_list = []\n    for i in range(num_iter):\n        z = np.dot(x, w)\n        h = sigmoid(z)\n        g = gradient(x, h, y)\n        w -= lr * g\n        z = np.dot(x, w)\n        h = sigmoid(z)\n        l = loss(h, y)\n        l_list.append(l)\n    return l_list\nlr = 0.01\nnum_iter = 30000\nl_y = Logistic_Regression(x, y, lr, num_iter)\nplt.figure(figsize=(10, 6))\nplt.plot([i for i in range(len(l_y))], l_y)\nplt.xlabel(\"Number of iterations\")\nplt.ylabel(\"Loss function\")\nplt.show()\n```",
     "options": [],
     "blanks": [
       "exp",
@@ -13782,8 +13814,8 @@ const QUESTIONS = [
         "hstack"
       ]
     },
-    "answer": "**【1】~【20】标准填空答案速查：**\n【1】`exp` · 【2】`loss` · 【3】`mean` · 【4】`gradient`\n【5】`dot` · 【6】`Logistic_Regression` · 【7】`ones` · 【8】`concatenate`\n【9】`zeros` · 【10】`dot` · 【11】`sigmoid` · 【12】`gradient`\n【13】`-=` · 【14】`loss` · 【15】`values` · 【16】`overdue`\n【17】`Logistic_Regression` · 【18】`overdue` · 【19】`1` · 【20】`contour`",
-    "explanation": "**逐空考点精讲：**\n• 【1】`exp`：Sigmoid 函数定义为 $\\sigma(z) = \\frac{1}{1 + e^{-z}}$，NumPy 中自然指数函数为 `np.exp(-z)`。\n• 【2】~【3】`loss` / `mean`：后续循环内调用 `l = loss(h, y)`，故函数名为 `loss`；对所有样本的二元交叉熵取算术均值用 `.mean()`。\n• 【4】~【5】`gradient` / `dot`：后续调用 `g = gradient(x, h, y)`，向量化梯度公式 $\\frac{1}{m}X^\\mathrm{T}(h - y)$ 用矩阵内积 `np.dot(X.T, (h - y))`。\n• 【6】~【9】`Logistic_Regression` / `ones` / `concatenate` / `zeros`（对照下方第二段同名函数可直接印证！）：构造全 $1$ 截距列 `np.ones((x.shape[0], 1))`，沿列方向 `axis=1` 拼接 `np.concatenate((intercept, x), axis=1)`，参数初始化为全 $0$ 向量 `np.zeros(x.shape[1])`。\n• 【10】~【14】`dot` / `sigmoid` / `gradient` / `-=` / `loss`：每轮迭代依次计算线性组合 `np.dot(x, w)` $\\rightarrow$ 概率激活 `sigmoid(z)` $\\rightarrow$ 梯度 `gradient(x, h, y)` $\\rightarrow$ 负梯度方向原地更新权重 `w -= lr * g` $\\rightarrow$ 计算更新后损失 `loss(h, y)`。\n• 【15】~【18】`values` / `overdue` / `Logistic_Regression` / `overdue`：通过 `.values` 提取 DataFrame 的底层 NumPy 数组，目标标签列名为 `'overdue'`，调用 `Logistic_Regression` 训练并在散点图中按 `df['overdue']` 着色。\n• 【19】~【20】`1` / `contour`：`L` 返回元组 `(l, w)`，其中 `L[1]` 是长度为 $3$ 的权重向量 $[w_0, w_1, w_2]$，故两个特征权重切片为 `L[1][1:3]`（截距为 `L[1][0]`）；利用 `plt.contour(..., levels=[0])` 绘制线性对数几率等于 $0$（即预测概率 $p=0.5$）的红色决策边界等高线。\n\n**填充后的完整可运行 Python 参考代码：**\n```python\n# -*- coding: utf-8 -*-\nimport numpy as np\nimport pandas as pd\ndf = pd.read_csv(\"./credit-overdue.csv\", header=0)\ndf.head()\nfrom matplotlib import pyplot as plt\nplt.figure(figsize=(10, 6))\nmap_size = {0: 20, 1: 100}\nsize = list(map(lambda x: map_size[x], df['overdue']))\nplt.scatter(df['debt'],df['income'], s=size,c=df['overdue'],marker='v')\ndef sigmoid(z):\n    sigmoid = 1 / (1 + np.⟪B1:exp⟫(-z)) # 【1】\n    return sigmoid\ndef ⟪B2:loss⟫(h, y): # 【2】\n    loss = (-y * np.log(h) - (1 - y) * np.log(1 - h)).⟪B3:mean⟫() # 【3】\n    return loss\ndef ⟪B4:gradient⟫(X, h, y): # 【4】\n    gradient = np.⟪B5:dot⟫(X.T, (h - y)) / y.shape[0] # 【5】\n    return gradient\ndef ⟪B6:Logistic_Regression⟫(x, y, lr, num_iter): # 【6】\n    intercept = np.⟪B7:ones⟫((x.shape[0], 1)) # 【7】\n    x = np.⟪B8:concatenate⟫((intercept, x), axis=1) # 【8】\n    w = np.⟪B9:zeros⟫(x.shape[1]) # 【9】\n    for i in range(num_iter):\n        z = np.⟪B10:dot⟫(x, w) # 【10】\n        h = ⟪B11:sigmoid⟫(z) # 【11】\n        g = ⟪B12:gradient⟫(x, h, y) # 【12】\n        w ⟪B13:-=⟫ lr * g # 【13】\n        z = np.dot(x, w)\n        h = sigmoid(z)\n        l = ⟪B14:loss⟫(h, y) # 【14】\n    return l, w\nx = df[['debt','income']].⟪B15:values⟫ # 【15】\ny = df['⟪B16:overdue⟫'].values # 【16】\nlr = 0.001\nnum_iter = 10000\nL = ⟪B17:Logistic_Regression⟫(x, y, lr, num_iter) # 【17】\nprint(\"逻辑回归模型为：\\n\", L)\nplt.figure(figsize=(10, 6))\nmap_size = {0: 20, 1: 100}\nsize = list(map(lambda x: map_size[x], df['overdue']))\nplt.scatter(df['debt'],df['income'], s=size,c=df['⟪B18:overdue⟫'],marker='v') # 【18】\nx1_min, x1_max = df['debt'].min(), df['debt'].max(),\nx2_min, x2_max = df['income'].min(), df['income'].max(),\nxx1, xx2 = np.meshgrid(np.linspace(x1_min, x1_max), np.linspace(x2_min, x2_max))\ngrid = np.c_[xx1.ravel(), xx2.ravel()]\nprobs = (np.dot(grid, np.array([L[1][⟪B19:1⟫:3]]).T) + L[1][0]).reshape(xx1.shape) # 【19】\nplt.⟪B20:contour⟫(xx1, xx2, probs, levels=[0], linewidths=1, colors='red') # 【20】\ndef Logistic_Regression(x, y, lr, num_iter):\n    intercept = np.ones((x.shape[0], 1))\n    x = np.concatenate((intercept, x), axis=1)\n    w = np.zeros(x.shape[1])\n    l_list = []\n    for i in range(num_iter):\n        z = np.dot(x, w)\n        h = sigmoid(z)\n        g = gradient(x, h, y)\n        w -= lr * g\n        z = np.dot(x, w)\n        h = sigmoid(z)\n        l = loss(h, y)\n        l_list.append(l)\n    return l_list\nlr = 0.01\nnum_iter = 30000\nl_y = Logistic_Regression(x, y, lr, num_iter)\nplt.figure(figsize=(10, 6))\nplt.plot([i for i in range(len(l_y))], l_y)\nplt.xlabel(\"Number of iterations\")\nplt.ylabel(\"Loss function\")\nplt.show()\n```",
+    "answer": "**核心代码填空速览：** `exp` 、 `loss` 、 `mean` 、 `gradient` 、 `dot` 、 `Logistic_Regression` 、 `ones` 、 `concatenate` 、 `zeros` 、 `dot` 、 `sigmoid` 、 `gradient` 、 `-=` 、 `loss` 、 `values` 、 `overdue` 、 `Logistic_Regression` 、 `overdue` 、 `1` 、 `contour`",
+    "explanation": "**逐空考点精讲：**\n• `exp`：Sigmoid 函数定义为 $\\sigma(z) = \\frac{1}{1 + e^{-z}}$，NumPy 中自然指数函数为 `np.exp(-z)`。\n• `loss` / `mean`：后续循环内调用 `l = loss(h, y)`，故函数名为 `loss`；对所有样本的二元交叉熵取算术均值用 `.mean()`。\n• `gradient` / `dot`：后续调用 `g = gradient(x, h, y)`，向量化梯度公式 $\\frac{1}{m}X^\\mathrm{T}(h - y)$ 用矩阵内积 `np.dot(X.T, (h - y))`。\n• `Logistic_Regression` / `ones` / `concatenate` / `zeros`（对照下方第二段同名函数可直接印证！）：构造全 $1$ 截距列 `np.ones((x.shape[0], 1))`，沿列方向 `axis=1` 拼接 `np.concatenate((intercept, x), axis=1)`，参数初始化为全 $0$ 向量 `np.zeros(x.shape[1])`。\n• `dot` / `sigmoid` / `gradient` / `-=` / `loss`：每轮迭代依次计算线性组合 `np.dot(x, w)` $\\rightarrow$ 概率激活 `sigmoid(z)` $\\rightarrow$ 梯度 `gradient(x, h, y)` $\\rightarrow$ 负梯度方向原地更新权重 `w -= lr * g` $\\rightarrow$ 计算更新后损失 `loss(h, y)`。\n• `values` / `overdue` / `Logistic_Regression` / `overdue`：通过 `.values` 提取 DataFrame 的底层 NumPy 数组，目标标签列名为 `'overdue'`，调用 `Logistic_Regression` 训练并在散点图中按 `df['overdue']` 着色。\n• `1` / `contour`：`L` 返回元组 `(l, w)`，其中 `L[1]` 是长度为 $3$ 的权重向量 $[w_0, w_1, w_2]$，故两个特征权重切片为 `L[1][1:3]`（截距为 `L[1][0]`）；利用 `plt.contour(..., levels=[0])` 绘制线性对数几率等于 $0$（即预测概率 $p=0.5$）的红色决策边界等高线。",
     "finalCodeNo": 1,
     "finalCodeShort": "① 逻辑回归(函数版)"
   },
@@ -13798,7 +13830,7 @@ const QUESTIONS = [
     "source": "final_prog",
     "sourceLabel": "学习通·期末程序复习·练习题2(逻辑回归)",
     "type": "final_prog",
-    "stem": "**期末程序复习题 2 · 信用卡逾期检测（NumPy 手写逻辑回归 · 数据读取与可视化版）**\n阅读下列 Python 机器学习程序，按 `【1】`—`【20】` 顺序在横线处填入正确的函数名、属性名或参数关键字：\n```python\nimport numpy as np\nimport pandas as pd\ndf = pd.【1】______(\"./credit-overdue.csv\", header=0)\nprint(df.【2】______())\nfrom matplotlib import pyplot as plt\nplt.figure(figsize=(10, 6))\nsize = list(map(lambda x: {0: 20, 1: 100}[x], df['overdue']))\nplt.【3】______(df['debt'], df['income'], s=size, c=df['overdue'], marker='v')\n# 定义Sigmoid函数\ndef sigmoid(z):\n    sigmoid = 1 / (1 + np.【4】______(-z))\n    return sigmoid\n# 定义对数损失函数\ndef loss(h, y):\n    loss = (-y * np.【5】______(h) - (1 - y) * np.log(1 - h)).【6】______()\n    return loss\n# 定义梯度下降函数\ndef gradient(X, h, y):\n    gradient = np.【7】______(X.T, (h - y)) / y.【8】______[0]\n    return gradient\n# 逻辑回归过程\ndef Logistic_Regression(x, y, lr, num_iter):\n    intercept = np.【9】______((x.shape[0], 1))\n    x = np.【10】______((intercept, x), axis=1)\n    w = np.【11】______(x.shape[1])\n    for i in range(num_iter):\n        z = np.dot(x, w)\n        h = sigmoid(z)\n        g = gradient(x, h, y)\n        w -= lr * g\n        z = np.dot(x, w)\n        h = sigmoid(z)\n        l = loss(h, y)\n    return l, w\nx = df[['debt','income']].values\ny = df['overdue'].values\nlr = 0.001\nnum_iter = 10000\nL = Logistic_Regression(x, y, lr, num_iter)\nprint(\"逻辑回归模型为:\", L)\n# 绘制决策边界\nplt.figure(figsize=(10, 6))\nsize = list(map(lambda x: {0: 20, 1: 100}[x], df['overdue']))\nplt.scatter(df['debt'], df['income'], s=size, c=df['overdue'], marker='v')\nx1_min, x1_max = df['debt'].min(), df['debt'].max()\nx2_min, x2_max = df['income'].min(), df['income'].max()\nxx1, xx2 = np.【12】______(np.linspace(x1_min, x1_max), np.linspace(x2_min, x2_max))\ngrid = np.c_[xx1.【13】______(), xx2.ravel()]\nprobs = (np.【14】______(grid, np.【15】______([L[1][1:3]]).T) + L[1][0]).reshape(xx1.shape)\nplt.【16】______(xx1, xx2, probs, levels=[0], linewidths=1, colors='red')\n# 记录每轮损失并绘图\nw = np.zeros(x.shape[1] + 1)\nl_list = []\nfor i in range(30000):\n    z = np.dot(np.c_[np.ones((x.shape[0], 1)), x], w)\n    h = sigmoid(z)\n    g = gradient(np.c_[np.ones((x.shape[0], 1)), x], h, y)\n    w -= 0.01 * g\n    h = sigmoid(np.dot(np.c_[np.ones((x.shape[0], 1)), x], w))\n    l_list.append(loss(h, y))\nplt.figure(figsize=(10, 6))\nplt.【17】______([i for i in range(len(l_list))], l_list)\nplt.【18】______(\"Number of iterations\")\nplt.【19】______(\"Loss function\")\nplt.show()\nplt.【20】______('loss_curve.jpg', dpi=500)\n```",
+    "stem": "**期末程序复习题 2 · 信用卡逾期检测（NumPy 手写逻辑回归 · 数据读取与可视化版）**\n直接在下方代码空白框内输入缺失的函数名、属性或关键字（按 `Enter` 键跳至下一空），也可直接点击上方「👁️ 直接查看答案」原位高亮背诵：\n```python\nimport numpy as np\nimport pandas as pd\ndf = pd.⟪BLANK:0⟫(\"./credit-overdue.csv\", header=0)\nprint(df.⟪BLANK:1⟫())\nfrom matplotlib import pyplot as plt\nplt.figure(figsize=(10, 6))\nsize = list(map(lambda x: {0: 20, 1: 100}[x], df['overdue']))\nplt.⟪BLANK:2⟫(df['debt'], df['income'], s=size, c=df['overdue'], marker='v')\n# 定义Sigmoid函数\ndef sigmoid(z):\n    sigmoid = 1 / (1 + np.⟪BLANK:3⟫(-z))\n    return sigmoid\n# 定义对数损失函数\ndef loss(h, y):\n    loss = (-y * np.⟪BLANK:4⟫(h) - (1 - y) * np.log(1 - h)).⟪BLANK:5⟫()\n    return loss\n# 定义梯度下降函数\ndef gradient(X, h, y):\n    gradient = np.⟪BLANK:6⟫(X.T, (h - y)) / y.⟪BLANK:7⟫[0]\n    return gradient\n# 逻辑回归过程\ndef Logistic_Regression(x, y, lr, num_iter):\n    intercept = np.⟪BLANK:8⟫((x.shape[0], 1))\n    x = np.⟪BLANK:9⟫((intercept, x), axis=1)\n    w = np.⟪BLANK:10⟫(x.shape[1])\n    for i in range(num_iter):\n        z = np.dot(x, w)\n        h = sigmoid(z)\n        g = gradient(x, h, y)\n        w -= lr * g\n        z = np.dot(x, w)\n        h = sigmoid(z)\n        l = loss(h, y)\n    return l, w\nx = df[['debt','income']].values\ny = df['overdue'].values\nlr = 0.001\nnum_iter = 10000\nL = Logistic_Regression(x, y, lr, num_iter)\nprint(\"逻辑回归模型为:\", L)\n# 绘制决策边界\nplt.figure(figsize=(10, 6))\nsize = list(map(lambda x: {0: 20, 1: 100}[x], df['overdue']))\nplt.scatter(df['debt'], df['income'], s=size, c=df['overdue'], marker='v')\nx1_min, x1_max = df['debt'].min(), df['debt'].max()\nx2_min, x2_max = df['income'].min(), df['income'].max()\nxx1, xx2 = np.⟪BLANK:11⟫(np.linspace(x1_min, x1_max), np.linspace(x2_min, x2_max))\ngrid = np.c_[xx1.⟪BLANK:12⟫(), xx2.ravel()]\nprobs = (np.⟪BLANK:13⟫(grid, np.⟪BLANK:14⟫([L[1][1:3]]).T) + L[1][0]).reshape(xx1.shape)\nplt.⟪BLANK:15⟫(xx1, xx2, probs, levels=[0], linewidths=1, colors='red')\n# 记录每轮损失并绘图\nw = np.zeros(x.shape[1] + 1)\nl_list = []\nfor i in range(30000):\n    z = np.dot(np.c_[np.ones((x.shape[0], 1)), x], w)\n    h = sigmoid(z)\n    g = gradient(np.c_[np.ones((x.shape[0], 1)), x], h, y)\n    w -= 0.01 * g\n    h = sigmoid(np.dot(np.c_[np.ones((x.shape[0], 1)), x], w))\n    l_list.append(loss(h, y))\nplt.figure(figsize=(10, 6))\nplt.⟪BLANK:16⟫([i for i in range(len(l_list))], l_list)\nplt.⟪BLANK:17⟫(\"Number of iterations\")\nplt.⟪BLANK:18⟫(\"Loss function\")\nplt.show()\nplt.⟪BLANK:19⟫('loss_curve.jpg', dpi=500)\n```",
     "options": [],
     "blanks": [
       "read_csv",
@@ -13830,8 +13862,8 @@ const QUESTIONS = [
         "asarray"
       ]
     },
-    "answer": "**【1】~【20】标准填空答案速查：**\n【1】`read_csv` · 【2】`head` · 【3】`scatter` · 【4】`exp`\n【5】`log` · 【6】`mean` · 【7】`dot` · 【8】`shape`\n【9】`ones` · 【10】`concatenate` · 【11】`zeros` · 【12】`meshgrid`\n【13】`ravel` · 【14】`dot` · 【15】`array` · 【16】`contour`\n【17】`plot` · 【18】`xlabel` · 【19】`ylabel` · 【20】`savefig`",
-    "explanation": "**逐空考点精讲：**\n• 【1】~【3】`read_csv` / `head` / `scatter`：用 `pd.read_csv` 读取 CSV 数据集，`df.head()` 预览前 5 行，`plt.scatter` 绘制负债与收入二维散点图。\n• 【4】~【8】`exp` / `log` / `mean` / `dot` / `shape`：Sigmoid 激活 `np.exp(-z)`，交叉熵对数损失 `np.log(h)` 与 `.mean()`，梯度 `np.dot(X.T, (h - y)) / y.shape[0]`（除以样本总数 $m$）。\n• 【9】~【11】`ones` / `concatenate` / `zeros`：构造截距列 `np.ones`、按列拼接 `np.concatenate(..., axis=1)`、初始化零权重 `np.zeros`。\n• 【12】~【16】`meshgrid` / `ravel` / `dot` / `array` / `contour`：`np.meshgrid` 生成二维网格坐标，`.ravel()` 展平后拼接成网格测试点矩阵 `grid`，与权重向量 `np.array([L[1][1:3]]).T` 做点积 `np.dot` 加上偏置 `L[1][0]`，再用 `plt.contour(..., levels=[0])` 画出决策边界线。\n• 【17】~【20】`plot` / `xlabel` / `ylabel` / `savefig`：用 `plt.plot` 绘制 30000 轮迭代的损失收敛曲线，`plt.xlabel` / `plt.ylabel` 标注横纵坐标轴名称，`plt.savefig` 导出高分辨率图片。\n\n**填充后的完整可运行 Python 参考代码：**\n```python\nimport numpy as np\nimport pandas as pd\ndf = pd.⟪B1:read_csv⟫(\"./credit-overdue.csv\", header=0)\nprint(df.⟪B2:head⟫())\nfrom matplotlib import pyplot as plt\nplt.figure(figsize=(10, 6))\nsize = list(map(lambda x: {0: 20, 1: 100}[x], df['overdue']))\nplt.⟪B3:scatter⟫(df['debt'], df['income'], s=size, c=df['overdue'], marker='v')\n# 定义Sigmoid函数\ndef sigmoid(z):\n    sigmoid = 1 / (1 + np.⟪B4:exp⟫(-z))\n    return sigmoid\n# 定义对数损失函数\ndef loss(h, y):\n    loss = (-y * np.⟪B5:log⟫(h) - (1 - y) * np.log(1 - h)).⟪B6:mean⟫()\n    return loss\n# 定义梯度下降函数\ndef gradient(X, h, y):\n    gradient = np.⟪B7:dot⟫(X.T, (h - y)) / y.⟪B8:shape⟫[0]\n    return gradient\n# 逻辑回归过程\ndef Logistic_Regression(x, y, lr, num_iter):\n    intercept = np.⟪B9:ones⟫((x.shape[0], 1))\n    x = np.⟪B10:concatenate⟫((intercept, x), axis=1)\n    w = np.⟪B11:zeros⟫(x.shape[1])\n    for i in range(num_iter):\n        z = np.dot(x, w)\n        h = sigmoid(z)\n        g = gradient(x, h, y)\n        w -= lr * g\n        z = np.dot(x, w)\n        h = sigmoid(z)\n        l = loss(h, y)\n    return l, w\nx = df[['debt','income']].values\ny = df['overdue'].values\nlr = 0.001\nnum_iter = 10000\nL = Logistic_Regression(x, y, lr, num_iter)\nprint(\"逻辑回归模型为:\", L)\n# 绘制决策边界\nplt.figure(figsize=(10, 6))\nsize = list(map(lambda x: {0: 20, 1: 100}[x], df['overdue']))\nplt.scatter(df['debt'], df['income'], s=size, c=df['overdue'], marker='v')\nx1_min, x1_max = df['debt'].min(), df['debt'].max()\nx2_min, x2_max = df['income'].min(), df['income'].max()\nxx1, xx2 = np.⟪B12:meshgrid⟫(np.linspace(x1_min, x1_max), np.linspace(x2_min, x2_max))\ngrid = np.c_[xx1.⟪B13:ravel⟫(), xx2.ravel()]\nprobs = (np.⟪B14:dot⟫(grid, np.⟪B15:array⟫([L[1][1:3]]).T) + L[1][0]).reshape(xx1.shape)\nplt.⟪B16:contour⟫(xx1, xx2, probs, levels=[0], linewidths=1, colors='red')\n# 记录每轮损失并绘图\nw = np.zeros(x.shape[1] + 1)\nl_list = []\nfor i in range(30000):\n    z = np.dot(np.c_[np.ones((x.shape[0], 1)), x], w)\n    h = sigmoid(z)\n    g = gradient(np.c_[np.ones((x.shape[0], 1)), x], h, y)\n    w -= 0.01 * g\n    h = sigmoid(np.dot(np.c_[np.ones((x.shape[0], 1)), x], w))\n    l_list.append(loss(h, y))\nplt.figure(figsize=(10, 6))\nplt.⟪B17:plot⟫([i for i in range(len(l_list))], l_list)\nplt.⟪B18:xlabel⟫(\"Number of iterations\")\nplt.⟪B19:ylabel⟫(\"Loss function\")\nplt.show()\nplt.⟪B20:savefig⟫('loss_curve.jpg', dpi=500)\n```",
+    "answer": "**核心代码填空速览：** `read_csv` 、 `head` 、 `scatter` 、 `exp` 、 `log` 、 `mean` 、 `dot` 、 `shape` 、 `ones` 、 `concatenate` 、 `zeros` 、 `meshgrid` 、 `ravel` 、 `dot` 、 `array` 、 `contour` 、 `plot` 、 `xlabel` 、 `ylabel` 、 `savefig`",
+    "explanation": "**逐空考点精讲：**\n• `read_csv` / `head` / `scatter`：用 `pd.read_csv` 读取 CSV 数据集，`df.head()` 预览前 5 行，`plt.scatter` 绘制负债与收入二维散点图。\n• `exp` / `log` / `mean` / `dot` / `shape`：Sigmoid 激活 `np.exp(-z)`，交叉熵对数损失 `np.log(h)` 与 `.mean()`，梯度 `np.dot(X.T, (h - y)) / y.shape[0]`（除以样本总数 $m$）。\n• `ones` / `concatenate` / `zeros`：构造截距列 `np.ones`、按列拼接 `np.concatenate(..., axis=1)`、初始化零权重 `np.zeros`。\n• `meshgrid` / `ravel` / `dot` / `array` / `contour`：`np.meshgrid` 生成二维网格坐标，`.ravel()` 展平后拼接成网格测试点矩阵 `grid`，与权重向量 `np.array([L[1][1:3]]).T` 做点积 `np.dot` 加上偏置 `L[1][0]`，再用 `plt.contour(..., levels=[0])` 画出决策边界线。\n• `plot` / `xlabel` / `ylabel` / `savefig`：用 `plt.plot` 绘制 30000 轮迭代的损失收敛曲线，`plt.xlabel` / `plt.ylabel` 标注横纵坐标轴名称，`plt.savefig` 导出高分辨率图片。",
     "finalCodeNo": 2,
     "finalCodeShort": "② 逻辑回归(绘图版)"
   },
@@ -22436,7 +22468,7 @@ const QUESTIONS = [
     "source": "final_prog",
     "sourceLabel": "学习通·期末程序复习·第5套(鸢尾花分析与KNN)",
     "type": "final_prog",
-    "stem": "**期末程序复习题 6 · 鸢尾花 Seaborn 多维探索分析与标准化 KNN 分类（第5套_鸢尾花与KNN）**\n阅读下列 Python 机器学习程序，按 `【1】`—`【20】` 顺序在横线处填入正确的函数名、属性名或参数关键字：\n```python\nimport numpy as np\nimport pandas as pd\nfrom pandas import plotting\nimport matplotlib.pyplot as plt\nplt.style.use('seaborn-v0_8')\nimport seaborn as sns\nsns.set(style='whitegrid')\nfrom sklearn.datasets import 【1】______\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.metrics import classification_report\nfrom matplotlib.colors import 【2】______\niris_datasets = 【3】______()\nX, y = iris_datasets.data, iris_datasets.【4】______\niris = pd.DataFrame(np.【5】______((X, y.reshape(-1, 1))), index=range(X.shape[0]),\n                    columns=['sepal_length_cm','sepal_width_cm','petal_length_cm','petal_width_cm','class'])\nprint(iris.【6】______())\nprint(iris.【7】______())\nsns.【8】______(iris.dropna(), hue='class')\nplt.show()\nfig = plt.gcf()\nfig.set_size_inches(12, 8)\nfig = sns.【9】______(iris.corr(), annot=True, cmap='GnBu', linewidths=1,\n                      linecolor='k', square=True)\nplt.show()\nantV = ['#1890FF', '#2FC25B', '#FACC14']\nf, axes = plt.subplots(2, 2, figsize=(8, 8), sharex=True)\nsns.【10】______(x='class', y='sepal_length_cm', data=iris, palette=antV, ax=axes[0, 0])\nsns.violinplot(x='class', y='sepal_width_cm', data=iris, palette=antV, ax=axes[0, 1])\nplt.show()\nsns.【11】______(x='class', y='sepal_length_cm', data=iris, color=antV[0], ax=axes[0, 0])\nplt.show()\nplotting.【12】______(iris, 'class', colormap='cool')\nplt.show()\ng = sns.【13】______(data=iris, x='sepal_width_cm', y='sepal_length_cm', palette=antV, hue='class')\nplt.show()\niris = load_iris()\nirisPd = pd.DataFrame(iris.data)\nXIris = np.array(irisPd[[2, 3]])\nyIris = iris.target\nXTrain, XTest, yTrain, yTest = 【14】______(XIris, yIris, random_state=1, test_size=0.2)\npreDealData = 【15】______()\nXTrain = preDealData.【16】______(XTrain)\nXTest = preDealData.transform(XTest)\nXIris = np.vstack((XTrain, XTest))\nfrom sklearn.neighbors import KNeighborsClassifier\nknn = 【17】______()\nknn.【18】______(XTrain, yTrain)\nyPredict = knn.【19】______(XTest)\nprint(【20】______(yTest, yPredict, target_names=['setosa','versicolor','virginica']))\n```",
+    "stem": "**期末程序复习题 6 · 鸢尾花 Seaborn 多维探索分析与标准化 KNN 分类（第5套_鸢尾花与KNN）**\n直接在下方代码空白框内输入缺失的函数名、属性或关键字（按 `Enter` 键跳至下一空），也可直接点击上方「👁️ 直接查看答案」原位高亮背诵：\n```python\nimport numpy as np\nimport pandas as pd\nfrom pandas import plotting\nimport matplotlib.pyplot as plt\nplt.style.use('seaborn-v0_8')\nimport seaborn as sns\nsns.set(style='whitegrid')\nfrom sklearn.datasets import ⟪BLANK:0⟫\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.metrics import classification_report\nfrom matplotlib.colors import ⟪BLANK:1⟫\niris_datasets = ⟪BLANK:2⟫()\nX, y = iris_datasets.data, iris_datasets.⟪BLANK:3⟫\niris = pd.DataFrame(np.⟪BLANK:4⟫((X, y.reshape(-1, 1))), index=range(X.shape[0]),\n                    columns=['sepal_length_cm','sepal_width_cm','petal_length_cm','petal_width_cm','class'])\nprint(iris.⟪BLANK:5⟫())\nprint(iris.⟪BLANK:6⟫())\nsns.⟪BLANK:7⟫(iris.dropna(), hue='class')\nplt.show()\nfig = plt.gcf()\nfig.set_size_inches(12, 8)\nfig = sns.⟪BLANK:8⟫(iris.corr(), annot=True, cmap='GnBu', linewidths=1,\n                      linecolor='k', square=True)\nplt.show()\nantV = ['#1890FF', '#2FC25B', '#FACC14']\nf, axes = plt.subplots(2, 2, figsize=(8, 8), sharex=True)\nsns.⟪BLANK:9⟫(x='class', y='sepal_length_cm', data=iris, palette=antV, ax=axes[0, 0])\nsns.violinplot(x='class', y='sepal_width_cm', data=iris, palette=antV, ax=axes[0, 1])\nplt.show()\nsns.⟪BLANK:10⟫(x='class', y='sepal_length_cm', data=iris, color=antV[0], ax=axes[0, 0])\nplt.show()\nplotting.⟪BLANK:11⟫(iris, 'class', colormap='cool')\nplt.show()\ng = sns.⟪BLANK:12⟫(data=iris, x='sepal_width_cm', y='sepal_length_cm', palette=antV, hue='class')\nplt.show()\niris = load_iris()\nirisPd = pd.DataFrame(iris.data)\nXIris = np.array(irisPd[[2, 3]])\nyIris = iris.target\nXTrain, XTest, yTrain, yTest = ⟪BLANK:13⟫(XIris, yIris, random_state=1, test_size=0.2)\npreDealData = ⟪BLANK:14⟫()\nXTrain = preDealData.⟪BLANK:15⟫(XTrain)\nXTest = preDealData.transform(XTest)\nXIris = np.vstack((XTrain, XTest))\nfrom sklearn.neighbors import KNeighborsClassifier\nknn = ⟪BLANK:16⟫()\nknn.⟪BLANK:17⟫(XTrain, yTrain)\nyPredict = knn.⟪BLANK:18⟫(XTest)\nprint(⟪BLANK:19⟫(yTest, yPredict, target_names=['setosa','versicolor','virginica']))\n```",
     "options": [],
     "blanks": [
       "load_iris",
@@ -22474,8 +22506,8 @@ const QUESTIONS = [
         "jointplot"
       ]
     },
-    "answer": "**【1】~【20】标准填空答案速查：**\n【1】`load_iris` · 【2】`ListedColormap` · 【3】`load_iris` · 【4】`target`\n【5】`hstack` · 【6】`head` · 【7】`describe` · 【8】`pairplot`\n【9】`heatmap` · 【10】`violinplot` · 【11】`pointplot` · 【12】`andrews_curves`\n【13】`lmplot` · 【14】`train_test_split` · 【15】`StandardScaler` · 【16】`fit_transform`\n【17】`KNeighborsClassifier` · 【18】`fit` · 【19】`predict` · 【20】`classification_report`",
-    "explanation": "**逐空考点精讲：**\n• 【1】~【5】`load_iris` / `ListedColormap` / `load_iris` / `target` / `hstack`：从 `sklearn.datasets` 导入并调用 `load_iris()`，从 `matplotlib.colors` 导入 `ListedColormap`；提取标签 `iris_datasets.target`，用 `np.hstack((X, y.reshape(-1, 1)))` 水平拼接特征矩阵与列向量标签构造 DataFrame。\n• 【6】~【7】`head` / `describe`：`iris.head()` 查看前 5 行样本，`iris.describe()` 查看各列均值、标准差、四分位数等描述性统计摘要（填 `info` 亦可运行）。\n• 【8】~【13】`pairplot` / `heatmap` / `violinplot` / `pointplot` / `andrews_curves` / `lmplot`：Seaborn 与 Pandas 经典可视化组合——`sns.pairplot` 绘制两两特征散点矩阵图；`sns.heatmap(iris.corr(), ...)` 绘制相关系数热力图；对照下一行 `sns.violinplot` 绘制小提琴图；`sns.pointplot`（传入单色 `color=antV[0]`）绘制均值点图；`plotting.andrews_curves` 绘制安德鲁斯调和曲线；`g = sns.lmplot(...)` 按类别绘制线性回归散点网格图。\n• 【14】~【16】`train_test_split` / `StandardScaler` / `fit_transform`：划分数据集后，实例化 `StandardScaler()`，在训练集上调用 `fit_transform(XTrain)` 计算均值方差并完成标准化（下一行测试集仅用 `transform(XTest)` 防止数据泄露）。\n• 【17】~【20】`KNeighborsClassifier` / `fit` / `predict` / `classification_report`：实例化 KNN 分类器，调用 `.fit()` 训练、`.predict()` 预测，并用 `classification_report` 输出三类鸢尾花分类评估报告。\n\n**填充后的完整可运行 Python 参考代码：**\n```python\nimport numpy as np\nimport pandas as pd\nfrom pandas import plotting\nimport matplotlib.pyplot as plt\nplt.style.use('seaborn-v0_8')\nimport seaborn as sns\nsns.set(style='whitegrid')\nfrom sklearn.datasets import ⟪B1:load_iris⟫\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.metrics import classification_report\nfrom matplotlib.colors import ⟪B2:ListedColormap⟫\niris_datasets = ⟪B3:load_iris⟫()\nX, y = iris_datasets.data, iris_datasets.⟪B4:target⟫\niris = pd.DataFrame(np.⟪B5:hstack⟫((X, y.reshape(-1, 1))), index=range(X.shape[0]),\n                    columns=['sepal_length_cm','sepal_width_cm','petal_length_cm','petal_width_cm','class'])\nprint(iris.⟪B6:head⟫())\nprint(iris.⟪B7:describe⟫())\nsns.⟪B8:pairplot⟫(iris.dropna(), hue='class')\nplt.show()\nfig = plt.gcf()\nfig.set_size_inches(12, 8)\nfig = sns.⟪B9:heatmap⟫(iris.corr(), annot=True, cmap='GnBu', linewidths=1,\n                      linecolor='k', square=True)\nplt.show()\nantV = ['#1890FF', '#2FC25B', '#FACC14']\nf, axes = plt.subplots(2, 2, figsize=(8, 8), sharex=True)\nsns.⟪B10:violinplot⟫(x='class', y='sepal_length_cm', data=iris, palette=antV, ax=axes[0, 0])\nsns.violinplot(x='class', y='sepal_width_cm', data=iris, palette=antV, ax=axes[0, 1])\nplt.show()\nsns.⟪B11:pointplot⟫(x='class', y='sepal_length_cm', data=iris, color=antV[0], ax=axes[0, 0])\nplt.show()\nplotting.⟪B12:andrews_curves⟫(iris, 'class', colormap='cool')\nplt.show()\ng = sns.⟪B13:lmplot⟫(data=iris, x='sepal_width_cm', y='sepal_length_cm', palette=antV, hue='class')\nplt.show()\niris = load_iris()\nirisPd = pd.DataFrame(iris.data)\nXIris = np.array(irisPd[[2, 3]])\nyIris = iris.target\nXTrain, XTest, yTrain, yTest = ⟪B14:train_test_split⟫(XIris, yIris, random_state=1, test_size=0.2)\npreDealData = ⟪B15:StandardScaler⟫()\nXTrain = preDealData.⟪B16:fit_transform⟫(XTrain)\nXTest = preDealData.transform(XTest)\nXIris = np.vstack((XTrain, XTest))\nfrom sklearn.neighbors import KNeighborsClassifier\nknn = ⟪B17:KNeighborsClassifier⟫()\nknn.⟪B18:fit⟫(XTrain, yTrain)\nyPredict = knn.⟪B19:predict⟫(XTest)\nprint(⟪B20:classification_report⟫(yTest, yPredict, target_names=['setosa','versicolor','virginica']))\n```",
+    "answer": "**核心代码填空速览：** `load_iris` 、 `ListedColormap` 、 `load_iris` 、 `target` 、 `hstack` 、 `head` 、 `describe` 、 `pairplot` 、 `heatmap` 、 `violinplot` 、 `pointplot` 、 `andrews_curves` 、 `lmplot` 、 `train_test_split` 、 `StandardScaler` 、 `fit_transform` 、 `KNeighborsClassifier` 、 `fit` 、 `predict` 、 `classification_report`",
+    "explanation": "**逐空考点精讲：**\n• `load_iris` / `ListedColormap` / `load_iris` / `target` / `hstack`：从 `sklearn.datasets` 导入并调用 `load_iris()`，从 `matplotlib.colors` 导入 `ListedColormap`；提取标签 `iris_datasets.target`，用 `np.hstack((X, y.reshape(-1, 1)))` 水平拼接特征矩阵与列向量标签构造 DataFrame。\n• `head` / `describe`：`iris.head()` 查看前 5 行样本，`iris.describe()` 查看各列均值、标准差、四分位数等描述性统计摘要（填 `info` 亦可运行）。\n• `pairplot` / `heatmap` / `violinplot` / `pointplot` / `andrews_curves` / `lmplot`：Seaborn 与 Pandas 经典可视化组合——`sns.pairplot` 绘制两两特征散点矩阵图；`sns.heatmap(iris.corr(), ...)` 绘制相关系数热力图；对照下一行 `sns.violinplot` 绘制小提琴图；`sns.pointplot`（传入单色 `color=antV[0]`）绘制均值点图；`plotting.andrews_curves` 绘制安德鲁斯调和曲线；`g = sns.lmplot(...)` 按类别绘制线性回归散点网格图。\n• `train_test_split` / `StandardScaler` / `fit_transform`：划分数据集后，实例化 `StandardScaler()`，在训练集上调用 `fit_transform(XTrain)` 计算均值方差并完成标准化（下一行测试集仅用 `transform(XTest)` 防止数据泄露）。\n• `KNeighborsClassifier` / `fit` / `predict` / `classification_report`：实例化 KNN 分类器，调用 `.fit()` 训练、`.predict()` 预测，并用 `classification_report` 输出三类鸢尾花分类评估报告。",
     "finalCodeNo": 6,
     "finalCodeShort": "⑥ 鸢尾花分析+KNN"
   },
@@ -25490,7 +25522,7 @@ const QUESTIONS = [
     "source": "final_prog",
     "sourceLabel": "学习通·期末程序复习·练习题2(决策树分类)",
     "type": "final_prog",
-    "stem": "**期末程序复习题 3 · 鸢尾花决策树分类、Graphviz 可视化与决策边界（练习题2_决策树分类）**\n阅读下列 Python 机器学习程序，按 `【1】`—`【20】` 顺序在横线处填入正确的函数名、属性名或参数关键字：\n```python\nfrom sklearn.datasets import 【1】______\nfrom sklearn.model_selection import 【2】______\nfrom sklearn.metrics import 【3】______\nfrom sklearn.tree import 【4】______\nimport numpy as np\nimport pandas as pd\niris = load_iris()\nirisPd = pd.【5】______(iris.data)\nX = np.【6】______(irisPd[[1, 2]])\ny = iris.target\nXTrain, XTest, yTrain, yTest = 【7】______(X, y, random_state=1, test_size=0.2)\ndtc = 【8】______(max_depth=4)\ndtc.【9】______(XTrain, yTrain)\nyPredict = dtc.【10】______(XTest)\nprint(【11】______(yTest, yPredict, target_names=['setosa','versicolor','virginica']))\nfrom sklearn import tree\nimport graphviz\nfeatureNames = ['sepalWidth', 'petalLength']\nclassNames = ['setosa', 'versicolor', 'virginica']\ndotData = tree.【12】______(dtc, out_file=None, feature_names=featureNames,\n                            class_names=classNames, filled=True, rounded=True)\ngraph = graphviz.【13】______(dotData)\ngraph.【14】______(view=True, format=\"jpg\", filename=\"chart13-10g\")\nfrom matplotlib import pyplot as plt\nfrom matplotlib.colors import 【15】______\ndef plot_decision_boundary(model, axis):\n    x0, x1 = np.【16】______(\n        np.linspace(axis[0], axis[1], int((axis[1]-axis[0])*100)),\n        np.linspace(axis[2], axis[3], int((axis[3]-axis[2])*100))\n    )\n    x_new = np.c_[x0.ravel(), x1.ravel()]\n    y_predict = model.predict(x_new)\n    zz = y_predict.【17】______(x0.shape)\n    custom_cmap = ListedColormap(['#EF9A9A','#FFF59D','#90CAF9'])\n    plt.【18】______(x0, x1, zz, cmap=custom_cmap)\nplot_decision_boundary(dtc, axis=[np.min(X[:,0]), np.max(X[:,0]), np.min(X[:,1]), np.max(X[:,1])])\nplt.scatter(X[y==0][:,0], X[y==0][:,1], label=\"setosa\", c=\"red\")\nplt.scatter(X[y==1][:,0], X[y==1][:,1], label=\"versicolor\", c=\"green\", marker=\"*\")\nplt.scatter(X[y==2][:,0], X[y==2][:,1], label=\"virginica\", c=\"blue\", marker=\"^\")\nplt.【19】______()\nplt.xlabel(\"花萼宽度\")\nplt.ylabel(\"花瓣长度\")\nplt.rcParams['font.sans-serif'] = ['SimHei']\nplt.rcParams['axes.unicode_minus'] = False\nplt.show()\nplt.【20】______('chart13-10h.jpg', dpi=500, bbox_inches='tight')\n```",
+    "stem": "**期末程序复习题 3 · 鸢尾花决策树分类、Graphviz 可视化与决策边界（练习题2_决策树分类）**\n直接在下方代码空白框内输入缺失的函数名、属性或关键字（按 `Enter` 键跳至下一空），也可直接点击上方「👁️ 直接查看答案」原位高亮背诵：\n```python\nfrom sklearn.datasets import ⟪BLANK:0⟫\nfrom sklearn.model_selection import ⟪BLANK:1⟫\nfrom sklearn.metrics import ⟪BLANK:2⟫\nfrom sklearn.tree import ⟪BLANK:3⟫\nimport numpy as np\nimport pandas as pd\niris = load_iris()\nirisPd = pd.⟪BLANK:4⟫(iris.data)\nX = np.⟪BLANK:5⟫(irisPd[[1, 2]])\ny = iris.target\nXTrain, XTest, yTrain, yTest = ⟪BLANK:6⟫(X, y, random_state=1, test_size=0.2)\ndtc = ⟪BLANK:7⟫(max_depth=4)\ndtc.⟪BLANK:8⟫(XTrain, yTrain)\nyPredict = dtc.⟪BLANK:9⟫(XTest)\nprint(⟪BLANK:10⟫(yTest, yPredict, target_names=['setosa','versicolor','virginica']))\nfrom sklearn import tree\nimport graphviz\nfeatureNames = ['sepalWidth', 'petalLength']\nclassNames = ['setosa', 'versicolor', 'virginica']\ndotData = tree.⟪BLANK:11⟫(dtc, out_file=None, feature_names=featureNames,\n                            class_names=classNames, filled=True, rounded=True)\ngraph = graphviz.⟪BLANK:12⟫(dotData)\ngraph.⟪BLANK:13⟫(view=True, format=\"jpg\", filename=\"chart13-10g\")\nfrom matplotlib import pyplot as plt\nfrom matplotlib.colors import ⟪BLANK:14⟫\ndef plot_decision_boundary(model, axis):\n    x0, x1 = np.⟪BLANK:15⟫(\n        np.linspace(axis[0], axis[1], int((axis[1]-axis[0])*100)),\n        np.linspace(axis[2], axis[3], int((axis[3]-axis[2])*100))\n    )\n    x_new = np.c_[x0.ravel(), x1.ravel()]\n    y_predict = model.predict(x_new)\n    zz = y_predict.⟪BLANK:16⟫(x0.shape)\n    custom_cmap = ListedColormap(['#EF9A9A','#FFF59D','#90CAF9'])\n    plt.⟪BLANK:17⟫(x0, x1, zz, cmap=custom_cmap)\nplot_decision_boundary(dtc, axis=[np.min(X[:,0]), np.max(X[:,0]), np.min(X[:,1]), np.max(X[:,1])])\nplt.scatter(X[y==0][:,0], X[y==0][:,1], label=\"setosa\", c=\"red\")\nplt.scatter(X[y==1][:,0], X[y==1][:,1], label=\"versicolor\", c=\"green\", marker=\"*\")\nplt.scatter(X[y==2][:,0], X[y==2][:,1], label=\"virginica\", c=\"blue\", marker=\"^\")\nplt.⟪BLANK:18⟫()\nplt.xlabel(\"花萼宽度\")\nplt.ylabel(\"花瓣长度\")\nplt.rcParams['font.sans-serif'] = ['SimHei']\nplt.rcParams['axes.unicode_minus'] = False\nplt.show()\nplt.⟪BLANK:19⟫('chart13-10h.jpg', dpi=500, bbox_inches='tight')\n```",
     "options": [],
     "blanks": [
       "load_iris",
@@ -25519,8 +25551,8 @@ const QUESTIONS = [
         "asarray"
       ]
     },
-    "answer": "**【1】~【20】标准填空答案速查：**\n【1】`load_iris` · 【2】`train_test_split` · 【3】`classification_report` · 【4】`DecisionTreeClassifier`\n【5】`DataFrame` · 【6】`array` · 【7】`train_test_split` · 【8】`DecisionTreeClassifier`\n【9】`fit` · 【10】`predict` · 【11】`classification_report` · 【12】`export_graphviz`\n【13】`Source` · 【14】`render` · 【15】`ListedColormap` · 【16】`meshgrid`\n【17】`reshape` · 【18】`contourf` · 【19】`legend` · 【20】`savefig`",
-    "explanation": "**逐空考点精讲：**\n• 【1】~【4】`load_iris` / `train_test_split` / `classification_report` / `DecisionTreeClassifier`：对照下文调用的函数名即可一一还原顶部四个 `sklearn` 模块导入。\n• 【5】~【7】`DataFrame` / `array` / `train_test_split`：将特征转为 `pd.DataFrame`，截取第 1、2 列（花萼宽度、花瓣长度）转为 `np.array`，并按 `test_size=0.2` 划分训练/测试集。\n• 【8】~【11】`DecisionTreeClassifier` / `fit` / `predict` / `classification_report`：实例化最大深度为 4 的分类树，调用 `.fit()` 拟合、`.predict()` 预测，并打印包含精确率/召回率/F1 的 `classification_report`。\n• 【12】~【14】`export_graphviz` / `Source` / `render`：`tree.export_graphviz(dtc, out_file=None, ...)` 导出 DOT 描述文本，`graphviz.Source(dotData)` 构建图对象，`graph.render(...)` 渲染保存为 JPG 树结构图。\n• 【15】~【20】`ListedColormap` / `meshgrid` / `reshape` / `contourf` / `legend` / `savefig`：导入 `ListedColormap` 自定义三类背景色板；`np.meshgrid` 构造密集网格，预测结果 `.reshape(x0.shape)` 还原为网格形状，用填充等高线 `plt.contourf` 涂色分类区域，最后 `plt.legend()` 显示图例并 `plt.savefig` 保存。\n\n**填充后的完整可运行 Python 参考代码：**\n```python\nfrom sklearn.datasets import ⟪B1:load_iris⟫\nfrom sklearn.model_selection import ⟪B2:train_test_split⟫\nfrom sklearn.metrics import ⟪B3:classification_report⟫\nfrom sklearn.tree import ⟪B4:DecisionTreeClassifier⟫\nimport numpy as np\nimport pandas as pd\niris = load_iris()\nirisPd = pd.⟪B5:DataFrame⟫(iris.data)\nX = np.⟪B6:array⟫(irisPd[[1, 2]])\ny = iris.target\nXTrain, XTest, yTrain, yTest = ⟪B7:train_test_split⟫(X, y, random_state=1, test_size=0.2)\ndtc = ⟪B8:DecisionTreeClassifier⟫(max_depth=4)\ndtc.⟪B9:fit⟫(XTrain, yTrain)\nyPredict = dtc.⟪B10:predict⟫(XTest)\nprint(⟪B11:classification_report⟫(yTest, yPredict, target_names=['setosa','versicolor','virginica']))\nfrom sklearn import tree\nimport graphviz\nfeatureNames = ['sepalWidth', 'petalLength']\nclassNames = ['setosa', 'versicolor', 'virginica']\ndotData = tree.⟪B12:export_graphviz⟫(dtc, out_file=None, feature_names=featureNames,\n                            class_names=classNames, filled=True, rounded=True)\ngraph = graphviz.⟪B13:Source⟫(dotData)\ngraph.⟪B14:render⟫(view=True, format=\"jpg\", filename=\"chart13-10g\")\nfrom matplotlib import pyplot as plt\nfrom matplotlib.colors import ⟪B15:ListedColormap⟫\ndef plot_decision_boundary(model, axis):\n    x0, x1 = np.⟪B16:meshgrid⟫(\n        np.linspace(axis[0], axis[1], int((axis[1]-axis[0])*100)),\n        np.linspace(axis[2], axis[3], int((axis[3]-axis[2])*100))\n    )\n    x_new = np.c_[x0.ravel(), x1.ravel()]\n    y_predict = model.predict(x_new)\n    zz = y_predict.⟪B17:reshape⟫(x0.shape)\n    custom_cmap = ListedColormap(['#EF9A9A','#FFF59D','#90CAF9'])\n    plt.⟪B18:contourf⟫(x0, x1, zz, cmap=custom_cmap)\nplot_decision_boundary(dtc, axis=[np.min(X[:,0]), np.max(X[:,0]), np.min(X[:,1]), np.max(X[:,1])])\nplt.scatter(X[y==0][:,0], X[y==0][:,1], label=\"setosa\", c=\"red\")\nplt.scatter(X[y==1][:,0], X[y==1][:,1], label=\"versicolor\", c=\"green\", marker=\"*\")\nplt.scatter(X[y==2][:,0], X[y==2][:,1], label=\"virginica\", c=\"blue\", marker=\"^\")\nplt.⟪B19:legend⟫()\nplt.xlabel(\"花萼宽度\")\nplt.ylabel(\"花瓣长度\")\nplt.rcParams['font.sans-serif'] = ['SimHei']\nplt.rcParams['axes.unicode_minus'] = False\nplt.show()\nplt.⟪B20:savefig⟫('chart13-10h.jpg', dpi=500, bbox_inches='tight')\n```",
+    "answer": "**核心代码填空速览：** `load_iris` 、 `train_test_split` 、 `classification_report` 、 `DecisionTreeClassifier` 、 `DataFrame` 、 `array` 、 `train_test_split` 、 `DecisionTreeClassifier` 、 `fit` 、 `predict` 、 `classification_report` 、 `export_graphviz` 、 `Source` 、 `render` 、 `ListedColormap` 、 `meshgrid` 、 `reshape` 、 `contourf` 、 `legend` 、 `savefig`",
+    "explanation": "**逐空考点精讲：**\n• `load_iris` / `train_test_split` / `classification_report` / `DecisionTreeClassifier`：对照下文调用的函数名即可一一还原顶部四个 `sklearn` 模块导入。\n• `DataFrame` / `array` / `train_test_split`：将特征转为 `pd.DataFrame`，截取第 1、2 列（花萼宽度、花瓣长度）转为 `np.array`，并按 `test_size=0.2` 划分训练/测试集。\n• `DecisionTreeClassifier` / `fit` / `predict` / `classification_report`：实例化最大深度为 4 的分类树，调用 `.fit()` 拟合、`.predict()` 预测，并打印包含精确率/召回率/F1 的 `classification_report`。\n• `export_graphviz` / `Source` / `render`：`tree.export_graphviz(dtc, out_file=None, ...)` 导出 DOT 描述文本，`graphviz.Source(dotData)` 构建图对象，`graph.render(...)` 渲染保存为 JPG 树结构图。\n• `ListedColormap` / `meshgrid` / `reshape` / `contourf` / `legend` / `savefig`：导入 `ListedColormap` 自定义三类背景色板；`np.meshgrid` 构造密集网格，预测结果 `.reshape(x0.shape)` 还原为网格形状，用填充等高线 `plt.contourf` 涂色分类区域，最后 `plt.legend()` 显示图例并 `plt.savefig` 保存。",
     "finalCodeNo": 3,
     "finalCodeShort": "③ 决策树分类(鸢尾花)"
   },
@@ -25535,7 +25567,7 @@ const QUESTIONS = [
     "source": "final_prog",
     "sourceLabel": "学习通·期末程序复习·第3套(决策树回归)",
     "type": "final_prog",
-    "stem": "**期末程序复习题 4 · 波士顿房价决策树回归与不同树深拟合对比（第3套_决策树回归）**\n阅读下列 Python 机器学习程序，按 `【1】`—`【20】` 顺序在横线处填入正确的函数名、属性名或参数关键字：\n```python\nimport numpy as np\nfrom sklearn.datasets import 【1】______\nimport pandas as pd\nfrom sklearn.model_selection import 【2】______\nfrom sklearn.tree import 【3】______\nboston = load_boston()\nbos = pd.DataFrame(boston.data)\nX = np.array(bos.【4】______[:, 5:6])\nbos_target = pd.DataFrame(boston.target)\ny = np.array(bos_target)\nXTrain, XTest, yTrain, yTest = 【5】______(X, y, test_size=0.2, random_state=3)\ndtr = 【6】______()\ndtr13 = DecisionTreeRegressor(【7】______=13)\ndtr3 = DecisionTreeRegressor(【8】______=3)\ndtr.【9】______(XTrain, yTrain)\ndtr13.fit(XTrain, yTrain)\ndtr3.fit(XTrain, yTrain)\nfrom sklearn import metrics\ndef evaluateMoel(model, modelName):\n    print(str(modelName) + \"对训练数据的R^2:\", metrics.【10】______(yTrain, model.predict(XTrain)))\n    print(str(modelName) + \"对测试数据的R^2:\", metrics.r2_score(yTest, model.predict(XTest)))\n    print(str(modelName) + \"对训练数据的MSE:\", metrics.【11】______(yTrain, model.predict(XTrain)))\n    print(str(modelName) + \"对测试数据的MSE:\", metrics.mean_squared_error(yTest, model.predict(XTest)))\nevaluateMoel(dtr, \"不限制深度的决策树\")\nevaluateMoel(dtr13, \"深度为13的决策树\")\nevaluateMoel(dtr3, \"深度为3的决策树\")\nfrom sklearn import tree\nimport graphviz\ndef genDecisionTreeGraph(dtr):\n    featureNames = ['RM']\n    dotData = tree.【12】______(dtr, out_file=None, feature_names=featureNames, filled=True, rounded=True)\n    graph = graphviz.【13】______(dotData)\n    graph.【14】______(view=True, format=\"jpg\", filename=\"chart13-11-\" + str(dtr.【15】______()))\ngenDecisionTreeGraph(dtr)\nfrom matplotlib import pyplot as plt\nplt.【16】______(XTrain[:,0], yTrain, label=\"训练样本\", s=10, alpha=0.5)\nplt.scatter(XTest[:,0], yTest, marker=\"*\", label=\"测试样本\", s=10, alpha=0.5)\nx = np.arange(np.min(X[:,0]), np.max(X[:,0])+0.05, 0.05)\nx = np.array([x]).T\nplt.【17】______(x, dtr.predict(x), label=\"不限制树的深度\")\nplt.plot(x, dtr13.predict(x), label=\"树的深度为13\", ls=\"--\")\nplt.plot(x, dtr3.predict(x), label=\"树的深度为3\", ls=\"-.\")\nplt.【18】______()\nplt.【19】______(\"RM(房屋平均房间间数)\")\nplt.ylabel(\"price(房屋价格)\")\nplt.rcParams['font.sans-serif'] = ['SimHei']\nplt.rcParams['axes.unicode_minus'] = False\nplt.show()\nplt.【20】______('chart13-12.jpg', dpi=500, bbox_inches='tight')\n```",
+    "stem": "**期末程序复习题 4 · 波士顿房价决策树回归与不同树深拟合对比（第3套_决策树回归）**\n直接在下方代码空白框内输入缺失的函数名、属性或关键字（按 `Enter` 键跳至下一空），也可直接点击上方「👁️ 直接查看答案」原位高亮背诵：\n```python\nimport numpy as np\nfrom sklearn.datasets import ⟪BLANK:0⟫\nimport pandas as pd\nfrom sklearn.model_selection import ⟪BLANK:1⟫\nfrom sklearn.tree import ⟪BLANK:2⟫\nboston = load_boston()\nbos = pd.DataFrame(boston.data)\nX = np.array(bos.⟪BLANK:3⟫[:, 5:6])\nbos_target = pd.DataFrame(boston.target)\ny = np.array(bos_target)\nXTrain, XTest, yTrain, yTest = ⟪BLANK:4⟫(X, y, test_size=0.2, random_state=3)\ndtr = ⟪BLANK:5⟫()\ndtr13 = DecisionTreeRegressor(⟪BLANK:6⟫=13)\ndtr3 = DecisionTreeRegressor(⟪BLANK:7⟫=3)\ndtr.⟪BLANK:8⟫(XTrain, yTrain)\ndtr13.fit(XTrain, yTrain)\ndtr3.fit(XTrain, yTrain)\nfrom sklearn import metrics\ndef evaluateMoel(model, modelName):\n    print(str(modelName) + \"对训练数据的R^2:\", metrics.⟪BLANK:9⟫(yTrain, model.predict(XTrain)))\n    print(str(modelName) + \"对测试数据的R^2:\", metrics.r2_score(yTest, model.predict(XTest)))\n    print(str(modelName) + \"对训练数据的MSE:\", metrics.⟪BLANK:10⟫(yTrain, model.predict(XTrain)))\n    print(str(modelName) + \"对测试数据的MSE:\", metrics.mean_squared_error(yTest, model.predict(XTest)))\nevaluateMoel(dtr, \"不限制深度的决策树\")\nevaluateMoel(dtr13, \"深度为13的决策树\")\nevaluateMoel(dtr3, \"深度为3的决策树\")\nfrom sklearn import tree\nimport graphviz\ndef genDecisionTreeGraph(dtr):\n    featureNames = ['RM']\n    dotData = tree.⟪BLANK:11⟫(dtr, out_file=None, feature_names=featureNames, filled=True, rounded=True)\n    graph = graphviz.⟪BLANK:12⟫(dotData)\n    graph.⟪BLANK:13⟫(view=True, format=\"jpg\", filename=\"chart13-11-\" + str(dtr.⟪BLANK:14⟫()))\ngenDecisionTreeGraph(dtr)\nfrom matplotlib import pyplot as plt\nplt.⟪BLANK:15⟫(XTrain[:,0], yTrain, label=\"训练样本\", s=10, alpha=0.5)\nplt.scatter(XTest[:,0], yTest, marker=\"*\", label=\"测试样本\", s=10, alpha=0.5)\nx = np.arange(np.min(X[:,0]), np.max(X[:,0])+0.05, 0.05)\nx = np.array([x]).T\nplt.⟪BLANK:16⟫(x, dtr.predict(x), label=\"不限制树的深度\")\nplt.plot(x, dtr13.predict(x), label=\"树的深度为13\", ls=\"--\")\nplt.plot(x, dtr3.predict(x), label=\"树的深度为3\", ls=\"-.\")\nplt.⟪BLANK:17⟫()\nplt.⟪BLANK:18⟫(\"RM(房屋平均房间间数)\")\nplt.ylabel(\"price(房屋价格)\")\nplt.rcParams['font.sans-serif'] = ['SimHei']\nplt.rcParams['axes.unicode_minus'] = False\nplt.show()\nplt.⟪BLANK:19⟫('chart13-12.jpg', dpi=500, bbox_inches='tight')\n```",
     "options": [],
     "blanks": [
       "load_boston",
@@ -25560,8 +25592,8 @@ const QUESTIONS = [
       "savefig"
     ],
     "altBlanks": {},
-    "answer": "**【1】~【20】标准填空答案速查：**\n【1】`load_boston` · 【2】`train_test_split` · 【3】`DecisionTreeRegressor` · 【4】`iloc`\n【5】`train_test_split` · 【6】`DecisionTreeRegressor` · 【7】`max_depth` · 【8】`max_depth`\n【9】`fit` · 【10】`r2_score` · 【11】`mean_squared_error` · 【12】`export_graphviz`\n【13】`Source` · 【14】`render` · 【15】`get_depth` · 【16】`scatter`\n【17】`plot` · 【18】`legend` · 【19】`xlabel` · 【20】`savefig`",
-    "explanation": "**逐空考点精讲：**\n• 【1】~【5】`load_boston` / `train_test_split` / `DecisionTreeRegressor` / `iloc` / `train_test_split`：导入波士顿房价数据集、划分工具和回归决策树；`bos.iloc[:, 5:6]` 按位置切片提取第 5 列 `RM`（平均房间数）二维特征矩阵。\n• 【6】~【9】`DecisionTreeRegressor` / `max_depth` / `max_depth` / `fit`：分别构建不限深度、限制最大深度 `max_depth=13` 和 `max_depth=3` 的三棵回归树并调用 `.fit()` 训练，用于对比过拟合与正则化效果。\n• 【10】~【11】`r2_score` / `mean_squared_error`：对照紧接着下一行的测试集评估代码，分别计算训练集上的决定系数 $R^2$（`metrics.r2_score`）与均方误差 MSE（`metrics.mean_squared_error`）。\n• 【12】~【15】`export_graphviz` / `Source` / `render` / `get_depth`：导出并渲染 Graphviz 决策树图，文件名拼接 `dtr.get_depth()` 动态获取当前回归树的实际深度。\n• 【16】~【20】`scatter` / `plot` / `legend` / `xlabel` / `savefig`：`plt.scatter` 画训练/测试样本散点，`plt.plot` 绘制三种深度回归树的阶梯拟合曲线，`plt.legend()` 加图例、`plt.xlabel(...)` 标横轴（配对下一行 `plt.ylabel`）、`plt.savefig` 保存图像。\n\n**填充后的完整可运行 Python 参考代码：**\n```python\nimport numpy as np\nfrom sklearn.datasets import ⟪B1:load_boston⟫\nimport pandas as pd\nfrom sklearn.model_selection import ⟪B2:train_test_split⟫\nfrom sklearn.tree import ⟪B3:DecisionTreeRegressor⟫\nboston = load_boston()\nbos = pd.DataFrame(boston.data)\nX = np.array(bos.⟪B4:iloc⟫[:, 5:6])\nbos_target = pd.DataFrame(boston.target)\ny = np.array(bos_target)\nXTrain, XTest, yTrain, yTest = ⟪B5:train_test_split⟫(X, y, test_size=0.2, random_state=3)\ndtr = ⟪B6:DecisionTreeRegressor⟫()\ndtr13 = DecisionTreeRegressor(⟪B7:max_depth⟫=13)\ndtr3 = DecisionTreeRegressor(⟪B8:max_depth⟫=3)\ndtr.⟪B9:fit⟫(XTrain, yTrain)\ndtr13.fit(XTrain, yTrain)\ndtr3.fit(XTrain, yTrain)\nfrom sklearn import metrics\ndef evaluateMoel(model, modelName):\n    print(str(modelName) + \"对训练数据的R^2:\", metrics.⟪B10:r2_score⟫(yTrain, model.predict(XTrain)))\n    print(str(modelName) + \"对测试数据的R^2:\", metrics.r2_score(yTest, model.predict(XTest)))\n    print(str(modelName) + \"对训练数据的MSE:\", metrics.⟪B11:mean_squared_error⟫(yTrain, model.predict(XTrain)))\n    print(str(modelName) + \"对测试数据的MSE:\", metrics.mean_squared_error(yTest, model.predict(XTest)))\nevaluateMoel(dtr, \"不限制深度的决策树\")\nevaluateMoel(dtr13, \"深度为13的决策树\")\nevaluateMoel(dtr3, \"深度为3的决策树\")\nfrom sklearn import tree\nimport graphviz\ndef genDecisionTreeGraph(dtr):\n    featureNames = ['RM']\n    dotData = tree.⟪B12:export_graphviz⟫(dtr, out_file=None, feature_names=featureNames, filled=True, rounded=True)\n    graph = graphviz.⟪B13:Source⟫(dotData)\n    graph.⟪B14:render⟫(view=True, format=\"jpg\", filename=\"chart13-11-\" + str(dtr.⟪B15:get_depth⟫()))\ngenDecisionTreeGraph(dtr)\nfrom matplotlib import pyplot as plt\nplt.⟪B16:scatter⟫(XTrain[:,0], yTrain, label=\"训练样本\", s=10, alpha=0.5)\nplt.scatter(XTest[:,0], yTest, marker=\"*\", label=\"测试样本\", s=10, alpha=0.5)\nx = np.arange(np.min(X[:,0]), np.max(X[:,0])+0.05, 0.05)\nx = np.array([x]).T\nplt.⟪B17:plot⟫(x, dtr.predict(x), label=\"不限制树的深度\")\nplt.plot(x, dtr13.predict(x), label=\"树的深度为13\", ls=\"--\")\nplt.plot(x, dtr3.predict(x), label=\"树的深度为3\", ls=\"-.\")\nplt.⟪B18:legend⟫()\nplt.⟪B19:xlabel⟫(\"RM(房屋平均房间间数)\")\nplt.ylabel(\"price(房屋价格)\")\nplt.rcParams['font.sans-serif'] = ['SimHei']\nplt.rcParams['axes.unicode_minus'] = False\nplt.show()\nplt.⟪B20:savefig⟫('chart13-12.jpg', dpi=500, bbox_inches='tight')\n```",
+    "answer": "**核心代码填空速览：** `load_boston` 、 `train_test_split` 、 `DecisionTreeRegressor` 、 `iloc` 、 `train_test_split` 、 `DecisionTreeRegressor` 、 `max_depth` 、 `max_depth` 、 `fit` 、 `r2_score` 、 `mean_squared_error` 、 `export_graphviz` 、 `Source` 、 `render` 、 `get_depth` 、 `scatter` 、 `plot` 、 `legend` 、 `xlabel` 、 `savefig`",
+    "explanation": "**逐空考点精讲：**\n• `load_boston` / `train_test_split` / `DecisionTreeRegressor` / `iloc` / `train_test_split`：导入波士顿房价数据集、划分工具和回归决策树；`bos.iloc[:, 5:6]` 按位置切片提取第 5 列 `RM`（平均房间数）二维特征矩阵。\n• `DecisionTreeRegressor` / `max_depth` / `max_depth` / `fit`：分别构建不限深度、限制最大深度 `max_depth=13` 和 `max_depth=3` 的三棵回归树并调用 `.fit()` 训练，用于对比过拟合与正则化效果。\n• `r2_score` / `mean_squared_error`：对照紧接着下一行的测试集评估代码，分别计算训练集上的决定系数 $R^2$（`metrics.r2_score`）与均方误差 MSE（`metrics.mean_squared_error`）。\n• `export_graphviz` / `Source` / `render` / `get_depth`：导出并渲染 Graphviz 决策树图，文件名拼接 `dtr.get_depth()` 动态获取当前回归树的实际深度。\n• `scatter` / `plot` / `legend` / `xlabel` / `savefig`：`plt.scatter` 画训练/测试样本散点，`plt.plot` 绘制三种深度回归树的阶梯拟合曲线，`plt.legend()` 加图例、`plt.xlabel(...)` 标横轴（配对下一行 `plt.ylabel`）、`plt.savefig` 保存图像。",
     "finalCodeNo": 4,
     "finalCodeShort": "④ 决策树回归(房价)"
   },
@@ -29706,7 +29738,7 @@ const QUESTIONS = [
     "source": "final_prog",
     "sourceLabel": "学习通·期末程序复习·第7套(手写神经网络)",
     "type": "final_prog",
-    "stem": "**期末程序复习题 8 · NumPy 手写双层神经网络前向与反向传播（第7套_手写神经网络）**\n阅读下列 Python 机器学习程序，按 `【1】`—`【20】` 顺序在横线处填入正确的函数名、属性名或参数关键字：\n```python\nimport numpy as np\nimport matplotlib.pyplot as plt\n# 定义sigmoid函数\ndef sigmoid(x):\n    s = 1 / (1 + np.【1】______(-x))\n    return s\n# 定义网络结构\ndef layer_sizes(X, Y):\n    n_x = X.【2】______[0]\n    n_h = 4\n    n_y = Y.shape[0]\n    return (n_x, n_h, n_y)\n# 初始化参数\ndef initialize_parameters(n_x, n_h, n_y):\n    W1 = np.random.【3】______(n_h, n_x) * 0.01\n    b1 = np.【4】______((n_h, 1))\n    W2 = np.random.randn(n_y, n_h) * 0.01\n    b2 = np.zeros((n_y, 1))\n    parameters = {\"W1\": W1, \"b1\": b1, \"W2\": W2, \"b2\": b2}\n    return parameters\n# 前向传播\ndef forward_propagation(X, parameters):\n    W1 = parameters['W1']\n    b1 = parameters['b1']\n    W2 = parameters['W2']\n    b2 = parameters['b2']\n    Z1 = np.【5】______(W1, X) + b1\n    A1 = np.【6】______(Z1)\n    Z2 = np.dot(W2, A1) + b2\n    A2 = sigmoid(Z2)\n    cache = {\"Z1\": Z1, \"A1\": A1, \"Z2\": Z2, \"A2\": A2}\n    return A2, cache\n# 损失函数\ndef compute_cost(A2, Y, parameters):\n    m = Y.shape[1]\n    logprobs = np.【7】______(np.log(A2), Y) + np.multiply(np.log(1-A2), 1-Y)\n    cost = -1/m * np.【8】______(logprobs)\n    cost = np.【9】______(cost)\n    return cost\n# 反向传播\ndef backward_propagation(parameters, cache, X, Y):\n    m = X.shape[1]\n    W2 = parameters['W2']\n    A1 = cache['A1']\n    A2 = cache['A2']\n    dZ2 = A2 - Y\n    dW2 = 1/m * np.dot(dZ2, A1.T)\n    db2 = 1/m * np.sum(dZ2, axis=1, keepdims=True)\n    dZ1 = np.dot(W2.T, dZ2) * (1 - np.【10】______(A1, 2))\n    dW1 = 1/m * np.dot(dZ1, X.T)\n    db1 = 1/m * np.sum(dZ1, axis=1, keepdims=True)\n    grads = {\"dW1\": dW1, \"db1\": db1, \"dW2\": dW2, \"db2\": db2}\n    return grads\n# 参数更新\ndef update_parameters(parameters, grads, learning_rate=1.2):\n    W1 = parameters['W1'] - grads['dW1'] * learning_rate\n    b1 = parameters['b1'] - grads['db1'] * learning_rate\n    W2 = parameters['W2'] - grads['dW2'] * learning_rate\n    b2 = parameters['b2'] - grads['db2'] * learning_rate\n    return {\"W1\": W1, \"b1\": b1, \"W2\": W2, \"b2\": b2}\n# 模型封装\ndef nn_model(X, Y, n_h, num_iterations=10000, print_cost=False):\n    np.random.【11】______(3)\n    n_x = layer_sizes(X, Y)[0]\n    n_y = layer_sizes(X, Y)[2]\n    parameters = initialize_parameters(n_x, n_h, n_y)\n    for i in range(0, num_iterations):\n        A2, cache = forward_propagation(X, parameters)\n        cost = compute_cost(A2, Y, parameters)\n        grads = backward_propagation(parameters, cache, X, Y)\n        parameters = update_parameters(parameters, grads, learning_rate=1.2)\n        if print_cost and i % 1000 == 0:\n            print(\"Cost after iteration %i: %f\" % (i, cost))\n    return parameters\n# 生成样本集\ndef create_dataset():\n    np.random.seed(1)\n    m = 400\n    N = int(m/2)\n    D = 2\n    X = np.【12】______((m, D))\n    Y = np.zeros((m, 1), dtype='uint8')\n    a = 4\n    for j in range(2):\n        ix = range(N*j, N*(j+1))\n        t = np.linspace(j*3.12, (j+1)*3.12, N) + np.random.randn(N)*0.2\n        r = a * np.【13】______(4*t) + np.random.randn(N)*0.2\n        X[ix] = np.c_[r*np.sin(t), r*np.cos(t)]\n        Y[ix] = j\n    return X.T, Y.T\nX, Y = create_dataset()\nplt.【14】______(X[0, :], X[1, :], c=Y[0], s=40, cmap=plt.cm.Spectral)\nplt.show()\nparameters = nn_model(X, Y, n_h=4, num_iterations=10000, print_cost=True)\ndef predict(parameters, X):\n    A2, cache = forward_propagation(X, parameters)\n    return (A2 > 0.5)\npredictions = predict(parameters, X)\nprint('Accuracy: %d' % float((np.【15】______(Y, predictions.T) +\n      np.dot(1-Y, 1-predictions.T)) / float(Y.size)*100) + '%')\ndef plot_decision_boundary(model, X, y):\n    x_min, x_max = X[0, :].min() - 1, X[0, :].max() + 1\n    y_min, y_max = X[1, :].min() - 1, X[1, :].max() + 1\n    h = 0.01\n    xx, yy = np.meshgrid(np.【16】______(x_min, x_max, h), np.arange(y_min, y_max, h))\n    Z = model(np.c_[xx.ravel(), yy.ravel()])\n    Z = Z.【17】______(xx.shape)\n    plt.【18】______(xx, yy, Z, cmap=plt.cm.Spectral)\n    plt.scatter(X[0, :], X[1, :], c=y, cmap=plt.cm.Spectral)\nplt.figure(figsize=(16, 32))\nhidden_layer_sizes = [1, 2, 3, 4, 5, 10, 20]\nfor i, n_h in enumerate(hidden_layer_sizes):\n    plt.【19】______(5, 2, i+1)\n    plt.【20】______('Hidden Layer of size %d' % n_h)\n    parameters = nn_model(X, Y, n_h, num_iterations=5000)\n    plot_decision_boundary(lambda x: predict(parameters, x.T), X, Y[0])\n```",
+    "stem": "**期末程序复习题 8 · NumPy 手写双层神经网络前向与反向传播（第7套_手写神经网络）**\n直接在下方代码空白框内输入缺失的函数名、属性或关键字（按 `Enter` 键跳至下一空），也可直接点击上方「👁️ 直接查看答案」原位高亮背诵：\n```python\nimport numpy as np\nimport matplotlib.pyplot as plt\n# 定义sigmoid函数\ndef sigmoid(x):\n    s = 1 / (1 + np.⟪BLANK:0⟫(-x))\n    return s\n# 定义网络结构\ndef layer_sizes(X, Y):\n    n_x = X.⟪BLANK:1⟫[0]\n    n_h = 4\n    n_y = Y.shape[0]\n    return (n_x, n_h, n_y)\n# 初始化参数\ndef initialize_parameters(n_x, n_h, n_y):\n    W1 = np.random.⟪BLANK:2⟫(n_h, n_x) * 0.01\n    b1 = np.⟪BLANK:3⟫((n_h, 1))\n    W2 = np.random.randn(n_y, n_h) * 0.01\n    b2 = np.zeros((n_y, 1))\n    parameters = {\"W1\": W1, \"b1\": b1, \"W2\": W2, \"b2\": b2}\n    return parameters\n# 前向传播\ndef forward_propagation(X, parameters):\n    W1 = parameters['W1']\n    b1 = parameters['b1']\n    W2 = parameters['W2']\n    b2 = parameters['b2']\n    Z1 = np.⟪BLANK:4⟫(W1, X) + b1\n    A1 = np.⟪BLANK:5⟫(Z1)\n    Z2 = np.dot(W2, A1) + b2\n    A2 = sigmoid(Z2)\n    cache = {\"Z1\": Z1, \"A1\": A1, \"Z2\": Z2, \"A2\": A2}\n    return A2, cache\n# 损失函数\ndef compute_cost(A2, Y, parameters):\n    m = Y.shape[1]\n    logprobs = np.⟪BLANK:6⟫(np.log(A2), Y) + np.multiply(np.log(1-A2), 1-Y)\n    cost = -1/m * np.⟪BLANK:7⟫(logprobs)\n    cost = np.⟪BLANK:8⟫(cost)\n    return cost\n# 反向传播\ndef backward_propagation(parameters, cache, X, Y):\n    m = X.shape[1]\n    W2 = parameters['W2']\n    A1 = cache['A1']\n    A2 = cache['A2']\n    dZ2 = A2 - Y\n    dW2 = 1/m * np.dot(dZ2, A1.T)\n    db2 = 1/m * np.sum(dZ2, axis=1, keepdims=True)\n    dZ1 = np.dot(W2.T, dZ2) * (1 - np.⟪BLANK:9⟫(A1, 2))\n    dW1 = 1/m * np.dot(dZ1, X.T)\n    db1 = 1/m * np.sum(dZ1, axis=1, keepdims=True)\n    grads = {\"dW1\": dW1, \"db1\": db1, \"dW2\": dW2, \"db2\": db2}\n    return grads\n# 参数更新\ndef update_parameters(parameters, grads, learning_rate=1.2):\n    W1 = parameters['W1'] - grads['dW1'] * learning_rate\n    b1 = parameters['b1'] - grads['db1'] * learning_rate\n    W2 = parameters['W2'] - grads['dW2'] * learning_rate\n    b2 = parameters['b2'] - grads['db2'] * learning_rate\n    return {\"W1\": W1, \"b1\": b1, \"W2\": W2, \"b2\": b2}\n# 模型封装\ndef nn_model(X, Y, n_h, num_iterations=10000, print_cost=False):\n    np.random.⟪BLANK:10⟫(3)\n    n_x = layer_sizes(X, Y)[0]\n    n_y = layer_sizes(X, Y)[2]\n    parameters = initialize_parameters(n_x, n_h, n_y)\n    for i in range(0, num_iterations):\n        A2, cache = forward_propagation(X, parameters)\n        cost = compute_cost(A2, Y, parameters)\n        grads = backward_propagation(parameters, cache, X, Y)\n        parameters = update_parameters(parameters, grads, learning_rate=1.2)\n        if print_cost and i % 1000 == 0:\n            print(\"Cost after iteration %i: %f\" % (i, cost))\n    return parameters\n# 生成样本集\ndef create_dataset():\n    np.random.seed(1)\n    m = 400\n    N = int(m/2)\n    D = 2\n    X = np.⟪BLANK:11⟫((m, D))\n    Y = np.zeros((m, 1), dtype='uint8')\n    a = 4\n    for j in range(2):\n        ix = range(N*j, N*(j+1))\n        t = np.linspace(j*3.12, (j+1)*3.12, N) + np.random.randn(N)*0.2\n        r = a * np.⟪BLANK:12⟫(4*t) + np.random.randn(N)*0.2\n        X[ix] = np.c_[r*np.sin(t), r*np.cos(t)]\n        Y[ix] = j\n    return X.T, Y.T\nX, Y = create_dataset()\nplt.⟪BLANK:13⟫(X[0, :], X[1, :], c=Y[0], s=40, cmap=plt.cm.Spectral)\nplt.show()\nparameters = nn_model(X, Y, n_h=4, num_iterations=10000, print_cost=True)\ndef predict(parameters, X):\n    A2, cache = forward_propagation(X, parameters)\n    return (A2 > 0.5)\npredictions = predict(parameters, X)\nprint('Accuracy: %d' % float((np.⟪BLANK:14⟫(Y, predictions.T) +\n      np.dot(1-Y, 1-predictions.T)) / float(Y.size)*100) + '%')\ndef plot_decision_boundary(model, X, y):\n    x_min, x_max = X[0, :].min() - 1, X[0, :].max() + 1\n    y_min, y_max = X[1, :].min() - 1, X[1, :].max() + 1\n    h = 0.01\n    xx, yy = np.meshgrid(np.⟪BLANK:15⟫(x_min, x_max, h), np.arange(y_min, y_max, h))\n    Z = model(np.c_[xx.ravel(), yy.ravel()])\n    Z = Z.⟪BLANK:16⟫(xx.shape)\n    plt.⟪BLANK:17⟫(xx, yy, Z, cmap=plt.cm.Spectral)\n    plt.scatter(X[0, :], X[1, :], c=y, cmap=plt.cm.Spectral)\nplt.figure(figsize=(16, 32))\nhidden_layer_sizes = [1, 2, 3, 4, 5, 10, 20]\nfor i, n_h in enumerate(hidden_layer_sizes):\n    plt.⟪BLANK:18⟫(5, 2, i+1)\n    plt.⟪BLANK:19⟫('Hidden Layer of size %d' % n_h)\n    parameters = nn_model(X, Y, n_h, num_iterations=5000)\n    plot_decision_boundary(lambda x: predict(parameters, x.T), X, Y[0])\n```",
     "options": [],
     "blanks": [
       "exp",
@@ -29731,8 +29763,8 @@ const QUESTIONS = [
       "title"
     ],
     "altBlanks": {},
-    "answer": "**【1】~【20】标准填空答案速查：**\n【1】`exp` · 【2】`shape` · 【3】`randn` · 【4】`zeros`\n【5】`dot` · 【6】`tanh` · 【7】`multiply` · 【8】`sum`\n【9】`squeeze` · 【10】`power` · 【11】`seed` · 【12】`zeros`\n【13】`sin` · 【14】`scatter` · 【15】`dot` · 【16】`arange`\n【17】`reshape` · 【18】`contourf` · 【19】`subplot` · 【20】`title`",
-    "explanation": "**逐空考点精讲：**\n• 【1】~【4】`exp` / `shape` / `randn` / `zeros`：Sigmoid 函数 `np.exp(-x)`；输入矩阵 `X` 形状为 `(特征数, 样本数)`，故输入层维度 `n_x = X.shape[0]`；对照 `W2` 与 `b2` 的写法，权重用标准正态分布 `np.random.randn(n_h, n_x) * 0.01` 随机初始化打破对称性，偏置用 `np.zeros((n_h, 1))` 初始化。\n• 【5】~【6】`dot` / `tanh`：隐藏层线性变换 `Z1 = np.dot(W1, X) + b1`，激活函数为双曲正切 `A1 = np.tanh(Z1)`（由反向传播 `1 - np.power(A1, 2)` 可唯一确定：因为 $\\tanh'(z) = 1 - \\tanh^2(z) = 1 - A_1^2$！）。\n• 【7】~【9】`multiply` / `sum` / `squeeze`：对照同式后半项 `np.multiply(...)` 计算逐元素相乘的对数似然，用 `np.sum(logprobs)` 对全体样本求和，再用 `np.squeeze(cost)` 压缩多余单维（如 `[[0.69]]` $\\rightarrow$ `0.69`）。\n• 【10】~【11】`power` / `seed`：隐藏层梯度利用 $\\tanh$ 导数 `1 - np.power(A1, 2)`；`np.random.seed(3)` 固定随机种子保证可复现。\n• 【12】~【15】`zeros` / `sin` / `scatter` / `dot`：生成经典花瓣螺旋非线性数据集，`X = np.zeros((m, D))`，极径 `r = a * np.sin(4*t) + ...`，`plt.scatter` 可视化样本分布；准确率公式利用内积 `np.dot(Y, predictions.T)` 统计正类预测正确数（配对后半项 `np.dot(1-Y, 1-predictions.T)`）。\n• 【16】~【20】`arange` / `reshape` / `contourf` / `subplot` / `title`：对照同一行 `np.arange(y_min, y_max, h)` 生成网格，预测值 `Z.reshape(xx.shape)` 后用 `plt.contourf` 绘制非线性决策边界；循环遍历不同隐藏层神经元个数，`plt.subplot(5, 2, i+1)` 创建子图并用 `plt.title` 标注隐层规模。\n\n**填充后的完整可运行 Python 参考代码：**\n```python\nimport numpy as np\nimport matplotlib.pyplot as plt\n# 定义sigmoid函数\ndef sigmoid(x):\n    s = 1 / (1 + np.⟪B1:exp⟫(-x))\n    return s\n# 定义网络结构\ndef layer_sizes(X, Y):\n    n_x = X.⟪B2:shape⟫[0]\n    n_h = 4\n    n_y = Y.shape[0]\n    return (n_x, n_h, n_y)\n# 初始化参数\ndef initialize_parameters(n_x, n_h, n_y):\n    W1 = np.random.⟪B3:randn⟫(n_h, n_x) * 0.01\n    b1 = np.⟪B4:zeros⟫((n_h, 1))\n    W2 = np.random.randn(n_y, n_h) * 0.01\n    b2 = np.zeros((n_y, 1))\n    parameters = {\"W1\": W1, \"b1\": b1, \"W2\": W2, \"b2\": b2}\n    return parameters\n# 前向传播\ndef forward_propagation(X, parameters):\n    W1 = parameters['W1']\n    b1 = parameters['b1']\n    W2 = parameters['W2']\n    b2 = parameters['b2']\n    Z1 = np.⟪B5:dot⟫(W1, X) + b1\n    A1 = np.⟪B6:tanh⟫(Z1)\n    Z2 = np.dot(W2, A1) + b2\n    A2 = sigmoid(Z2)\n    cache = {\"Z1\": Z1, \"A1\": A1, \"Z2\": Z2, \"A2\": A2}\n    return A2, cache\n# 损失函数\ndef compute_cost(A2, Y, parameters):\n    m = Y.shape[1]\n    logprobs = np.⟪B7:multiply⟫(np.log(A2), Y) + np.multiply(np.log(1-A2), 1-Y)\n    cost = -1/m * np.⟪B8:sum⟫(logprobs)\n    cost = np.⟪B9:squeeze⟫(cost)\n    return cost\n# 反向传播\ndef backward_propagation(parameters, cache, X, Y):\n    m = X.shape[1]\n    W2 = parameters['W2']\n    A1 = cache['A1']\n    A2 = cache['A2']\n    dZ2 = A2 - Y\n    dW2 = 1/m * np.dot(dZ2, A1.T)\n    db2 = 1/m * np.sum(dZ2, axis=1, keepdims=True)\n    dZ1 = np.dot(W2.T, dZ2) * (1 - np.⟪B10:power⟫(A1, 2))\n    dW1 = 1/m * np.dot(dZ1, X.T)\n    db1 = 1/m * np.sum(dZ1, axis=1, keepdims=True)\n    grads = {\"dW1\": dW1, \"db1\": db1, \"dW2\": dW2, \"db2\": db2}\n    return grads\n# 参数更新\ndef update_parameters(parameters, grads, learning_rate=1.2):\n    W1 = parameters['W1'] - grads['dW1'] * learning_rate\n    b1 = parameters['b1'] - grads['db1'] * learning_rate\n    W2 = parameters['W2'] - grads['dW2'] * learning_rate\n    b2 = parameters['b2'] - grads['db2'] * learning_rate\n    return {\"W1\": W1, \"b1\": b1, \"W2\": W2, \"b2\": b2}\n# 模型封装\ndef nn_model(X, Y, n_h, num_iterations=10000, print_cost=False):\n    np.random.⟪B11:seed⟫(3)\n    n_x = layer_sizes(X, Y)[0]\n    n_y = layer_sizes(X, Y)[2]\n    parameters = initialize_parameters(n_x, n_h, n_y)\n    for i in range(0, num_iterations):\n        A2, cache = forward_propagation(X, parameters)\n        cost = compute_cost(A2, Y, parameters)\n        grads = backward_propagation(parameters, cache, X, Y)\n        parameters = update_parameters(parameters, grads, learning_rate=1.2)\n        if print_cost and i % 1000 == 0:\n            print(\"Cost after iteration %i: %f\" % (i, cost))\n    return parameters\n# 生成样本集\ndef create_dataset():\n    np.random.seed(1)\n    m = 400\n    N = int(m/2)\n    D = 2\n    X = np.⟪B12:zeros⟫((m, D))\n    Y = np.zeros((m, 1), dtype='uint8')\n    a = 4\n    for j in range(2):\n        ix = range(N*j, N*(j+1))\n        t = np.linspace(j*3.12, (j+1)*3.12, N) + np.random.randn(N)*0.2\n        r = a * np.⟪B13:sin⟫(4*t) + np.random.randn(N)*0.2\n        X[ix] = np.c_[r*np.sin(t), r*np.cos(t)]\n        Y[ix] = j\n    return X.T, Y.T\nX, Y = create_dataset()\nplt.⟪B14:scatter⟫(X[0, :], X[1, :], c=Y[0], s=40, cmap=plt.cm.Spectral)\nplt.show()\nparameters = nn_model(X, Y, n_h=4, num_iterations=10000, print_cost=True)\ndef predict(parameters, X):\n    A2, cache = forward_propagation(X, parameters)\n    return (A2 > 0.5)\npredictions = predict(parameters, X)\nprint('Accuracy: %d' % float((np.⟪B15:dot⟫(Y, predictions.T) +\n      np.dot(1-Y, 1-predictions.T)) / float(Y.size)*100) + '%')\ndef plot_decision_boundary(model, X, y):\n    x_min, x_max = X[0, :].min() - 1, X[0, :].max() + 1\n    y_min, y_max = X[1, :].min() - 1, X[1, :].max() + 1\n    h = 0.01\n    xx, yy = np.meshgrid(np.⟪B16:arange⟫(x_min, x_max, h), np.arange(y_min, y_max, h))\n    Z = model(np.c_[xx.ravel(), yy.ravel()])\n    Z = Z.⟪B17:reshape⟫(xx.shape)\n    plt.⟪B18:contourf⟫(xx, yy, Z, cmap=plt.cm.Spectral)\n    plt.scatter(X[0, :], X[1, :], c=y, cmap=plt.cm.Spectral)\nplt.figure(figsize=(16, 32))\nhidden_layer_sizes = [1, 2, 3, 4, 5, 10, 20]\nfor i, n_h in enumerate(hidden_layer_sizes):\n    plt.⟪B19:subplot⟫(5, 2, i+1)\n    plt.⟪B20:title⟫('Hidden Layer of size %d' % n_h)\n    parameters = nn_model(X, Y, n_h, num_iterations=5000)\n    plot_decision_boundary(lambda x: predict(parameters, x.T), X, Y[0])\n```",
+    "answer": "**核心代码填空速览：** `exp` 、 `shape` 、 `randn` 、 `zeros` 、 `dot` 、 `tanh` 、 `multiply` 、 `sum` 、 `squeeze` 、 `power` 、 `seed` 、 `zeros` 、 `sin` 、 `scatter` 、 `dot` 、 `arange` 、 `reshape` 、 `contourf` 、 `subplot` 、 `title`",
+    "explanation": "**逐空考点精讲：**\n• `exp` / `shape` / `randn` / `zeros`：Sigmoid 函数 `np.exp(-x)`；输入矩阵 `X` 形状为 `(特征数, 样本数)`，故输入层维度 `n_x = X.shape[0]`；对照 `W2` 与 `b2` 的写法，权重用标准正态分布 `np.random.randn(n_h, n_x) * 0.01` 随机初始化打破对称性，偏置用 `np.zeros((n_h, 1))` 初始化。\n• `dot` / `tanh`：隐藏层线性变换 `Z1 = np.dot(W1, X) + b1`，激活函数为双曲正切 `A1 = np.tanh(Z1)`（由反向传播 `1 - np.power(A1, 2)` 可唯一确定：因为 $\\tanh'(z) = 1 - \\tanh^2(z) = 1 - A_1^2$！）。\n• `multiply` / `sum` / `squeeze`：对照同式后半项 `np.multiply(...)` 计算逐元素相乘的对数似然，用 `np.sum(logprobs)` 对全体样本求和，再用 `np.squeeze(cost)` 压缩多余单维（如 `[[0.69]]` $\\rightarrow$ `0.69`）。\n• `power` / `seed`：隐藏层梯度利用 $\\tanh$ 导数 `1 - np.power(A1, 2)`；`np.random.seed(3)` 固定随机种子保证可复现。\n• `zeros` / `sin` / `scatter` / `dot`：生成经典花瓣螺旋非线性数据集，`X = np.zeros((m, D))`，极径 `r = a * np.sin(4*t) + ...`，`plt.scatter` 可视化样本分布；准确率公式利用内积 `np.dot(Y, predictions.T)` 统计正类预测正确数（配对后半项 `np.dot(1-Y, 1-predictions.T)`）。\n• `arange` / `reshape` / `contourf` / `subplot` / `title`：对照同一行 `np.arange(y_min, y_max, h)` 生成网格，预测值 `Z.reshape(xx.shape)` 后用 `plt.contourf` 绘制非线性决策边界；循环遍历不同隐藏层神经元个数，`plt.subplot(5, 2, i+1)` 创建子图并用 `plt.title` 标注隐层规模。",
     "finalCodeNo": 8,
     "finalCodeShort": "⑧ 手写双层神经网络"
   },
@@ -34861,7 +34893,7 @@ const QUESTIONS = [
     "source": "final_prog",
     "sourceLabel": "学习通·期末程序复习·第6套(K-Means图片压缩)",
     "type": "final_prog",
-    "stem": "**期末程序复习题 7 · K-Means 图像色彩量化与图片压缩实战（第6套_K-Means图像量化）**\n阅读下列 Python 机器学习程序，按 `【1】`—`【20】` 顺序在横线处填入正确的函数名、属性名或参数关键字：\n```python\nimport numpy as np\nimport matplotlib.pyplot as plt\nfrom sklearn.cluster import 【1】______\nfrom sklearn.utils import 【2】______\nfrom PIL import 【3】______\nimport cv2 as cv\noriginal_img = np.【4】______(Image.open('./tree.jpg'), dtype=np.float64) / 255\noriginal_dimensions = tuple(original_img.【5】______)\nwidth, height, depth = tuple(original_img.shape)\nimage_flattened = np.【6】______(original_img, (width*height, depth))\nimage_array_sample = 【7】______(image_flattened, random_state=0)[:1000]\nestimator = 【8】______(algorithm='elkan', copy_x=True, init='k-means++', max_iter=300,\n                        【9】______=64, random_state=0, tol=0.0001, verbose=0)\nestimator.【10】______(image_array_sample)\ncluster_assignments = estimator.【11】______(image_flattened)\ncompressed_palette = estimator.【12】______\ncompressed_img = np.【13】______((width, height, compressed_palette.shape[1]))\nlabel_idx = 0\nfor i in range(width):\n    for j in range(height):\n        compressed_img[i][j] = compressed_palette[【14】______[label_idx]]\n        label_idx += 1\nplt.【15】______(121)\nplt.【16】______('original Image', fontsize=24)\nplt.【17】______(original_img)\nplt.【18】______('off')\nplt.subplot(122)\nplt.title('compressed Image', fontsize=24)\nplt.imshow(compressed_img)\nplt.axis('off')\nplt.【19】______()\nprint(compressed_img.shape)\ncv.【20】______('./tree_compressed.jpg', compressed_img*255)\n```",
+    "stem": "**期末程序复习题 7 · K-Means 图像色彩量化与图片压缩实战（第6套_K-Means图像量化）**\n直接在下方代码空白框内输入缺失的函数名、属性或关键字（按 `Enter` 键跳至下一空），也可直接点击上方「👁️ 直接查看答案」原位高亮背诵：\n```python\nimport numpy as np\nimport matplotlib.pyplot as plt\nfrom sklearn.cluster import ⟪BLANK:0⟫\nfrom sklearn.utils import ⟪BLANK:1⟫\nfrom PIL import ⟪BLANK:2⟫\nimport cv2 as cv\noriginal_img = np.⟪BLANK:3⟫(Image.open('./tree.jpg'), dtype=np.float64) / 255\noriginal_dimensions = tuple(original_img.⟪BLANK:4⟫)\nwidth, height, depth = tuple(original_img.shape)\nimage_flattened = np.⟪BLANK:5⟫(original_img, (width*height, depth))\nimage_array_sample = ⟪BLANK:6⟫(image_flattened, random_state=0)[:1000]\nestimator = ⟪BLANK:7⟫(algorithm='elkan', copy_x=True, init='k-means++', max_iter=300,\n                        ⟪BLANK:8⟫=64, random_state=0, tol=0.0001, verbose=0)\nestimator.⟪BLANK:9⟫(image_array_sample)\ncluster_assignments = estimator.⟪BLANK:10⟫(image_flattened)\ncompressed_palette = estimator.⟪BLANK:11⟫\ncompressed_img = np.⟪BLANK:12⟫((width, height, compressed_palette.shape[1]))\nlabel_idx = 0\nfor i in range(width):\n    for j in range(height):\n        compressed_img[i][j] = compressed_palette[⟪BLANK:13⟫[label_idx]]\n        label_idx += 1\nplt.⟪BLANK:14⟫(121)\nplt.⟪BLANK:15⟫('original Image', fontsize=24)\nplt.⟪BLANK:16⟫(original_img)\nplt.⟪BLANK:17⟫('off')\nplt.subplot(122)\nplt.title('compressed Image', fontsize=24)\nplt.imshow(compressed_img)\nplt.axis('off')\nplt.⟪BLANK:18⟫()\nprint(compressed_img.shape)\ncv.⟪BLANK:19⟫('./tree_compressed.jpg', compressed_img*255)\n```",
     "options": [],
     "blanks": [
       "KMeans",
@@ -34890,8 +34922,8 @@ const QUESTIONS = [
         "asarray"
       ]
     },
-    "answer": "**【1】~【20】标准填空答案速查：**\n【1】`KMeans` · 【2】`shuffle` · 【3】`Image` · 【4】`array`\n【5】`shape` · 【6】`reshape` · 【7】`shuffle` · 【8】`KMeans`\n【9】`n_clusters` · 【10】`fit` · 【11】`predict` · 【12】`cluster_centers_`\n【13】`zeros` · 【14】`cluster_assignments` · 【15】`subplot` · 【16】`title`\n【17】`imshow` · 【18】`axis` · 【19】`show` · 【20】`imwrite`",
-    "explanation": "**逐空考点精讲：**\n• 【1】~【3】`KMeans` / `shuffle` / `Image`：分别从 `sklearn.cluster` 导入 `KMeans` 聚类器、从 `sklearn.utils` 导入随机打乱采样函数 `shuffle`、从 `PIL` 导入图像读取类 `Image`。\n• 【4】~【7】`array` / `shape` / `reshape` / `shuffle`：用 `np.array(..., dtype=np.float64) / 255` 将图像转为 $[0,1]$ 浮点数组，读取 `.shape` 获取宽高与通道数，用 `np.reshape` 展平为 `(像素总数, 3)` 二维矩阵，并用 `shuffle(... )[:1000]` 随机抽取 1000 个像素子集加速训练。\n• 【8】~【12】`KMeans` / `n_clusters` / `fit` / `predict` / `cluster_centers_`：实例化 `KMeans` 并设 `n_clusters=64`（将全图色彩量化压缩为 64 种代表色），在采样像素上 `.fit()` 拟合，对全图像素 `.predict()` 得到每个像素所属色板索引 `cluster_assignments`，并从 `estimator.cluster_centers_` 取出 64 色调色板 `compressed_palette`。\n• 【13】~【14】`zeros` / `cluster_assignments`：`np.zeros` 初始化空白压缩图像数组，双层循环将每个像素替换为对应簇索引 `cluster_assignments[label_idx]` 的质心 RGB 颜色。\n• 【15】~【20】`subplot` / `title` / `imshow` / `axis` / `show` / `imwrite`：对照下方 `122` 子图的四行代码，依次为 `plt.subplot(121)`、`plt.title`、`plt.imshow`、`plt.axis('off')`、`plt.show()`，最后用 OpenCV 的 `cv.imwrite` 将像素还原到 $[0,255]$ 写出压缩图片。\n\n**填充后的完整可运行 Python 参考代码：**\n```python\nimport numpy as np\nimport matplotlib.pyplot as plt\nfrom sklearn.cluster import ⟪B1:KMeans⟫\nfrom sklearn.utils import ⟪B2:shuffle⟫\nfrom PIL import ⟪B3:Image⟫\nimport cv2 as cv\noriginal_img = np.⟪B4:array⟫(Image.open('./tree.jpg'), dtype=np.float64) / 255\noriginal_dimensions = tuple(original_img.⟪B5:shape⟫)\nwidth, height, depth = tuple(original_img.shape)\nimage_flattened = np.⟪B6:reshape⟫(original_img, (width*height, depth))\nimage_array_sample = ⟪B7:shuffle⟫(image_flattened, random_state=0)[:1000]\nestimator = ⟪B8:KMeans⟫(algorithm='elkan', copy_x=True, init='k-means++', max_iter=300,\n                        ⟪B9:n_clusters⟫=64, random_state=0, tol=0.0001, verbose=0)\nestimator.⟪B10:fit⟫(image_array_sample)\ncluster_assignments = estimator.⟪B11:predict⟫(image_flattened)\ncompressed_palette = estimator.⟪B12:cluster_centers_⟫\ncompressed_img = np.⟪B13:zeros⟫((width, height, compressed_palette.shape[1]))\nlabel_idx = 0\nfor i in range(width):\n    for j in range(height):\n        compressed_img[i][j] = compressed_palette[⟪B14:cluster_assignments⟫[label_idx]]\n        label_idx += 1\nplt.⟪B15:subplot⟫(121)\nplt.⟪B16:title⟫('original Image', fontsize=24)\nplt.⟪B17:imshow⟫(original_img)\nplt.⟪B18:axis⟫('off')\nplt.subplot(122)\nplt.title('compressed Image', fontsize=24)\nplt.imshow(compressed_img)\nplt.axis('off')\nplt.⟪B19:show⟫()\nprint(compressed_img.shape)\ncv.⟪B20:imwrite⟫('./tree_compressed.jpg', compressed_img*255)\n```",
+    "answer": "**核心代码填空速览：** `KMeans` 、 `shuffle` 、 `Image` 、 `array` 、 `shape` 、 `reshape` 、 `shuffle` 、 `KMeans` 、 `n_clusters` 、 `fit` 、 `predict` 、 `cluster_centers_` 、 `zeros` 、 `cluster_assignments` 、 `subplot` 、 `title` 、 `imshow` 、 `axis` 、 `show` 、 `imwrite`",
+    "explanation": "**逐空考点精讲：**\n• `KMeans` / `shuffle` / `Image`：分别从 `sklearn.cluster` 导入 `KMeans` 聚类器、从 `sklearn.utils` 导入随机打乱采样函数 `shuffle`、从 `PIL` 导入图像读取类 `Image`。\n• `array` / `shape` / `reshape` / `shuffle`：用 `np.array(..., dtype=np.float64) / 255` 将图像转为 $[0,1]$ 浮点数组，读取 `.shape` 获取宽高与通道数，用 `np.reshape` 展平为 `(像素总数, 3)` 二维矩阵，并用 `shuffle(... )[:1000]` 随机抽取 1000 个像素子集加速训练。\n• `KMeans` / `n_clusters` / `fit` / `predict` / `cluster_centers_`：实例化 `KMeans` 并设 `n_clusters=64`（将全图色彩量化压缩为 64 种代表色），在采样像素上 `.fit()` 拟合，对全图像素 `.predict()` 得到每个像素所属色板索引 `cluster_assignments`，并从 `estimator.cluster_centers_` 取出 64 色调色板 `compressed_palette`。\n• `zeros` / `cluster_assignments`：`np.zeros` 初始化空白压缩图像数组，双层循环将每个像素替换为对应簇索引 `cluster_assignments[label_idx]` 的质心 RGB 颜色。\n• `subplot` / `title` / `imshow` / `axis` / `show` / `imwrite`：对照下方 `122` 子图的四行代码，依次为 `plt.subplot(121)`、`plt.title`、`plt.imshow`、`plt.axis('off')`、`plt.show()`，最后用 OpenCV 的 `cv.imwrite` 将像素还原到 $[0,255]$ 写出压缩图片。",
     "finalCodeNo": 7,
     "finalCodeShort": "⑦ K-Means图片压缩"
   },
@@ -41836,7 +41868,7 @@ const QUESTIONS = [
     "source": "final_prog",
     "sourceLabel": "学习通·期末程序复习·第8套(WordCloud词云)",
     "type": "final_prog",
-    "stem": "**期末程序复习题 9 · Jieba 中文分词、停用词过滤与蒙版词云生成（第8套_WordCloud词云）**\n阅读下列 Python 机器学习程序，按 `【1】`—`【20】` 顺序在横线处填入正确的函数名、属性名或参数关键字：\n```python\nimport numpy as np\nfrom wordcloud import 【1】______, ImageColorGenerator\nimport matplotlib.【2】______ as plt\nfrom PIL import 【3】______\nimport 【4】______\nimport os\ndef plt_imshow(x, ax=None, show=True):\n    if ax is None:\n        fig, ax = plt.subplots()\n    ax.imshow(x)\n    ax.axis(\"off\")\n    if show: plt.show()\n    return ax\ndef count_frequencies(word_list):\n    freq = dict()\n    for w in word_list:\n        if w not in freq.keys():\n            freq[w] = 1\n        else:\n            freq[w] += 1\n    return freq\nif __name__ == '__main__':\n    current_path = os.【5】______()\n    print(current_path)\n    fname_text = './texts/article.txt'\n    fname_stop = './stopwords/hit_stopwords.txt'\n    fname_mask = './pictures/shannon.jpeg'\n    fname_font = './SourceHanSerifK-Light.otf'\n    text = 【6】______(fname_text, encoding='utf8').read()\n    STOPWORDS_CH = open(fname_stop, encoding='utf8').read().【7】______()\n    word_list = [\n        w for w in jieba.【8】______(text)\n        if w not in STOPWORDS_CH and 【9】______(w) > 1\n    ]\n    freq = 【10】______(word_list)\n    im_mask = np.【11】______(Image.open(fname_mask))\n    im_colors = 【12】______(im_mask)\n    wcd = 【13】______(【14】______=fname_font,\n                       background_color='【15】______',\n                       mode=\"RGBA\",\n                       【16】______=im_mask)\n    wcd.【17】______(freq)\n    wcd.【18】______(color_func=im_colors)\n    ax = 【19】______(wcd,)\n    ax.figure.【20】______(f'single_wcd.png', bbox_inches='tight', dpi=330)\n```",
+    "stem": "**期末程序复习题 9 · Jieba 中文分词、停用词过滤与蒙版词云生成（第8套_WordCloud词云）**\n直接在下方代码空白框内输入缺失的函数名、属性或关键字（按 `Enter` 键跳至下一空），也可直接点击上方「👁️ 直接查看答案」原位高亮背诵：\n```python\nimport numpy as np\nfrom wordcloud import ⟪BLANK:0⟫, ImageColorGenerator\nimport matplotlib.⟪BLANK:1⟫ as plt\nfrom PIL import ⟪BLANK:2⟫\nimport ⟪BLANK:3⟫\nimport os\ndef plt_imshow(x, ax=None, show=True):\n    if ax is None:\n        fig, ax = plt.subplots()\n    ax.imshow(x)\n    ax.axis(\"off\")\n    if show: plt.show()\n    return ax\ndef count_frequencies(word_list):\n    freq = dict()\n    for w in word_list:\n        if w not in freq.keys():\n            freq[w] = 1\n        else:\n            freq[w] += 1\n    return freq\nif __name__ == '__main__':\n    current_path = os.⟪BLANK:4⟫()\n    print(current_path)\n    fname_text = './texts/article.txt'\n    fname_stop = './stopwords/hit_stopwords.txt'\n    fname_mask = './pictures/shannon.jpeg'\n    fname_font = './SourceHanSerifK-Light.otf'\n    text = ⟪BLANK:5⟫(fname_text, encoding='utf8').read()\n    STOPWORDS_CH = open(fname_stop, encoding='utf8').read().⟪BLANK:6⟫()\n    word_list = [\n        w for w in jieba.⟪BLANK:7⟫(text)\n        if w not in STOPWORDS_CH and ⟪BLANK:8⟫(w) > 1\n    ]\n    freq = ⟪BLANK:9⟫(word_list)\n    im_mask = np.⟪BLANK:10⟫(Image.open(fname_mask))\n    im_colors = ⟪BLANK:11⟫(im_mask)\n    wcd = ⟪BLANK:12⟫(⟪BLANK:13⟫=fname_font,\n                       background_color='⟪BLANK:14⟫',\n                       mode=\"RGBA\",\n                       ⟪BLANK:15⟫=im_mask)\n    wcd.⟪BLANK:16⟫(freq)\n    wcd.⟪BLANK:17⟫(color_func=im_colors)\n    ax = ⟪BLANK:18⟫(wcd,)\n    ax.figure.⟪BLANK:19⟫(f'single_wcd.png', bbox_inches='tight', dpi=330)\n```",
     "options": [],
     "blanks": [
       "WordCloud",
@@ -41874,8 +41906,8 @@ const QUESTIONS = [
         "fit_words"
       ]
     },
-    "answer": "**【1】~【20】标准填空答案速查：**\n【1】`WordCloud` · 【2】`pyplot` · 【3】`Image` · 【4】`jieba`\n【5】`getcwd` · 【6】`open` · 【7】`split` · 【8】`cut`\n【9】`len` · 【10】`count_frequencies` · 【11】`array` · 【12】`ImageColorGenerator`\n【13】`WordCloud` · 【14】`font_path` · 【15】`white` · 【16】`mask`\n【17】`generate_from_frequencies` · 【18】`recolor` · 【19】`plt_imshow` · 【20】`savefig`",
-    "explanation": "**逐空考点精讲：**\n• 【1】~【5】`WordCloud` / `pyplot` / `Image` / `jieba` / `getcwd`：导入词云核心类 `WordCloud`、`matplotlib.pyplot as plt`、`from PIL import Image`、中文分词库 `jieba`，并用 `os.getcwd()` 获取当前工作目录。\n• 【6】~【10】`open` / `split` / `cut` / `len` / `count_frequencies`：对照下一行 `open(...)` 读取文章全文，停用词文件 `.read().split()` 按空白切分为停用词列表；用 `jieba.cut(text)` 分词，过滤掉停用词且保留词长 `len(w) > 1` 的双字及以上词语，再传入上方定义的 `count_frequencies(word_list)` 统计词频字典。\n• 【11】~【12】`array` / `ImageColorGenerator`：`np.array(Image.open(fname_mask))` 将香农肖像蒙版图转为三维像素数组，并用顶部已导入的 `ImageColorGenerator(im_mask)` 提取原图色彩生成器。\n• 【13】~【16】`WordCloud` / `font_path` / `white` / `mask`：实例化 `WordCloud`，中文字体路径参数名为 `font_path=fname_font`，背景色设为 `'white'`，形状蒙版参数名为 `mask=im_mask`。\n• 【17】~【20】`generate_from_frequencies` / `recolor` / `plt_imshow` / `savefig`：传入词频字典 `freq` 生成词云必须用 `wcd.generate_from_frequencies(freq)`（或等价别名 `fit_words`）；调用 `wcd.recolor(color_func=im_colors)` 按蒙版原图颜色重着色；调用顶部自定义的 `plt_imshow(wcd,)` 显示并获取坐标轴 `ax`，最后 `ax.figure.savefig(...)` 导出高清 PNG 词云图。\n\n**填充后的完整可运行 Python 参考代码：**\n```python\nimport numpy as np\nfrom wordcloud import ⟪B1:WordCloud⟫, ImageColorGenerator\nimport matplotlib.⟪B2:pyplot⟫ as plt\nfrom PIL import ⟪B3:Image⟫\nimport ⟪B4:jieba⟫\nimport os\ndef plt_imshow(x, ax=None, show=True):\n    if ax is None:\n        fig, ax = plt.subplots()\n    ax.imshow(x)\n    ax.axis(\"off\")\n    if show: plt.show()\n    return ax\ndef count_frequencies(word_list):\n    freq = dict()\n    for w in word_list:\n        if w not in freq.keys():\n            freq[w] = 1\n        else:\n            freq[w] += 1\n    return freq\nif __name__ == '__main__':\n    current_path = os.⟪B5:getcwd⟫()\n    print(current_path)\n    fname_text = './texts/article.txt'\n    fname_stop = './stopwords/hit_stopwords.txt'\n    fname_mask = './pictures/shannon.jpeg'\n    fname_font = './SourceHanSerifK-Light.otf'\n    text = ⟪B6:open⟫(fname_text, encoding='utf8').read()\n    STOPWORDS_CH = open(fname_stop, encoding='utf8').read().⟪B7:split⟫()\n    word_list = [\n        w for w in jieba.⟪B8:cut⟫(text)\n        if w not in STOPWORDS_CH and ⟪B9:len⟫(w) > 1\n    ]\n    freq = ⟪B10:count_frequencies⟫(word_list)\n    im_mask = np.⟪B11:array⟫(Image.open(fname_mask))\n    im_colors = ⟪B12:ImageColorGenerator⟫(im_mask)\n    wcd = ⟪B13:WordCloud⟫(⟪B14:font_path⟫=fname_font,\n                       background_color='⟪B15:white⟫',\n                       mode=\"RGBA\",\n                       ⟪B16:mask⟫=im_mask)\n    wcd.⟪B17:generate_from_frequencies⟫(freq)\n    wcd.⟪B18:recolor⟫(color_func=im_colors)\n    ax = ⟪B19:plt_imshow⟫(wcd,)\n    ax.figure.⟪B20:savefig⟫(f'single_wcd.png', bbox_inches='tight', dpi=330)\n```",
+    "answer": "**核心代码填空速览：** `WordCloud` 、 `pyplot` 、 `Image` 、 `jieba` 、 `getcwd` 、 `open` 、 `split` 、 `cut` 、 `len` 、 `count_frequencies` 、 `array` 、 `ImageColorGenerator` 、 `WordCloud` 、 `font_path` 、 `white` 、 `mask` 、 `generate_from_frequencies` 、 `recolor` 、 `plt_imshow` 、 `savefig`",
+    "explanation": "**逐空考点精讲：**\n• `WordCloud` / `pyplot` / `Image` / `jieba` / `getcwd`：导入词云核心类 `WordCloud`、`matplotlib.pyplot as plt`、`from PIL import Image`、中文分词库 `jieba`，并用 `os.getcwd()` 获取当前工作目录。\n• `open` / `split` / `cut` / `len` / `count_frequencies`：对照下一行 `open(...)` 读取文章全文，停用词文件 `.read().split()` 按空白切分为停用词列表；用 `jieba.cut(text)` 分词，过滤掉停用词且保留词长 `len(w) > 1` 的双字及以上词语，再传入上方定义的 `count_frequencies(word_list)` 统计词频字典。\n• `array` / `ImageColorGenerator`：`np.array(Image.open(fname_mask))` 将香农肖像蒙版图转为三维像素数组，并用顶部已导入的 `ImageColorGenerator(im_mask)` 提取原图色彩生成器。\n• `WordCloud` / `font_path` / `white` / `mask`：实例化 `WordCloud`，中文字体路径参数名为 `font_path=fname_font`，背景色设为 `'white'`，形状蒙版参数名为 `mask=im_mask`。\n• `generate_from_frequencies` / `recolor` / `plt_imshow` / `savefig`：传入词频字典 `freq` 生成词云必须用 `wcd.generate_from_frequencies(freq)`（或等价别名 `fit_words`）；调用 `wcd.recolor(color_func=im_colors)` 按蒙版原图颜色重着色；调用顶部自定义的 `plt_imshow(wcd,)` 显示并获取坐标轴 `ax`，最后 `ax.figure.savefig(...)` 导出高清 PNG 词云图。",
     "finalCodeNo": 9,
     "finalCodeShort": "⑨ WordCloud词云"
   }
@@ -43060,36 +43092,44 @@ function formatRichText(text, codeOpts) {
       let escCode = escapeHtml(code);
       let extraBtnHtml = "";
 
-      if (codeOpts && codeOpts.stemQuestion && Array.isArray(codeOpts.stemQuestion.blanks) && codeOpts.showExp) {
+      if (codeOpts && codeOpts.stemQuestion && Array.isArray(codeOpts.stemQuestion.blanks)) {
         const sq = codeOpts.stemQuestion;
         const rec = codeOpts.rec;
+        const isBrowse = !!codeOpts.isBrowse;
+        const showExp = !!codeOpts.showExp;
         const gradedArr = Array.isArray(rec?.blanksAns) ? rec.blanksAns : null;
-        const hideAns = !!state.hideStemInlineAns;
-        extraBtnHtml = `<button type="button" class="copy-code-btn" data-toggle-stem-ans="1" title="在原题代码中切换显示标准答案或恢复空白横线自测">${hideAns ? "👁️ 原题填入答案" : "🙈 遮住原题答案自测"}</button>`;
-        if (!hideAns) {
-          const renderSlot = (bnoNum) => {
-            const idx0 = Number(bnoNum) - 1;
-            const std = escapeHtml(sq.blanks[idx0] ?? "");
-            const wrongCls = (gradedArr && !checkSingleBlank(gradedArr[idx0], sq, idx0)) ? " is-wrong-slot" : "";
-            return `<span class="code-filled-hl${wrongCls}" data-bno="${bnoNum}">${std}</span>`;
-          };
-          if (sq.id === 1379) {
-            escCode = escCode.replace(/^([^\n]*?)_{3,}([^\n]*?#\s*【(\d+)】)/gm, (_, pre, post, bno) => {
-              return `${pre}${renderSlot(bno)}${post}`;
-            });
-          } else {
-            escCode = escCode.replace(/【(\d+)】_+/g, (_, bno) => renderSlot(bno));
-          }
-        } else {
-          escCode = escCode.replace(/【\d+】_+|_{3,}(?=[^\n]*#\s*【\d+】)|#\s*【\d+】/g, '<span class="code-blank-hl">$&</span>');
+        const drafts = inlineBlankDrafts[sq.id] || [];
+        const selfTesting = !isBrowse && (!showExp || !!state.hideStemInlineAns);
+
+        if (!isBrowse && showExp) {
+          extraBtnHtml = `<button type="button" class="copy-code-btn" data-toggle-stem-ans="1" title="切换显示高亮答案或变回空白输入框自测">${state.hideStemInlineAns ? "👁️ 显示高亮答案" : "✍️ 变回空框默写自测"}</button>`;
         }
-      } else {
-        // Highlight ⟪Bk:ans⟫ in runnable reference code AND highlight any unfilled blanks
-        escCode = escCode.replace(/⟪B(\d+):([^⟫]+)⟫/g, '<span class="code-filled-hl" data-bno="$1">$2</span>');
-        escCode = escCode.replace(/【\d+】_+|_{3,}(?=[^\n]*#\s*【\d+】)|#\s*【\d+】/g, '<span class="code-blank-hl">$&</span>');
+
+        escCode = escCode.replace(/⟪BLANK:(\d+)⟫/g, (_, bIdxStr) => {
+          const bi = Number(bIdxStr);
+          const stdRaw = sq.blanks[bi] ?? "";
+          const std = escapeHtml(stdRaw);
+          if (selfTesting) {
+            const curVal = drafts[bi] ?? (gradedArr ? (gradedArr[bi] || "") : "");
+            const wCh = Math.max(7, curVal.length + 2);
+            return `<input type="text" class="code-inline-inp" data-bidx="${bi}" value="${escapeHtml(curVal)}" style="width:${wCh}ch" spellcheck="false" autocomplete="off" />`;
+          }
+          if (!isBrowse && gradedArr) {
+            const uVal = gradedArr[bi] || "";
+            const isOk = checkSingleBlank(uVal, sq, bi);
+            const wCh = Math.max(6, uVal.length + 2);
+            if (isOk) {
+              return `<input type="text" class="code-inline-inp is-ok" data-bidx="${bi}" value="${escapeHtml(uVal)}" style="width:${wCh}ch" spellcheck="false" autocomplete="off" />`;
+            }
+            return `<span class="code-inline-err-wrap"><input type="text" class="code-inline-inp is-err" data-bidx="${bi}" value="${escapeHtml(uVal)}" style="width:${Math.max(5, uVal.length + 2)}ch" placeholder="未填" spellcheck="false" autocomplete="off" /><span class="code-filled-hl" title="标准答案">${std}</span></span>`;
+          }
+          return `<span class="code-filled-hl">${std}</span>`;
+        });
+
+        return `<div class="code-wrap-box" data-prog-qid="${sq.id}"><div class="code-toolbar-btns">${extraBtnHtml}<button type="button" class="copy-code-btn" data-copy-code="1" title="复制完整可运行 Python 代码">📋 复制完整代码</button></div><pre class="code-block">${escCode}</pre></div>`;
       }
 
-      return `<div class="code-wrap-box"><div class="code-toolbar-btns">${extraBtnHtml}<button type="button" class="copy-code-btn" data-copy-code="1" title="复制此段纯净 Python 代码（不含题号标记）">📋 复制代码</button></div><pre class="code-block">${escCode}</pre></div>`;
+      return `<div class="code-wrap-box"><div class="code-toolbar-btns"><button type="button" class="copy-code-btn" data-copy-code="1" title="复制此段 Python 代码">📋 复制代码</button></div><pre class="code-block">${escCode}</pre></div>`;
     }
     const inlineCodes = [];
     let html = escapeHtml(seg);
@@ -43977,6 +44017,7 @@ function renderMathSymbolGuide(q, showExp) {
 }
 
 let multiDraft = new Set();
+const inlineBlankDrafts = {}; // qid -> array of strings
 
 function renderQuestionCard(q, posIdx, totalLen, isBrowse) {
   const rec = state.records[q.id];
@@ -44021,56 +44062,8 @@ function renderQuestionCard(q, posIdx, totalLen, isBrowse) {
       optsHtml += `<button class="btn primary" id="btnSubmitMulti">✓ 提交多选答案</button>`;
     }
   } else if (Array.isArray(q.blanks) && q.blanks.length > 0) {
-    if (!isBrowse) {
-      const savedArr = Array.isArray(rec?.blanksAns) ? rec.blanksAns : [];
-      const graded = Array.isArray(rec?.blanksAns);
-      let okCnt = 0;
-      const cellsHtml = q.blanks.map((std, bi) => {
-        const val = savedArr[bi] || "";
-        const isOk = graded ? checkSingleBlank(val, q, bi) : false;
-        if (isOk) okCnt++;
-        const cellCls = graded ? (isOk ? "blank-cell is-ok" : "blank-cell is-err") : "blank-cell";
-        const statusMark = graded ? (isOk ? "✓" : "✕") : "";
-        const alts = (q.altBlanks && q.altBlanks[String(bi + 1)]) || [];
-        const stdHint = graded && !isOk
-          ? `<div class="blank-std">标准: ${escapeHtml(std)}${alts.length ? " (或 " + escapeHtml(alts.join("/")) + ")" : ""}</div>`
-          : "";
-        return `<div class="${cellCls}">
-          <div class="blank-lbl"><span>【${bi + 1}】</span><span>${statusMark}</span></div>
-          <input type="text" class="blank-inp" data-bidx="${bi}" value="${escapeHtml(val)}" placeholder="填第 ${bi + 1} 空..." spellcheck="false" autocomplete="off" />
-          ${stdHint}
-        </div>`;
-      }).join("");
-      const summaryTxt = graded
-        ? `本次逐空判分：答对 <strong style="color:${okCnt === q.blanks.length ? 'var(--ok)' : 'var(--warn)'}">${okCnt} / ${q.blanks.length}</strong> 空（可修改后再次点击「✓ 提交判分」）`
-        : `共 <strong>${q.blanks.length}</strong> 个程序填空（按 Enter 键自动跳至下一空，支持逐空自动判分）`;
-      const innerGridAndBtns = `
-          <div class="blanks-grid">${cellsHtml}</div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button class="btn primary" id="btnSubmitBlanks" type="button">✓ 提交判分（逐空核对）</button>
-            <button class="btn" id="btnRevealSubj" type="button">👁️ 直接看答案背诵</button>
-            <button class="btn ok" id="btnMarkOk" type="button">✓ 全部已掌握（记对）</button>
-            <button class="btn danger" id="btnMarkErr" type="button">✕ 加入错题重点背</button>
-          </div>
-      `;
-      if (rec && !graded) {
-        optsHtml = `
-          <details class="blanks-fold" id="blanksFoldBox">
-            <summary><span>✍️ 想自己动手默写一遍？点击展开 20 空交互填空自动判分面板</span><span>▾</span></summary>
-            ${innerGridAndBtns}
-          </details>
-        `;
-      } else {
-        optsHtml = `
-          <div class="blanks-panel" id="blanksPanelBox">
-            <div class="blanks-head">
-              <span>💻 交互式程序填空作答面板 · ${summaryTxt}</span>
-            </div>
-            ${innerGridAndBtns}
-          </div>
-        `;
-      }
-    }
+    // Blanks are directly embedded inside the Python code block above!
+    optsHtml = "";
   } else {
     if (!isBrowse) {
       optsHtml = `
@@ -44196,17 +44189,30 @@ function renderQuestionCard(q, posIdx, totalLen, isBrowse) {
     ${(!isBrowse && isSubjectiveType(q.type)) ? `
       <div class="prog-top-actions">
         <div class="prog-top-left">
-          ${!rec ? `
-            <button type="button" class="btn primary" id="btnTopReveal">👁️ 直接查看答案（原题填入高亮答案）</button>
-            <button type="button" class="btn danger" id="btnTopMarkErr">✕ 不会·看答案并入错题</button>
-            <button type="button" class="btn ok" id="btnTopMarkOk">✓ 已掌握（记对）</button>
-            ${Array.isArray(q.blanks) ? `<button type="button" class="btn" id="btnTopGoBlanks">✍️ 去下方20空默写</button>` : ""}
-          ` : `
-            ${Array.isArray(q.blanks) ? `<button type="button" class="btn primary" data-toggle-stem-ans="1">${state.hideStemInlineAns ? "👁️ 原题填入高亮答案" : "🙈 遮住原题答案自测"}</button>` : ""}
-            <button type="button" class="btn" id="btnTopRedo">↺ 隐藏答案重做</button>
-            <button type="button" class="btn ok" id="btnTopMarkOk">✓ 记为已掌握</button>
-            <button type="button" class="btn danger" id="btnTopMarkErr">✕ 记入错题重点背</button>
-          `}
+          ${Array.isArray(q.blanks) ? (
+            (!rec || state.hideStemInlineAns) ? `
+              <button type="button" class="btn primary" id="btnSubmitBlanks">✓ 提交判分</button>
+              <button type="button" class="btn" id="btnTopReveal">👁️ 直接查看答案</button>
+              <button type="button" class="btn danger" id="btnTopMarkErr">✕ 不会·看答案并入错题</button>
+              <button type="button" class="btn ok" id="btnTopMarkOk">✓ 已掌握（记对）</button>
+            ` : `
+              ${Array.isArray(rec.blanksAns) ? `<button type="button" class="btn primary" id="btnSubmitBlanks">✓ 修改后重新判分 (${rec.okCount ?? 0}/${q.blanks.length})</button>` : ""}
+              <button type="button" class="btn ${Array.isArray(rec.blanksAns) ? "" : "primary"}" data-toggle-stem-ans="1">✍️ 变回空框默写自测</button>
+              <button type="button" class="btn" id="btnTopRedo">↺ 清空重做</button>
+              <button type="button" class="btn ok" id="btnTopMarkOk">✓ 记为已掌握</button>
+              <button type="button" class="btn danger" id="btnTopMarkErr">✕ 记入错题重点背</button>
+            `
+          ) : (
+            !rec ? `
+              <button type="button" class="btn primary" id="btnTopReveal">👁️ 直接查看答案</button>
+              <button type="button" class="btn danger" id="btnTopMarkErr">✕ 不会·看答案并入错题</button>
+              <button type="button" class="btn ok" id="btnTopMarkOk">✓ 已掌握（记对）</button>
+            ` : `
+              <button type="button" class="btn" id="btnTopRedo">↺ 隐藏答案重做</button>
+              <button type="button" class="btn ok" id="btnTopMarkOk">✓ 记为已掌握</button>
+              <button type="button" class="btn danger" id="btnTopMarkErr">✕ 记入错题重点背</button>
+            `
+          )}
         </div>
         <div class="prog-top-right">
           <button type="button" class="btn" id="btnTopPrev" ${posIdx <= 0 ? "disabled" : ""}>← 上一题</button>
@@ -44214,7 +44220,7 @@ function renderQuestionCard(q, posIdx, totalLen, isBrowse) {
         </div>
       </div>
     ` : ""}
-    <div class="q-stem">${formatRichText(q.stem, { stemQuestion: q, showExp, rec })}</div>
+    <div class="q-stem">${formatRichText(q.stem, { stemQuestion: q, showExp, rec, isBrowse })}</div>
     ${optsHtml}
     ${mathGuideHtml}
     ${expHtml}
@@ -44252,12 +44258,23 @@ function bindTrashButtonsIn(container) {
   });
   container.querySelectorAll("[data-copy-code]").forEach(btn => {
     btn.onclick = async () => {
-      const pre = btn.parentElement?.querySelector("pre.code-block");
+      const wrapBox = btn.closest(".code-wrap-box");
+      const pre = wrapBox?.querySelector("pre.code-block");
       if (!pre) return;
+      let copyTxt = "";
+      const pqid = wrapBox?.dataset?.progQid ? Number(wrapBox.dataset.progQid) : null;
+      const pq = pqid ? QUESTIONS.find(x => x.id === pqid) : null;
+      if (pq && Array.isArray(pq.blanks)) {
+        const m = pq.stem.match(/```python\n([\s\S]*?)\n```/);
+        if (m) {
+          copyTxt = m[1].replace(/⟪BLANK:(\d+)⟫/g, (_, bi) => pq.blanks[Number(bi)] ?? "");
+        }
+      }
+      if (!copyTxt) copyTxt = pre.textContent || "";
       try {
-        await navigator.clipboard.writeText(pre.textContent || "");
+        await navigator.clipboard.writeText(copyTxt);
         const old = btn.textContent;
-        btn.textContent = "✅ 已复制";
+        btn.textContent = "✅ 已复制可运行代码";
         setTimeout(() => { btn.textContent = old; }, 1600);
       } catch (e) {}
     };
@@ -44394,15 +44411,20 @@ function bindQuestionEvents(q, list) {
       };
     }
   } else if (Array.isArray(q.blanks) && q.blanks.length > 0) {
-    const inps = Array.from(mainArea.querySelectorAll(".blank-inp"));
-    const collectVals = () => inps.map(inp => inp.value.trim());
+    const inps = Array.from(mainArea.querySelectorAll(".code-inline-inp"));
+    const collectVals = () => {
+      if (inps.length === q.blanks.length) return inps.map(inp => inp.value.trim());
+      return (inlineBlankDrafts[q.id] || q.blanks.map(() => "")).map(v => String(v || "").trim());
+    };
     const doGradeBlanks = () => {
       const vals = collectVals();
+      inlineBlankDrafts[q.id] = vals.slice();
       let okCount = 0;
       vals.forEach((v, i) => { if (checkSingleBlank(v, q, i)) okCount++; });
       const allOk = okCount === q.blanks.length;
+      state.hideStemInlineAns = false;
       state.records[q.id] = {
-        userAns: vals.map((v, i) => `[${i + 1}]${v}`).join(" "),
+        userAns: vals.join(" | "),
         blanksAns: vals,
         okCount,
         ok: allOk,
@@ -44411,6 +44433,11 @@ function bindQuestionEvents(q, list) {
       renderAll();
     };
     inps.forEach((inp, idx) => {
+      inp.addEventListener("input", () => {
+        inp.style.width = Math.max(7, inp.value.length + 2) + "ch";
+        if (!inlineBlankDrafts[q.id]) inlineBlankDrafts[q.id] = q.blanks.map(() => "");
+        inlineBlankDrafts[q.id][Number(inp.dataset.bidx)] = inp.value;
+      });
       inp.addEventListener("keydown", e => {
         if (e.key === "Enter") {
           e.preventDefault();
@@ -44420,35 +44447,7 @@ function bindQuestionEvents(q, list) {
       });
     });
     const subB = document.getElementById("btnSubmitBlanks");
-    const rev = document.getElementById("btnRevealSubj");
-    const okBtn = document.getElementById("btnMarkOk");
-    const errBtn = document.getElementById("btnMarkErr");
     if (subB) subB.onclick = doGradeBlanks;
-    if (rev) rev.onclick = () => {
-      const vals = collectVals();
-      const anyTyped = vals.some(Boolean);
-      if (anyTyped) {
-        doGradeBlanks();
-      } else {
-        state.records[q.id] = { userAns: "", ok: true };
-        saveState();
-        renderAll();
-      }
-    };
-    if (okBtn) okBtn.onclick = () => {
-      const vals = collectVals();
-      state.records[q.id] = { userAns: vals.some(Boolean) ? vals.join(" | ") : "", blanksAns: vals.some(Boolean) ? vals : undefined, okCount: q.blanks.length, ok: true };
-      saveState();
-      renderAll();
-    };
-    if (errBtn) errBtn.onclick = () => {
-      const vals = collectVals();
-      let okCount = 0;
-      vals.forEach((v, i) => { if (checkSingleBlank(v, q, i)) okCount++; });
-      state.records[q.id] = { userAns: vals.some(Boolean) ? vals.join(" | ") : "", blanksAns: vals.some(Boolean) ? vals : undefined, okCount: vals.some(Boolean) ? okCount : undefined, ok: false };
-      saveState();
-      renderAll();
-    };
   } else if (isSubjectiveType(q.type)) {
     const getTxt = () => (document.getElementById("subjInput")?.value || "");
     const rev = document.getElementById("btnRevealSubj");
@@ -44479,7 +44478,13 @@ function bindQuestionEvents(q, list) {
 
   const goPrev = () => { if (state.idx > 0) { state.idx--; renderAll(); saveState(); } };
   const goNext = () => { if (state.idx < list.length - 1) { state.idx++; renderAll(); saveState(); } };
-  const doRedo = () => { delete state.records[q.id]; state.hideStemInlineAns = false; saveState(); renderAll(); };
+  const doRedo = () => {
+    delete state.records[q.id];
+    delete inlineBlankDrafts[q.id];
+    state.hideStemInlineAns = false;
+    saveState();
+    renderAll();
+  };
 
   if (prev) prev.onclick = goPrev;
   if (next) next.onclick = goNext;
@@ -44489,16 +44494,40 @@ function bindQuestionEvents(q, list) {
   if (topRedo) topRedo.onclick = doRedo;
   if (topRev) topRev.onclick = () => {
     state.hideStemInlineAns = false;
+    if (Array.isArray(q.blanks)) {
+      const inps = Array.from(mainArea.querySelectorAll(".code-inline-inp"));
+      const vals = inps.map(i => i.value.trim());
+      if (vals.some(Boolean)) {
+        const subB = document.getElementById("btnSubmitBlanks");
+        if (subB) { subB.click(); return; }
+      }
+      state.records[q.id] = { userAns: "", ok: true };
+      saveState();
+      renderAll();
+      return;
+    }
     const revBtn = document.getElementById("btnRevealSubj");
     if (revBtn) revBtn.click();
   };
   if (topOk) topOk.onclick = () => {
     state.hideStemInlineAns = false;
+    if (Array.isArray(q.blanks)) {
+      state.records[q.id] = { userAns: "", okCount: q.blanks.length, ok: true };
+      saveState();
+      renderAll();
+      return;
+    }
     const okB = document.getElementById("btnMarkOk");
     if (okB) okB.click();
   };
   if (topErr) topErr.onclick = () => {
     state.hideStemInlineAns = false;
+    if (Array.isArray(q.blanks)) {
+      state.records[q.id] = { userAns: "", ok: false };
+      saveState();
+      renderAll();
+      return;
+    }
     const errB = document.getElementById("btnMarkErr");
     if (errB) errB.click();
   };
